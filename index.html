@@ -3,166 +3,309 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FRAGPOINT REBORN - Sven Co-op</title>
+<title>FRAGPOINT REBORN - Portal Oficial</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{background:#0a0e14;color:#e6edf3}
-  header{background:linear-gradient(135deg,#0d1117,#1a0b2e);text-align:center;padding:60px 20px;border-bottom:3px solid #ffcc00}
-  header h1{font-size:52px;letter-spacing:4px;color:#ffcc00;text-shadow:0 0 25px rgba(255,204,0,.6)}
-  header p{color:#9fb3c8;margin-top:10px;font-size:18px}
-  .btn{display:inline-block;margin:20px 8px 0;padding:12px 28px;background:#ffcc00;color:#000;font-weight:bold;border-radius:6px;text-decoration:none}
-  .btn.alt{background:transparent;color:#ffcc00;border:2px solid #ffcc00}
-  nav{background:#0d1117;text-align:center;padding:14px;position:sticky;top:0;z-index:10}
-  nav a{color:#e6edf3;text-decoration:none;margin:0 14px;font-weight:bold}
-  nav a:hover{color:#ffcc00}
-  section{max-width:1000px;margin:0 auto;padding:50px 20px}
-  h2{font-size:32px;color:#ffcc00;margin-bottom:20px;border-left:5px solid #ffcc00;padding-left:12px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-  .card{background:#11161f;border:1px solid #232b38;border-radius:10px;padding:24px}
-  .card h3{font-size:24px;margin-bottom:10px}
-  .tanque{border-top:5px solid #ff3c3c}.tanque h3{color:#ff3c3c}
-  .asesino{border-top:5px solid #b450ff}.asesino h3{color:#b450ff}
-  .soporte{border-top:5px solid #ffc83c}.soporte h3{color:#ffc83c}
-  .card ul{list-style:none;margin-top:12px}
-  .card li{padding:6px 0;border-bottom:1px solid #1c2431;color:#c9d4e3}
-  .legado{margin-top:16px;background:#0a0e14;border-radius:8px;padding:12px;font-size:14px}
-  table{width:100%;border-collapse:collapse;background:#11161f;border-radius:10px;overflow:hidden}
-  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid #1c2431}
-  th{background:#1a2230;color:#ffcc00}
-  .staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
-  .member{background:#11161f;border:1px solid #232b38;border-radius:10px;padding:24px}
-  .member .avatar{width:80px;height:80px;border-radius:50%;background:#232b38;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:34px}
-  .owner{color:#ffd700;font-weight:bold}.admin{color:#c8c8d2;font-weight:bold}
-  code{background:#1c2431;padding:2px 8px;border-radius:4px;color:#7ee787}
-  footer{text-align:center;padding:30px;color:#5b6b7f;border-top:1px solid #1c2431}
+    * { box-sizing:border-box; }
+  body { background:#0b0b10; color:#e8e8e8; font-family:Verdana,Arial,sans-serif; margin:0; }
+  a { color:#ffc800; text-decoration:none; }
+  nav { position:sticky; top:0; background:rgba(10,10,15,.95); border-bottom:2px solid #ffc800; padding:12px 20px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; z-index:10; }
+  nav .logo { color:#ffc800; font-weight:bold; font-size:20px; letter-spacing:2px; margin-right:auto; cursor:pointer; }
+  nav a { color:#ddd; font-size:14px; text-transform:uppercase; cursor:pointer; }
+  nav a:hover, nav a.activo { color:#ffc800; }
+  .pagina { display:none; }
+  .pagina.visible { display:block; animation:fade .35s ease; }
+  @keyframes fade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .hero { background:linear-gradient(rgba(0,0,0,.55),rgba(11,11,16,1)),url('https://cdn.akamai.steamstatic.com/steam/apps/225840/library_hero.jpg') center/cover; text-align:center; padding:110px 20px 80px; }
+  .hero h1 { font-size:64px; margin:0; color:#ffc800; letter-spacing:4px; text-shadow:0 0 30px rgba(255,200,0,.5); }
+  .hero h2 { font-size:24px; margin:6px 0; letter-spacing:8px; color:#fff; }
+  .hero p { color:#ccc; max-width:700px; margin:18px auto; line-height:1.6; }
+  .btn { display:inline-block; background:#ffc800; color:#111; font-weight:bold; padding:14px 30px; border-radius:8px; margin:6px; cursor:pointer; }
+  .btn.dark { background:#1c1c28; color:#ffc800; border:1px solid #ffc800; }
+  .wrap { max-width:1100px; margin:0 auto; padding:20px; }
+  h2.titulo { color:#ffc800; font-size:34px; border-bottom:2px solid #ffc800; padding-bottom:8px; letter-spacing:2px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:20px 0; }
+  .card { background:#15151f; border:1px solid #2a2a3a; border-radius:12px; padding:20px; }
+  .card h3 { margin-top:0; color:#ffc800; }
+  .card img { width:100%; border-radius:8px; margin-bottom:12px; }
+  .stat { text-align:center; }
+  .stat .num { font-size:40px; color:#ffc800; font-weight:bold; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; }
+  td, th { border:1px solid #2a2a3a; padding:12px; text-align:left; }
+  th { background:#1c1c28; color:#ffc800; }
+  .online { color:#3cff78; font-weight:bold; }
+  .copy { background:#ffc800; border:0; border-radius:6px; padding:6px 14px; font-weight:bold; cursor:pointer; }
+  .tanque { border-top:5px solid #ff3c3c; } .tanque h3 { color:#ff3c3c; }
+  .asesino { border-top:5px solid #b450ff; } .asesino h3 { color:#b450ff; }
+  .soporte { border-top:5px solid #ffc83c; } .soporte h3 { color:#ffc83c; }
+  .founder { background:linear-gradient(135deg,#1d1a10,#15151f); border:2px solid #ffc800; border-radius:16px; padding:34px; text-align:center; }
+  .founder .crown { font-size:54px; }
+  .founder h3 { color:#ffc800; font-size:38px; margin:8px 0 2px; letter-spacing:3px; }
+  .founder .title { color:#aaa; letter-spacing:4px; text-transform:uppercase; font-size:13px; }
+  .founder p { max-width:760px; margin:18px auto; line-height:1.8; color:#ddd; }
+  .quote { font-style:italic; color:#ffc800; font-size:18px; }
+  .avatar { width:90px; height:90px; border-radius:50%; background:#23232f; border:2px solid #ffc800; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:36px; }
+  .admin { text-align:center; }
+  .rank { color:#ffc800; font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+  .date { color:#888; font-size:12px; }
+  footer { background:#08080c; border-top:2px solid #ffc800; text-align:center; padding:34px 20px; color:#888; margin-top:50px; }
+  @media(max-width:640px){ .hero h1{font-size:40px;} }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>FRAGPOINT REBORN</h1>
-  <p>Servidor Sven Co-op con sistema de niveles, roles y legados</p>
-  <a class="btn" href="#">CONECTARSE AL SERVIDOR</a>
-  <a class="btn alt" href="https://github.com/TU_USUARIO/TU_REPO">GITHUB</a>
-</header>
-
 <nav>
-  <a href="#roles">Roles</a>
-  <a href="#niveles">Niveles</a>
-  <a href="#medallas">Medallas</a>
-  <a href="#prestigio">Prestigio</a>
-  <a href="#comandos">Comandos</a>
-  <a href="#staff">Staff</a>
+  <span class="logo" onclick="irA('home')">FRAGPOINT REBORN</span>
+  <a data-pagina="home" onclick="irA('home')">Home</a>
+  <a data-pagina="servidores" onclick="irA('servidores')">Servidores</a>
+  <a data-pagina="clases" onclick="irA('clases')">Roles</a>
+  <a data-pagina="legados" onclick="irA('legados')">Legados</a>
+  <a data-pagina="fundadores" onclick="irA('fundadores')">Fundadores</a>
+  <a data-pagina="staff" onclick="irA('staff')">Staff</a>
+  <a data-pagina="comunidad" onclick="irA('comunidad')">Comunidad</a>
+  <a data-pagina="noticias" onclick="irA('noticias')">Noticias</a>
 </nav>
 
-<section id="roles">
-  <h2>Los 3 Roles</h2>
-  <p style="margin-bottom:20px;color:#c9d4e3">Al entrar escoges tu rol. Solo se cambia al hacer prestigio. Cada rol tiene 4 habilidades únicas, cap 25 sin prestigio.</p>
-  <div class="cards">
-    <div class="card tanque">
-      <h3>🛡️ TANQUE</h3>
-      <p>El muro del equipo. Aguanta lo que nadie más aguanta.</p>
-      <ul>
-        <li><b>Fuerza</b> +15 HP por nivel</li>
-        <li><b>Armadura</b> +15 AP por nivel</li>
-        <li><b>Bloqueo</b> hasta 50% de anular el golpe</li>
-        <li><b>Resistencia</b> hasta -40% a todo el daño</li>
-      </ul>
-      <div class="legado"><b>LEGADO: Último Aliento</b><br>El golpe que te mataría te deja a 1 HP e invencible unos segundos. Orbe rojo orbitando.</div>
+<!-- ============ HOME ============ -->
+<div class="pagina" id="home">
+  <header class="hero">
+    <h1>FRAGPOINT</h1>
+    <h2>R E B O R N</h2>
+    <p>La leyenda regresa. El servidor cooperativo que marcó a una generación vuelve renovado: roles estilo RPG, niveles, prestigios, legados con maestrías, misiones diarias, top histórico y votación de mapas. Elige tu rol, farmea tu legado.</p>
+    <a class="btn" onclick="irA('servidores')">JUGAR AHORA</a>
+    <a class="btn dark" href="https://www.facebook.com/p/Fragpoint-100050399450784/" target="_blank">FACEBOOK</a>
+  </header>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card stat"><div class="num">2016</div>Año de fundación</div>
+      <div class="card stat"><div class="num">3</div>Roles jugables</div>
+      <div class="card stat"><div class="num">100</div>Niveles por prestigio</div>
+      <div class="card stat"><div class="num">59</div>Mapas en rotación</div>
+      <div class="card stat"><div class="num">5000+</div>Miembros en la comunidad</div>
     </div>
-    <div class="card asesino">
-      <h3>🗡️ ASESINO</h3>
-      <p>Daño puro. Entra, mata y sale volando.</p>
-      <ul>
-        <li><b>Crítico</b> hasta 50% de daño x2</li>
-        <li><b>Daño</b> +2% por nivel</li>
-        <li><b>Robo de Vida</b> te curas con tu daño</li>
-        <li><b>Doble Salto</b> con caída lenta</li>
-      </ul>
-      <div class="legado"><b>LEGADO: Golpe de Gracia</b><br>Un golpe que mata de una, x5/x7/x10 contra bosses. Orbe morado orbitando.</div>
-    </div>
-    <div class="card soporte">
-      <h3>✨ SOPORTE</h3>
-      <p>El que mantiene vivo al equipo. Aureola dorada.</p>
-      <ul>
-        <li><b>Aura Curación</b> HP/seg a aliados cercanos</li>
-        <li><b>Aura Munición</b> balas al equipo cada 5 seg</li>
-        <li><b>Aura Armadura</b> AP/seg a aliados</li>
-        <li><b>Aura Debilidad</b> enemigos reciben más daño</li>
-      </ul>
-      <div class="legado"><b>LEGADO: Resurrección</b><br>Revive automáticamente al aliado que muera cerca tuyo. Con coro de ángeles incluido.</div>
+    <div class="grid">
+      <div class="card"><h3>Elige tu rol</h3><p>Tanque, Asesino o Soporte. Cada uno con 4 habilidades únicas.</p><a onclick="irA('clases')" style="cursor:pointer">Ver roles</a></div>
+      <div class="card"><h3>Misiones diarias</h3><p>3 misiones nuevas cada día en tu pantalla: mata enemigos, juega mapas, asiste o revive. 150 XP cada una y 500 de bonus por completar todas.</p></div>
+      <div class="card"><h3>Farmea tu legado</h3><p>Prestigia en nivel 100 y desbloquea una habilidad permanente. Repite rol y súbela a Maestría III.</p><a onclick="irA('legados')" style="cursor:pointer">Ver legados</a></div>
+      <div class="card"><h3>Top y MVP</h3><p>Top 10 histórico permanente y MVP anunciado al final de cada mapa. Tu nombre puede quedar grabado.</p></div>
+      <div class="card"><h3>Rotación inteligente + RTV</h3><p>El siguiente mapa se sortea entre 59, sin repetir los últimos 15. ¿No te gusta el mapa? Escribe !rtv, nomina tu favorito y vota.</p></div>
+      <div class="card"><h3>Los fundadores</h3><p>Deadcool y Bigote, los que levantaron esta casa en 2016.</p><a onclick="irA('fundadores')" style="cursor:pointer">Conócelos</a></div>
     </div>
   </div>
-</section>
+</div>
 
-<section id="niveles">
-  <h2>Sistema de Niveles</h2>
-  <table>
-    <tr><th>Acción</th><th>XP</th></tr>
-    <tr><td>Kill normal</td><td>50 XP</td></tr>
-    <tr><td>Asistencia</td><td>25 XP</td></tr>
-    <tr><td>Kill a BOSS</td><td>250 XP</td></tr>
-    <tr><td>Asistencia a BOSS</td><td>125 XP</td></tr>
-  </table>
-  <p style="margin-top:16px;color:#c9d4e3">Nivel máximo 100. Cada nivel da 1 punto de habilidad: al 100 tienes justo 100 puntos para tus 4 habilidades al máximo. XP para subir: nivel x 150.</p>
-  <h2 style="margin-top:36px">Rachas</h2>
-  <table>
-    <tr><th>Racha</th><th>Título</th><th>Bonus XP</th></tr>
-    <tr><td>5 kills</td><td>UNSTOPPABLE</td><td>+2%</td></tr>
-    <tr><td>10 kills</td><td>GODLIKE</td><td>+5%</td></tr>
-    <tr><td>20 kills</td><td>RAMPAGE</td><td>+10%</td></tr>
-  </table>
-  <p style="margin-top:16px;color:#c9d4e3">La racha se pierde al morir. Tu título flota sobre tu cabeza para que todos lo vean.</p>
-</section>
-
-<section id="medallas">
-  <h2>Medallas</h2>
-  <table>
-    <tr><th>Medalla</th><th>Kills</th><th>Bonus</th><th>Premio</th></tr>
-    <tr><td>🥉 Novato</td><td>500</td><td>+5% XP</td><td>500 XP</td></tr>
-    <tr><td>🥈 Cazador</td><td>2.000</td><td>+10% XP</td><td>2.000 XP</td></tr>
-    <tr><td>🥇 Asesino</td><td>5.000</td><td>+10% XP, +5% daño</td><td>5.000 XP</td></tr>
-    <tr><td>👑 Leyenda</td><td>10.000</td><td>+15% XP, +10% daño</td><td>10.000 XP</td></tr>
-  </table>
-</section>
-
-<section id="prestigio">
-  <h2>Prestigio y Maestrías</h2>
-  <p style="color:#c9d4e3;margin-bottom:16px">Al llegar a nivel 100 escribes <code>!prestigio</code>: vuelves a nivel 1, escoges rol de nuevo y ganas el <b>Legado</b> de tu rol para siempre. Además el cap de habilidades sube +5 por prestigio, hasta 40. Sin puntos extra: la gracia es especializarte, tipo 40/40/20/0 sacrificando una habilidad.</p>
-  <table>
-    <tr><th>Prestigio</th><th>Cap habilidades</th><th>Bonus XP</th></tr>
-    <tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
-    <tr><td>P1</td><td>30</td><td>+10%</td></tr>
-    <tr><td>P2</td><td>35</td><td>+20%</td></tr>
-    <tr><td>P3+</td><td>40</td><td>+10% por prestigio</td></tr>
-  </table>
-  <p style="margin-top:16px;color:#c9d4e3">¿Repites el mismo rol al prestigiar? Tu legado sube de <b>Maestría I → II → III</b>: menos cooldown y más poder. El tanque fiel no se castiga.</p>
-</section>
-
-<section id="comandos">
-  <h2>Comandos</h2>
-  <table>
-    <tr><th>Comando</th><th>Para qué</th></tr>
-    <tr><td><code>!rol</code></td><td>Escoger tu rol</td></tr>
-    <tr><td><code>!habilidades</code></td><td>Gastar tus puntos</td></tr>
-    <tr><td><code>!xp</code></td><td>Ver tu nivel y progreso</td></tr>
-    <tr><td><code>!reset</code></td><td>Devolver tus puntos y repartir de nuevo</td></tr>
-    <tr><td><code>!medallas</code></td><td>Ver medallas y requisitos</td></tr>
-    <tr><td><code>!prestigio</code></td><td>Prestigiar al nivel 100</td></tr>
-    <tr><td><code>!ayuda</code></td><td>Ayuda general</td></tr>
-  </table>
-</section>
-
-<section id="staff">
-  <h2>Staff</h2>
-  <div class="staff">
-    <div class="member"><div class="avatar">👑</div><div class="owner">[ OWNER ]</div><p>Deadcool</p></div>
-    <div class="member"><div class="avatar">🛡️</div><div class="admin">[ ADMIN ]</div><p>TU_NOMBRE</p></div>
-    <div class="member"><div class="avatar">🛡️</div><div class="admin">[ ADMIN ]</div><p>TU_NOMBRE</p></div>
-    <div class="member"><div class="avatar">🛡️</div><div class="admin">[ ADMIN ]</div><p>TU_NOMBRE</p></div>
+<!-- ============ SERVIDORES ============ -->
+<div class="pagina" id="servidores">
+  <div class="wrap">
+    <h2 class="titulo">Servidores</h2>
+    <p>Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
+    <table>
+      <tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th></th></tr>
+      <tr>
+        <td><b>(PERU) Fragpoint REBORN #1 | RPG Roles-Misiones-RTV</b><br>Roles, misiones diarias, top y legados</td>
+        <td id="ip1">TU-IP-AQUI:27015</td>
+        <td>Cooperativo RPG</td>
+        <td class="online">EN LINEA</td>
+        <td><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td>
+      </tr>
+      <tr>
+        <td><b>FRAGPOINT REBORN #2</b><br>Mapas clasicos y eventos</td>
+        <td id="ip2">TU-IP-AQUI:27016</td>
+        <td>Cooperativo</td>
+        <td class="online">EN LINEA</td>
+        <td><button class="copy" onclick="copyIP('ip2',this)">COPIAR IP</button></td>
+      </tr>
+    </table>
+    <div class="grid">
+      <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op"><h3>Descarga Sven Co-op</h3><p>Es gratis en Steam. Instálalo, abre la consola y conéctate.</p><a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Ir a Steam</a></div>
+      <div class="card"><h3>Tu progreso se guarda</h3><p>Nivel, rol, habilidades, medallas, legados, misiones y tu puesto en el top quedan guardados en el servidor aunque salgas.</p></div>
+      <div class="card"><h3>Sin descargas raras</h3><p>Todo el sistema de roles corre en el servidor. No necesitas instalar nada de tu lado.</p></div>
+      <div class="card"><h3>Todo con !menu</h3><p>Escribe !menu en el chat y tienes tu XP, el top 10, la votación de mapas y la web en un solo menú.</p></div>
+    </div>
   </div>
-</section>
+</div>
 
-<footer>FRAGPOINT REBORN - Hecho por Deadcool - Sven Co-op</footer>
+<!-- ============ ROLES ============ -->
+<div class="pagina" id="clases">
+  <div class="wrap">
+    <h2 class="titulo">Roles</h2>
+    <p>Al entrar eliges tu rol apretando <b>5</b>, y lo llevas hasta el prestigio. Empiezas nivel 1 con 1 punto, cada nivel ganas otro, y al nivel 100 tienes justo 100 puntos: tus 4 habilidades al máximo 25/25. Kill normal 50 XP, asistencia 25, boss 250 y asistencia a boss 125. Subir de nivel cuesta nivel x 150 XP.</p>
+    <div class="grid">
+      <div class="card tanque"><h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p><ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li><li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li><li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul></div>
+      <div class="card asesino"><h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p><ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li><li><b>Robo de Vida:</b> te curas con el daño que haces</li><li><b>Doble Salto:</b> segundo salto en el aire y caída lenta</li></ul></div>
+      <div class="card soporte"><h3>SOPORTE</h3><p>El que mantiene vivo al equipo, con su aureola dorada. Sus auras afectan a los aliados cercanos.</p><ul><li><b>Aura Curación:</b> HP/seg a los aliados</li><li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li><li><b>Aura Armadura:</b> AP/seg a los aliados</li><li><b>Aura Debilidad:</b> los enemigos cercanos reciben más daño</li></ul></div>
+    </div>
+    <div class="card">
+      <h3>Misiones diarias</h3>
+      <p>Cada día tienes 3 misiones en la esquina de tu pantalla, sin escribir nada: <b>mata enemigos</b>, <b>juega mapas</b> y <b>asiste o revive</b>. Las metas cambian a diario y son iguales para todos. Cada misión paga <b>150 XP</b> y completar todas da <b>500 XP de bonus</b>: hasta 950 XP extra al día solo por jugar.</p>
+    </div>
+    <div class="card">
+      <h3>Rachas</h3>
+      <p>Racha de 5 kills: <b>UNSTOPPABLE</b> +2% XP. De 10: <b>GODLIKE</b> +5% XP. De 20: <b>RAMPAGE</b> +10% XP. El título flota sobre tu cabeza y el bonus dura hasta que mueras.</p>
+    </div>
+    <div class="card">
+      <h3>Medallas</h3>
+      <table>
+        <tr><th>Medalla</th><th>Kills</th><th>Bonus permanente</th><th>Premio</th></tr>
+        <tr><td>Novato</td><td>500</td><td>+5% XP</td><td>500 XP</td></tr>
+        <tr><td>Cazador</td><td>2,000</td><td>+10% XP</td><td>2,000 XP</td></tr>
+        <tr><td>Asesino</td><td>5,000</td><td>+10% XP y +5% daño</td><td>5,000 XP</td></tr>
+        <tr><td>Leyenda</td><td>10,000</td><td>+15% XP y +10% daño</td><td>10,000 XP</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LEGADOS ============ -->
+<div class="pagina" id="legados">
+  <div class="wrap">
+    <h2 class="titulo">Prestigio y Legados</h2>
+    <p>Llega a nivel 100 y escribe <b>!prestigio</b>. Vuelves a nivel 1, eliges rol de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
+    <table>
+      <tr><th>Prestigio</th><th>Cap de habilidades</th><th>Bonus XP</th></tr>
+      <tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
+      <tr><td>P1</td><td>30</td><td>+10%</td></tr>
+      <tr><td>P2</td><td>35</td><td>+20%</td></tr>
+      <tr><td>P3 en adelante</td><td>40</td><td>+10% por prestigio</td></tr>
+    </table>
+    <div class="grid">
+      <div class="card tanque"><h3>Ultimo Aliento</h3><p><b>Legado Tanque.</b> El golpe mortal te deja en 1 HP y eres invencible unos segundos con brillo rojo. Un orbe rojo orbita a tu alrededor.</p><ul><li>Maestría I: invencible 5 seg, recarga 60</li><li>Maestría II: invencible 7 seg, recarga 45</li><li>Maestría III: invencible 10 seg, recarga 30 y te curas 50 HP</li></ul></div>
+      <div class="card asesino"><h3>Golpe de Gracia</h3><p><b>Legado Asesino.</b> Tu siguiente golpe mata de una a cualquier enemigo normal. Un orbe morado orbita rápido a tu alrededor.</p><ul><li>Maestría I: boss x5, recarga 60</li><li>Maestría II: boss x7, recarga 45</li><li>Maestría III: boss x10, recarga 30</li></ul></div>
+      <div class="card soporte"><h3>Resurreccion</h3><p><b>Legado Soporte.</b> El aliado que muera cerca tuyo revive automáticamente donde cayó, con aura blanca, coro de ángeles y el mensaje en pantalla de quién lo revivió. La aureola dorada te delata.</p><ul><li>Maestría I: revive con 50% HP, recarga 120</li><li>Maestría II: revive con 75% HP, recarga 90</li><li>Maestría III: revive con 100% HP, recarga 60</li></ul></div>
+    </div>
+    <div class="card">
+      <h3>Maestrías: repetir rol no se castiga</h3>
+      <p>¿Eres tanque de corazón y no quieres jugar otra cosa? Prestigia otra vez como tanque y tu legado sube de <b>Maestría I a II a III</b>: menos recarga y más poder. El cap de habilidades sube igual. O prueba los 3 roles y junta los 3 legados: orbe rojo, orbe morado y aureola dorada a la vez. Ese es el verdadero endgame de Fragpoint Reborn.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FUNDADORES ============ -->
+<div class="pagina" id="fundadores">
+  <div class="wrap">
+    <h2 class="titulo">Los Fundadores</h2>
+    <p style="text-align:center; color:#ccc; max-width:760px; margin:0 auto 30px; line-height:1.7;">
+      Fragpoint nació en <b style="color:#ffc800">2016</b>, y no nació de una sola persona.
+      Nació de dos amigos con una idea: que el cooperativo tuviera una casa,
+      un nombre y una comunidad que durara años. Esta es su historia.
+    </p>
+
+    <div class="founder" style="margin-bottom:24px;">
+      <div class="crown">👑</div>
+      <h3>DEADCOOL</h3>
+      <p class="title">Fundador - Dueño - Creador de Fragpoint</p>
+      <p>El arquitecto. El que soñó Fragpoint en 2016 y lo levantó pieza por pieza: los servidores, los eventos, la fanpage, la comunidad de miles que creció bajo su mando. Nada de esto existiría sin su visión.</p>
+      <p>Hoy vuelve a hacerlo con sus propias manos: Fragpoint Reborn es su obra, programada por él sistema por sistema, rol por rol, legado por legado. Cuando Deadcool decide que algo regresa, regresa.</p>
+      <p class="quote">"Fragpoint no murió. Estaba esperando su prestigio."</p>
+      <p>Si lo ves en el servidor con el rango <b>[ OWNER ]</b> dorado, salúdalo. Estás jugando en su casa.</p>
+    </div>
+
+    <div class="founder">
+      <div class="crown">🤝</div>
+      <h3>BIGOTE</h3>
+      <p class="title">Co-Fundador - Mano Derecha - Desde 2016</p>
+      <p>Todo gran proyecto tiene un segundo nombre, y el de Fragpoint es <b>Bigote</b>. Desde el primer día en 2016, cuando esto era solo una idea entre dos amigos, él estuvo ahí: la mano derecha de Deadcool, el que nunca soltó el proyecto, el que estuvo en las buenas, en las malas y en las madrugadas de servidor vacío.</p>
+      <p>Los servidores se caen, los mapas se acaban, los jugadores van y vienen. Lo que mantiene vivo un proyecto por años es la lealtad, y de eso Bigote es el ejemplo perfecto. Casi una década después, sigue aquí, al lado del fundador, viendo renacer lo que ayudó a crear.</p>
+      <p class="quote">"Los proyectos se hacen con ideas. Las leyendas se hacen con lealtad."</p>
+      <p>Si lo ves en el servidor, respétalo como lo que es: <b>co-fundador de esta casa</b>. Sin Bigote, no hay Fragpoint.</p>
+    </div>
+
+    <div class="grid" style="margin-top:24px;">
+      <div class="card stat"><div class="num">2016</div>Año de fundación</div>
+      <div class="card stat"><div class="num">2</div>Fundadores</div>
+      <div class="card stat"><div class="num">5000+</div>Miembros reunidos</div>
+      <div class="card stat"><div class="num">1</div>Familia</div>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3>Deadcool y Bigote</h3>
+      <p>Dos nombres, una casa. Lo que empezaron en 2016 hoy renace como <b style="color:#ffc800">FRAGPOINT REBORN</b>, y esta vez viene para quedarse.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STAFF ============ -->
+<div class="pagina" id="staff">
+  <div class="wrap">
+    <h2 class="titulo">Administración</h2>
+    <div class="grid">
+      <div class="card admin"><div class="avatar">👑</div><h3>Deadcool</h3><p class="rank">Owner / Fundador</p><p>Creador del servidor y del sistema de roles.</p></div>
+      <div class="card admin"><div class="avatar">🤝</div><h3>Bigote</h3><p class="rank">Co-Fundador</p><p>Mano derecha de Deadcool desde 2016.</p></div>
+      <div class="card admin"><div class="avatar">🛡️</div><h3>Por anunciar</h3><p class="rank">Administrador</p><p>Encargado de eventos y orden en el servidor.</p></div>
+      <div class="card admin"><div class="avatar">⚔️</div><h3>Por anunciar</h3><p class="rank">Moderador</p><p>Apoyo a jugadores nuevos y vigilancia del chat.</p></div>
+      <div class="card admin"><div class="avatar">🎖️</div><h3>¿Tú?</h3><p class="rank">Postulaciones abiertas</p><p>Jugadores activos y respetuosos pueden postular en la comunidad.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COMUNIDAD ============ -->
+<div class="pagina" id="comunidad">
+  <div class="wrap">
+    <h2 class="titulo">Comunidad</h2>
+    <div class="grid">
+      <div class="card"><h3>Fanpage de Facebook</h3><p>Eventos, anuncios, capturas y novedades del retorno. Síguenos y entérate de todo antes que nadie.</p><a class="btn" href="https://www.facebook.com/p/Fragpoint-100050399450784/" target="_blank">IR A LA FANPAGE</a></div>
+      <div class="card"><h3>Grupo de la comunidad</h3><p>Más de 5,000 miembros que crecieron jugando aquí. El grupo sigue siendo el corazón de Fragpoint.</p></div>
+      <div class="card"><h3>Reglas de la casa</h3><p>Respeta a tu equipo, nada de trampas, nada de bloquear mapas. El que ayuda a los nuevos, sube en la comunidad.</p></div>
+    </div>
+    <div class="card">
+      <h3>Preguntas frecuentes</h3>
+      <p><b>¿Necesito descargar algo?</b> Solo Sven Co-op, gratis en Steam.</p>
+      <p><b>¿Puedo cambiar de rol?</b> Solo al hacer prestigio en nivel 100.</p>
+      <p><b>¿Se pierde mi avance?</b> No, se guarda automáticamente en el servidor.</p>
+      <p><b>¿Cómo gasto mis puntos?</b> Escribe !habilidades y elige con los números.</p>
+      <p><b>¿Y si repito el mismo rol al prestigiar?</b> Tu legado sube de Maestría, no pierdes nada.</p>
+      <p><b>¿Qué pasó con Herrero y Médico?</b> Se fusionaron en el Soporte, con las auras de ambos.</p>
+      <p><b>¿Las misiones se reinician?</b> Sí, cada día a medianoche hay metas nuevas. Tu progreso del día se guarda aunque salgas.</p>
+      <p><b>¿Cómo cambio de mapa si no me gusta?</b> Escribe !rtv. Si el 60% del servidor lo pide, sale votación con los mapas nominados.</p>
+      <p><b>¿El top se borra?</b> No, el top 10 histórico es permanente y va por tu cuenta de Steam, aunque cambies de nick.</p>
+    </div>
+    <div class="card">
+      <h3>Comandos</h3>
+      <p><b>!menu</b> menú principal - <b>!rol</b> escoger rol - <b>!habilidades</b> gastar puntos - <b>!xp</b> tu progreso - <b>!misiones</b> misiones de hoy - <b>!top</b> top 10 histórico - <b>!mvp</b> tus kills del mapa - <b>!reset</b> repartir puntos de nuevo - <b>!medallas</b> ver medallas - <b>!prestigio</b> prestigiar en nivel 100 - <b>!ayuda</b> ayuda general</p>
+      <p><b>Mapas:</b> <b>!nextmap</b> siguiente mapa - <b>!rtv</b> votar cambio de mapa - <b>!nominar &lt;mapa&gt;</b> proponer un mapa - <b>!nominaciones</b> ver nominados - <b>!votar &lt;1-5&gt;</b> votar en la elección</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NOTICIAS ============ -->
+<div class="pagina" id="noticias">
+  <div class="wrap">
+    <h2 class="titulo">Noticias y Eventos</h2>
+    <div class="grid">
+      <div class="card"><p class="date">PARCHE ACTUAL</p><h3>Misiones diarias, menú y top</h3><p>Llegan las misiones diarias en tu pantalla con hasta 950 XP extra al día, el menú principal con !menu, el top 10 histórico permanente y el MVP anunciado al final de cada mapa.</p></div>
+      <div class="card"><p class="date">PARCHE ACTUAL</p><h3>Rotación inteligente + RTV</h3><p>Adiós al orden fijo: el siguiente mapa se sortea entre 59 mapas sin repetir los últimos 15 ni la misma serie. Y si el mapa no convence, !rtv y a votar con nominaciones.</p></div>
+      <div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Sistema de Roles</h3><p>Adiós a las 4 clases: ahora son 3 roles con 4 habilidades únicas. Herrero y Médico se fusionan en el Soporte, con aureola dorada y legado de Resurrección.</p></div>
+      <div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Prestigio y Maestrías</h3><p>El prestigio ya no da puntos extra: sube el cap de habilidades +5 hasta 40 para especializarte. Repetir rol sube tu legado a Maestría II y III.</p></div>
+      <div class="card"><p class="date">EVENTO</p><h3>Retorno oficial</h3><p>Semana de reapertura con los veteranos de la comunidad. Trae a tu party de antes.</p></div>
+      <div class="card"><p class="date">2027</p><h3>Lo que viene</h3><p>Eventos aleatorios en el servidor: horas de doble XP y enemigos especiales con recompensa. Esto recién empieza.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><b style="color:#ffc800">FRAGPOINT REBORN</b></p>
+  <p>Fundado en 2016 por Deadcool y Bigote - Elige tu rol, farmea tu legado</p>
+</footer>
+
+<script>
+function irA(pagina){
+  document.querySelectorAll('.pagina').forEach(function(p){ p.classList.remove('visible'); });
+  document.getElementById(pagina).classList.add('visible');
+  document.querySelectorAll('nav a').forEach(function(a){
+    a.classList.toggle('activo', a.dataset.pagina === pagina);
+  });
+  window.scrollTo(0,0);
+  history.replaceState(null, '', '#' + pagina);
+}
+function copyIP(id, btn){
+  var ip = document.getElementById(id).innerText;
+  navigator.clipboard.writeText("connect " + ip);
+  btn.innerText = "COPIADO";
+  setTimeout(function(){ btn.innerText = "COPIAR IP"; }, 2000);
+}
+// Abrir en la pagina del enlace, ejemplo: tuweb.github.io/#fundadores
+var inicial = location.hash.replace('#','');
+if(document.getElementById(inicial)) irA(inicial);
+else irA('home');
+</script>
 </body>
 </html>
