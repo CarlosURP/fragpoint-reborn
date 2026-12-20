@@ -14,7 +14,6 @@
     background-attachment:fixed}
   a{color:#ffc800;text-decoration:none}
   ::selection{background:#ffc800;color:#111}
-
   nav{position:sticky;top:0;background:rgba(8,8,14,.92);backdrop-filter:blur(8px);
     border-bottom:2px solid #ffc800;box-shadow:0 0 24px rgba(255,200,0,.35);
     padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:10}
@@ -25,11 +24,9 @@
     padding:8px 14px;border-radius:20px;border:1px solid transparent;transition:all .25s}
   nav a:hover{color:#ffc800;border-color:#ffc800;transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,200,0,.25)}
   nav a.activo{background:#ffc800;color:#111;font-weight:bold;box-shadow:0 0 20px rgba(255,200,0,.6)}
-
   .pagina{display:none}
   .pagina.visible{display:block;animation:entra .45s cubic-bezier(.2,.9,.3,1.2)}
   @keyframes entra{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
-
   .hero{position:relative;text-align:center;padding:120px 20px 90px;overflow:hidden;
     background:linear-gradient(rgba(0,0,0,.5),rgba(7,7,12,1)),
     url('https://cdn.akamai.steamstatic.com/steam/apps/225840/library_hero.jpg') center/cover}
@@ -47,7 +44,6 @@
   .hero .tema{display:inline-block;position:relative;z-index:1;border:1px solid #ffc800;border-radius:30px;
     padding:10px 26px;color:#ffc800;font-weight:bold;letter-spacing:2px;background:rgba(0,0,0,.55);
     box-shadow:0 0 22px rgba(255,200,0,.35);animation:sube .8s .45s ease both}
-
   .btn{position:relative;display:inline-block;overflow:hidden;background:linear-gradient(180deg,#ffd94d,#ffc800);
     color:#111;font-weight:bold;letter-spacing:1px;padding:15px 34px;border-radius:10px;margin:6px;cursor:pointer;
     box-shadow:0 0 22px rgba(255,200,0,.45);transition:transform .2s,box-shadow .2s;z-index:1}
@@ -58,12 +54,13 @@
   .btn:hover::after{left:130%}
   .btn.dark{background:rgba(20,20,32,.85);color:#ffc800;border:1px solid #ffc800}
   .btn.dark:hover{background:#ffc800;color:#111}
-
   .wrap{max-width:1100px;margin:0 auto;padding:20px}
   h2.titulo{color:#ffc800;font-size:36px;border-bottom:2px solid #ffc800;padding-bottom:8px;letter-spacing:2px;
     text-shadow:0 0 18px rgba(255,200,0,.45)}
+  h3.subtitulo{color:#fff;font-size:24px;margin:36px 0 6px;letter-spacing:1px}
+  h3.subtitulo span{color:#ffc800}
+  .modulo{color:#aaa;line-height:1.7;max-width:820px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:22px 0}
-
   .card{background:linear-gradient(160deg,#181826,#101019);border:1px solid #33334a;border-radius:16px;padding:22px;
     box-shadow:0 10px 28px rgba(0,0,0,.5);transition:transform .25s,border-color .25s,box-shadow .25s;
     animation:sube .6s ease both}
@@ -80,7 +77,6 @@
   .stat .num{font-size:44px;color:#ffc800;font-weight:bold;text-shadow:0 0 18px rgba(255,200,0,.55)}
   .stat:hover .num{animation:rebota .5s ease}
   @keyframes rebota{0%{transform:scale(1)}40%{transform:scale(1.25) rotate(-2deg)}100%{transform:scale(1)}}
-
   table{width:100%;border-collapse:collapse;margin:16px 0;background:rgba(255,255,255,.015)}
   td,th{border:1px solid #2a2a3a;padding:12px;text-align:left}
   th{background:#1c1c28;color:#ffc800;letter-spacing:1px}
@@ -95,13 +91,15 @@
   .coin{color:#ffc800;font-weight:bold;text-shadow:0 0 12px rgba(255,200,0,.6)}
   .precio{font-size:34px;color:#ffc800;font-weight:bold;text-shadow:0 0 18px rgba(255,200,0,.55)}
   .tier{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#aaa}
-
+  .cmd{background:#0b0b14;border:1px solid #2a2a3a;border-left:4px solid #ffc800;border-radius:10px;
+    padding:14px 18px;margin:12px 0;line-height:2}
+  .cmd b{color:#ffc800}
   .tanque{border-top:5px solid #ff3c3c}.tanque h3{color:#ff3c3c}
   .tanque:hover{border-color:#ff3c3c;box-shadow:0 18px 40px rgba(255,60,60,.28)}
   .asesino{border-top:5px solid #b450ff}.asesino h3{color:#b450ff}
   .asesino:hover{border-color:#b450ff;box-shadow:0 18px 40px rgba(180,80,255,.3)}
   .soporte{border-top:5px solid #ffc83c}.soporte h3{color:#ffc83c}
-
+  .soporte:hover{border-color:#ffc83c;box-shadow:0 18px 40px rgba(255,200,60,.28)}
   .lunes{border-top:5px solid #ff3c3c}.lunes h3{color:#ff3c3c}
   .martes{border-top:5px solid #50ff8c}.martes h3{color:#50ff8c}
   .miercoles{border-top:5px solid #50c8ff}.miercoles h3{color:#50c8ff}
@@ -109,7 +107,6 @@
   .viernes{border-top:5px solid #78a0ff}.viernes h3{color:#78a0ff}
   .sabado{border-top:5px solid #c850ff}.sabado h3{color:#c850ff}
   .domingo{border-top:5px solid #ff50c8}.domingo h3{color:#ff50c8}
-
   .founder{background:linear-gradient(135deg,#241d0c,#15151f);border:2px solid #ffc800;border-radius:20px;
     padding:36px;text-align:center;box-shadow:0 0 38px rgba(255,200,0,.25);transition:transform .25s,box-shadow .25s}
   .founder:hover{transform:translateY(-6px);box-shadow:0 0 60px rgba(255,200,0,.5)}
@@ -119,7 +116,6 @@
   .founder .title{color:#aaa;letter-spacing:4px;text-transform:uppercase;font-size:13px}
   .founder p{max-width:760px;margin:18px auto;line-height:1.8;color:#ddd}
   .quote{font-style:italic;color:#ffc800;font-size:19px;text-shadow:0 0 14px rgba(255,200,0,.5)}
-
   .avatar{width:92px;height:92px;border-radius:50%;background:#23232f;border:2px solid #ffc800;margin:0 auto 12px;
     display:flex;align-items:center;justify-content:center;font-size:38px;transition:transform .3s,box-shadow .3s}
   .card:hover .avatar{transform:scale(1.12) rotate(-4deg);box-shadow:0 0 26px rgba(255,200,0,.55)}
@@ -139,22 +135,22 @@
   <span class="logo" onclick="irA('home')">FRAGPOINT REBORN</span>
   <a data-pagina="home" onclick="irA('home')">Home</a>
   <a data-pagina="servidores" onclick="irA('servidores')">Servidores</a>
-  <a data-pagina="clases" onclick="irA('clases')">Roles</a>
+  <a data-pagina="roles" onclick="irA('roles')">Roles</a>
   <a data-pagina="misiones" onclick="irA('misiones')">Misiones</a>
   <a data-pagina="tienda" onclick="irA('tienda')">Tienda</a>
-  <a data-pagina="legados" onclick="irA('legados')">Legados</a>
+  <a data-pagina="competencia" onclick="irA('competencia')">Competencia</a>
   <a data-pagina="fundadores" onclick="irA('fundadores')">Fundadores</a>
   <a data-pagina="staff" onclick="irA('staff')">Staff</a>
   <a data-pagina="comunidad" onclick="irA('comunidad')">Comunidad</a>
   <a data-pagina="noticias" onclick="irA('noticias')">Noticias</a>
 </nav>
 
-<!-- ============ HOME ============ -->
+<!-- ============ HOME: resumen de todo ============ -->
 <div class="pagina" id="home">
   <header class="hero">
     <h1>FRAGPOINT</h1>
     <h2>R E B O R N</h2>
-    <p>La leyenda regresa. El servidor cooperativo que marcó a una generación vuelve renovado: roles estilo RPG, niveles, prestigios, legados con maestrías, misiones temáticas cada día, coins, tienda, top histórico y votación de mapas. Elige tu rol, farmea tu legado.</p>
+    <p>La leyenda regresa. El servidor cooperativo que marcó a una generación vuelve renovado: roles estilo RPG, niveles, prestigios, legados con maestrías, misiones temáticas cada día, coins, tienda, top histórico con ratio, voces de muerte por rol y votación de mapas. Elige tu rol, farmea tu legado.</p>
     <p><span class="tema" id="temaHoy">HOY: CARGANDO...</span></p>
     <a class="btn" onclick="irA('servidores')">JUGAR AHORA</a>
     <a class="btn dark" href="https://www.facebook.com/p/Fragpoint-100050399450784/" target="_blank">FACEBOOK</a>
@@ -169,22 +165,21 @@
       <div class="card stat"><div class="num">5000+</div>Miembros en la comunidad</div>
     </div>
     <div class="grid">
-      <div class="card"><h3>Elige tu rol</h3><p>Tanque, Asesino o Soporte. Cada uno con 4 habilidades únicas.</p><a onclick="irA('clases')">Ver roles</a></div>
-      <div class="card"><h3>Misiones temáticas</h3><p>Cada día de la semana tiene su temática: Lunes de Masacre, Martes del Sanador, Sábado de Cacería. 4 misiones, 5 <span class="coin">COINS</span> al día.</p><a onclick="irA('misiones')">Ver temáticas</a></div>
-      <div class="card"><h3>Tienda de coins</h3><p>Tus coins valen de verdad: cuadro de honor en este portal, administrador por un mes, códigos de sorteo y hasta Yape de 10 soles.</p><a onclick="irA('tienda')">Ver tienda</a></div>
-      <div class="card"><h3>Farmea tu legado</h3><p>Prestigia en nivel 100 y desbloquea una habilidad permanente. Repite rol y súbela a Maestría III.</p><a onclick="irA('legados')">Ver legados</a></div>
-      <div class="card"><h3>Top y MVP</h3><p>Top 10 histórico permanente y MVP anunciado al final de cada mapa. Tu nombre puede quedar grabado.</p></div>
-      <div class="card"><h3>Rotación inteligente + RTV</h3><p>El siguiente mapa se sortea entre 59, sin repetir los últimos 15. ¿No te gusta el mapa? Escribe !rtv, nomina tu favorito y vota.</p></div>
+      <div class="card"><h3>Roles y legados</h3><p>Tanque, Asesino o Soporte, cada uno con 4 habilidades, su locutor que se burla cuando mueres y un legado permanente al prestigiar.</p><a onclick="irA('roles')">Ver roles</a></div>
+      <div class="card"><h3>Misiones temáticas</h3><p>Cada día su temática: Lunes de Masacre, Martes del Sanador, Sábado de Cacería. 4 misiones, 5 <span class="coin">COINS</span> al día.</p><a onclick="irA('misiones')">Ver temáticas</a></div>
+      <div class="card"><h3>Tienda de coins</h3><p>Cuadro de honor en este portal, administrador por un mes, códigos de sorteo y hasta Yape de 10 soles.</p><a onclick="irA('tienda')">Ver tienda</a></div>
+      <div class="card"><h3>Competencia</h3><p>Top 10 histórico con ratio K/D, MVP y Superviviente de cada mapa. Aquí se explica cómo se gana cada título.</p><a onclick="irA('competencia')">Ver competencia</a></div>
+      <div class="card"><h3>Rotación inteligente + RTV</h3><p>El siguiente mapa se sortea entre 59, sin repetir los últimos 15. ¿No te gusta? Escribe !rtv, nomina y vota.</p><a onclick="irA('servidores')">Ver servidores</a></div>
       <div class="card"><h3>Los fundadores</h3><p>Deadcool y Bigote, los que levantaron esta casa en 2016.</p><a onclick="irA('fundadores')">Conócelos</a></div>
     </div>
   </div>
 </div>
 
-<!-- ============ SERVIDORES ============ -->
+<!-- ============ SERVIDORES: conexión y mapas ============ -->
 <div class="pagina" id="servidores">
   <div class="wrap">
     <h2 class="titulo">Servidores</h2>
-    <p>Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
+    <p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
     <table>
       <tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th></th></tr>
       <tr>
@@ -208,25 +203,50 @@
       <div class="card"><h3>Sin descargas raras</h3><p>Todo el sistema de roles corre en el servidor. No necesitas instalar nada de tu lado.</p></div>
       <div class="card"><h3>Todo con !menu</h3><p>Escribe !menu en el chat y tienes tu XP, el top 10, la votación de mapas y la web en un solo menú.</p></div>
     </div>
+    <h3 class="subtitulo">Mapas: <span>rotación y votación</span></h3>
+    <p class="modulo">El siguiente mapa se sortea entre 59 mapas, sin repetir los últimos 15 ni la misma serie. Si el mapa no convence, se vota el cambio.</p>
+    <div class="cmd">
+      <b>!nextmap</b> ver el siguiente mapa<br>
+      <b>!rtv</b> pedir votación de cambio, si el 60% lo pide sale la elección<br>
+      <b>!nominar &lt;mapa&gt;</b> proponer un mapa para la votación<br>
+      <b>!nominaciones</b> ver los mapas nominados<br>
+      <b>!votar &lt;1-5&gt;</b> votar en la elección
+    </div>
   </div>
 </div>
 
-<!-- ============ ROLES ============ -->
-<div class="pagina" id="clases">
+<!-- ============ ROLES: XP, habilidades, legados y sus comandos ============ -->
+<div class="pagina" id="roles">
   <div class="wrap">
     <h2 class="titulo">Roles</h2>
-    <p>Al entrar eliges tu rol apretando <b>5</b>, y lo llevas hasta el prestigio. Empiezas nivel 1 con 1 punto, cada nivel ganas otro, y al nivel 100 tienes justo 100 puntos: tus 4 habilidades al máximo 25/25. Al llegar a 100 la XP se congela y toca prestigiar. Kill normal 50 XP, asistencia 25, boss 250 y asistencia a boss 125. Subir de nivel cuesta nivel x 150 XP.</p>
+    <p class="modulo">En este módulo hablamos solo de tu personaje: cómo ganas XP, las habilidades de cada rol, rachas, medallas, prestigio, legados y los comandos para manejarlo todo.</p>
+
+    <h3 class="subtitulo">1. XP y <span>niveles</span></h3>
+    <p class="modulo">Al entrar eliges tu rol apretando <b>5</b>, y lo llevas hasta el prestigio. Empiezas nivel 1 con 1 punto, cada nivel ganas otro, y al nivel 100 tienes justo 100 puntos: tus 4 habilidades al máximo 25/25. Al llegar a 100 la XP se congela y toca prestigiar.</p>
+    <table>
+      <tr><th>Acción</th><th>XP</th></tr>
+      <tr><td>Kill normal</td><td>50 XP</td></tr>
+      <tr><td>Asistencia</td><td>25 XP</td></tr>
+      <tr><td>Kill a boss</td><td>250 XP</td></tr>
+      <tr><td>Asistencia a boss</td><td>125 XP</td></tr>
+      <tr><td>Subir de nivel</td><td>Cuesta nivel x 150 XP</td></tr>
+    </table>
+
+    <h3 class="subtitulo">2. Los 3 roles y sus <span>habilidades</span></h3>
     <div class="grid">
       <div class="card tanque"><h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p><ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li><li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li><li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul></div>
       <div class="card asesino"><h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p><ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li><li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li><li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul></div>
       <div class="card soporte"><h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores según tus auras y un anillo de luz en el suelo que marca tu alcance.</p><ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li><li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li><li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li><li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul></div>
     </div>
-    <div class="card">
-      <h3>Rachas</h3>
-      <p>Racha de 5 kills: <b>UNSTOPPABLE</b> +2% XP. De 10: <b>GODLIKE</b> +5% XP. De 20: <b>RAMPAGE</b> +10% XP. El título flota sobre tu cabeza y el bonus dura hasta que mueras.</p>
+
+    <h3 class="subtitulo">3. Rachas y <span>voces de muerte</span></h3>
+    <div class="grid">
+      <div class="card"><h3>Rachas</h3><p>Racha de 5 kills: <b>UNSTOPPABLE</b> +2% XP. De 10: <b>GODLIKE</b> +5% XP. De 20: <b>RAMPAGE</b> +10% XP. El título flota sobre tu cabeza y el bonus dura hasta que mueras.</p></div>
+      <div class="card"><h3>Voces de muerte</h3><p>Cada rol tiene su locutor que anuncia tu caída:</p><ul><li><b>Tanque:</b> "¡Han asesinado a nuestro tanque... IMPOSIBLE!"</li><li><b>Asesino:</b> "Un asesino mató a nuestro asesino."</li><li><b>Soporte:</b> "Nuestro médico necesita un médico. Ja, ja, ja."</li></ul><p>Morir en Fragpoint ya no es gratis: encima te narran.</p></div>
     </div>
+
+    <h3 class="subtitulo">4. <span>Medallas</span></h3>
     <div class="card">
-      <h3>Medallas</h3>
       <table>
         <tr><th>Medalla</th><th>Kills</th><th>Bonus permanente</th><th>Premio</th></tr>
         <tr><td>Novato</td><td>500</td><td>+5% XP</td><td>500 XP</td></tr>
@@ -235,56 +255,9 @@
         <tr><td>Leyenda</td><td>10,000</td><td>+15% XP y +10% daño</td><td>10,000 XP</td></tr>
       </table>
     </div>
-  </div>
-</div>
 
-<!-- ============ MISIONES ============ -->
-<div class="pagina" id="misiones">
-  <div class="wrap">
-    <h2 class="titulo">Misiones Temáticas</h2>
-    <p>Cada día de la semana tiene su propia temática con <b>4 misiones</b>, visibles en la esquina de tu pantalla sin escribir nada. La primera siempre es matar enemigos, y la cantidad cambia según el día: los días de masacre pide más, los días de equipo pide menos. Cada misión paga <b>1 <span class="coin">COIN</span></b> y completar las 4 da <b>1 coin de bonus</b>: hasta <b>5 coins al día</b>. Al entrar al servidor se te anuncia la temática del día en pantalla.</p>
-    <div class="grid">
-      <div class="card lunes" data-dia="1"><h3>LUNES: MASACRE</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 10 con granada</li><li>Mata 20 headcrabs</li></ul></div>
-      <div class="card martes" data-dia="2"><h3>MARTES: EL SANADOR</h3><ul><li>Mata enemigos, cantidad baja</li><li>Cura 300 de vida a aliados</li><li>Recarga 400 de armadura agarrando baterías</li><li>Revive 5 aliados</li></ul><p>El día del Soporte. La armadura que te regenera un aura no cuenta, solo la que farmeas tú.</p></div>
-      <div class="card miercoles" data-dia="3"><h3>MIÉRCOLES: EL EXPLORADOR</h3><ul><li>Mata enemigos, cantidad normal</li><li>Juega 4 mapas</li><li>Recoge 25 objetos</li><li>Sobrevive 15 minutos acumulados</li></ul><p>Un mapa solo cuenta si juegas mínimo 3 minutos y haces 5 kills o asistencias. Nada de cambiar de mapa a cada rato.</p></div>
-      <div class="card jueves" data-dia="4"><h3>JUEVES: EL ARSENAL</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 15 con escopeta</li><li>Mata 10 con gauss o egon</li><li>Mata 5 a melee</li></ul></div>
-      <div class="card viernes" data-dia="5"><h3>VIERNES: EL ESCUADRÓN</h3><ul><li>Mata enemigos, cantidad baja</li><li>Haz 15 asistencias</li><li>Mata 30 enemigos cerca de un aliado</li><li>Revive 3 aliados</li></ul></div>
-      <div class="card sabado" data-dia="6"><h3>SÁBADO: LA CACERÍA</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 15 enemigos voladores</li><li>Haz una racha de 15 sin morir</li></ul></div>
-      <div class="card domingo" data-dia="0"><h3>DOMINGO: EL CAOS</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 10 con explosivos</li><li>Haz 8,000 de daño total</li><li>Mata 10 headcrabs o zombies</li></ul></div>
-    </div>
-    <div class="card">
-      <h3>Reglas de las misiones</h3>
-      <p>Las metas son iguales para todos el mismo día y se reinician a medianoche. Tu progreso del día se guarda aunque salgas del servidor. Escribe <b>!misiones</b> para ver tu avance y <b>!coins</b> para ver tu cartera.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ============ TIENDA ============ -->
-<div class="pagina" id="tienda">
-  <div class="wrap">
-    <h2 class="titulo">Tienda de Coins</h2>
-    <p>Las coins se ganan solo jugando las misiones diarias, máximo 5 al día. Nada de la tienda te da ventaja en el juego: es estatus, suerte y premios reales. Escribe <b>!tienda</b> en el servidor, compra, y te llega un <b>código único</b> que le mandas a un admin para reclamar. Guarda tu código, sin código no hay premio.</p>
-    <div class="grid">
-      <div class="card"><p class="tier">Tier Low</p><h3>Status en el Portal</h3><div class="precio">20 COINS</div><p>Tu nombre y tu foto en el <b>Cuadro de Honor</b> de este portal por una semana, con marco dorado. Que todos sepan quién manda.</p></div>
-      <div class="card"><p class="tier">Tier Medio</p><h3>Administrador por 1 mes</h3><div class="precio">120 COINS</div><p>Privilegios de administrador por un mes: kick, mute y cambio de mapa. Cupos limitados y con reglas: si abusas, se te quita sin devolución.</p></div>
-      <div class="card"><p class="tier">Tier Alto</p><h3>Código de Sorteo</h3><div class="precio">30 COINS</div><p>Un ticket para el sorteo del mes. Puedes comprar varios códigos y aumentar tus chances. El premio se anuncia cada mes en la comunidad.</p></div>
-      <div class="card"><p class="tier">Tier Premium</p><h3>Yape 10 Soles</h3><div class="precio">180 COINS</div><p>El premio mayor: 10 soles directo a tu Yape. Solo para los que farmean en serio, mes y medio de misiones.</p></div>
-    </div>
-    <h2 class="titulo">Cuadro de Honor</h2>
-    <p>Los que canjearon su Status aparecen aquí. ¿Quieres tu nombre en dorado? Son 20 coins.</p>
-    <div class="grid">
-      <div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
-      <div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
-      <div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ LEGADOS ============ -->
-<div class="pagina" id="legados">
-  <div class="wrap">
-    <h2 class="titulo">Prestigio y Legados</h2>
-    <p>Llega a nivel 100 y escribe <b>!prestigio</b>. Vuelves a nivel 1, eliges rol de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
+    <h3 class="subtitulo">5. Prestigio y <span>legados</span></h3>
+    <p class="modulo">Llega a nivel 100 y escribe <b>!prestigio</b>. Vuelves a nivel 1, eliges rol de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
     <table>
       <tr><th>Prestigio</th><th>Cap de habilidades</th><th>Bonus XP</th></tr>
       <tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
@@ -300,6 +273,100 @@
     <div class="card">
       <h3>Maestrías: repetir rol no se castiga</h3>
       <p>¿Eres tanque de corazón y no quieres jugar otra cosa? Prestigia otra vez como tanque y tu legado sube de <b>Maestría I a II a III</b>: menos recarga y más poder. El cap de habilidades sube igual. O prueba los 3 roles y junta los 3 legados: orbe rojo, orbe morado, aureola y alas a la vez. Ese es el verdadero endgame de Fragpoint Reborn.</p>
+    </div>
+
+    <h3 class="subtitulo">6. Comandos de <span>tu personaje</span></h3>
+    <div class="cmd">
+      <b>!rol</b> escoger rol al entrar<br>
+      <b>!habilidades</b> gastar tus puntos, elige con los números<br>
+      <b>!xp</b> ver tu nivel, XP y puntos sin gastar<br>
+      <b>!reset</b> repartir tus puntos de nuevo<br>
+      <b>!medallas</b> ver tus medallas<br>
+      <b>!prestigio</b> prestigiar al llegar a nivel 100
+    </div>
+  </div>
+</div>
+
+<!-- ============ MISIONES: temáticas y coins ============ -->
+<div class="pagina" id="misiones">
+  <div class="wrap">
+    <h2 class="titulo">Misiones Temáticas</h2>
+    <p class="modulo">En este módulo hablamos solo de las misiones del día y de cómo se ganan las coins. Cada día de la semana tiene su temática con <b>4 misiones</b>, visibles en la esquina de tu pantalla sin escribir nada. La primera siempre es matar enemigos, y la cantidad cambia según el día. Cada misión paga <b>1 <span class="coin">COIN</span></b> y completar las 4 da <b>1 coin de bonus</b>: hasta <b>5 coins al día</b>.</p>
+    <div class="grid">
+      <div class="card lunes" data-dia="1"><h3>LUNES: MASACRE</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 10 con granada</li><li>Mata 20 headcrabs</li></ul></div>
+      <div class="card martes" data-dia="2"><h3>MARTES: EL SANADOR</h3><ul><li>Mata enemigos, cantidad baja</li><li>Cura 300 de vida a aliados</li><li>Recarga 400 de armadura agarrando baterías</li><li>Revive 5 aliados</li></ul><p>El día del Soporte. La armadura que te regenera un aura no cuenta, solo la que farmeas tú.</p></div>
+      <div class="card miercoles" data-dia="3"><h3>MIÉRCOLES: EL EXPLORADOR</h3><ul><li>Mata enemigos, cantidad normal</li><li>Juega 4 mapas</li><li>Recoge 25 objetos</li><li>Sobrevive 15 minutos acumulados</li></ul><p>Un mapa solo cuenta si juegas mínimo 3 minutos y haces 5 kills o asistencias. Nada de cambiar de mapa a cada rato.</p></div>
+      <div class="card jueves" data-dia="4"><h3>JUEVES: EL ARSENAL</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 15 con escopeta</li><li>Mata 10 con gauss o egon</li><li>Mata 5 a melee</li></ul></div>
+      <div class="card viernes" data-dia="5"><h3>VIERNES: EL ESCUADRÓN</h3><ul><li>Mata enemigos, cantidad baja</li><li>Haz 15 asistencias</li><li>Mata 30 enemigos cerca de un aliado</li><li>Revive 3 aliados</li></ul></div>
+      <div class="card sabado" data-dia="6"><h3>SÁBADO: LA CACERÍA</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 15 enemigos voladores</li><li>Haz una racha de 15 sin morir</li></ul></div>
+      <div class="card domingo" data-dia="0"><h3>DOMINGO: EL CAOS</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 10 con explosivos</li><li>Haz 8,000 de daño total</li><li>Mata 10 headcrabs o zombies</li></ul></div>
+    </div>
+    <div class="card">
+      <h3>Reglas de las misiones</h3>
+      <p>Las metas son iguales para todos el mismo día y se reinician a medianoche. Tu progreso del día se guarda aunque salgas del servidor. Al entrar se te anuncia la temática del día en pantalla.</p>
+    </div>
+    <div class="cmd">
+      <b>!misiones</b> ver tu avance de hoy<br>
+      <b>!coins</b> o <b>!cartera</b> ver tu saldo
+    </div>
+  </div>
+</div>
+
+<!-- ============ TIENDA: gastar coins ============ -->
+<div class="pagina" id="tienda">
+  <div class="wrap">
+    <h2 class="titulo">Tienda de Coins</h2>
+    <p class="modulo">En este módulo hablamos solo de gastar coins. Se ganan jugando las misiones diarias, máximo 5 al día. Nada de la tienda te da ventaja en el juego: es estatus, suerte y premios reales. Compras en el servidor y te llega un <b>código único</b> que le mandas a un admin para reclamar. Guarda tu código, sin código no hay premio.</p>
+    <div class="grid">
+      <div class="card"><p class="tier">Tier Low</p><h3>Status en el Portal</h3><div class="precio">20 COINS</div><p>Tu nombre y tu foto en el <b>Cuadro de Honor</b> de este portal por una semana, con marco dorado. Que todos sepan quién manda.</p></div>
+      <div class="card"><p class="tier">Tier Medio</p><h3>Administrador por 1 mes</h3><div class="precio">120 COINS</div><p>Privilegios de administrador por un mes: kick, mute y cambio de mapa. Cupos limitados y con reglas: si abusas, se te quita sin devolución.</p></div>
+      <div class="card"><p class="tier">Tier Alto</p><h3>Código de Sorteo</h3><div class="precio">30 COINS</div><p>Un ticket para el sorteo del mes. Puedes comprar varios códigos y aumentar tus chances. El premio se anuncia cada mes en la comunidad.</p></div>
+      <div class="card"><p class="tier">Tier Premium</p><h3>Yape 10 Soles</h3><div class="precio">180 COINS</div><p>El premio mayor: 10 soles directo a tu Yape. Solo para los que farmean en serio, mes y medio de misiones.</p></div>
+    </div>
+    <div class="cmd">
+      <b>!tienda</b> abrir la tienda en el servidor<br>
+      <b>!coins</b> o <b>!cartera</b> ver tu saldo antes de comprar
+    </div>
+    <h2 class="titulo">Cuadro de Honor</h2>
+    <p>Los que canjearon su Status aparecen aquí. ¿Quieres tu nombre en dorado? Son 20 coins.</p>
+    <div class="grid">
+      <div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
+      <div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
+      <div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COMPETENCIA: top, MVP, superviviente ============ -->
+<div class="pagina" id="competencia">
+  <div class="wrap">
+    <h2 class="titulo">Competencia</h2>
+    <p class="modulo">En este módulo hablamos solo de competir: el top histórico de por vida y los títulos de cada mapa. Son dos cosas distintas y aquí va cada una por separado.</p>
+
+    <h3 class="subtitulo">1. Top 10 histórico: <span>el de por vida</span></h3>
+    <p class="modulo">Cada monstruo que matas suma 1 kill a tu histórico y cada vez que mueres suma 1 muerte, para siempre. Va por tu cuenta de Steam, así que si cambias de nick no pierdes tu puesto, el nombre se actualiza solo.</p>
+    <div class="grid">
+      <div class="card"><h3>Cómo se ordena</h3><p>Por <b>kills totales</b>, de mayor a menor. Nada más. El que más ha farmeado desde que existe el servidor va primero.</p></div>
+      <div class="card"><h3>Qué es el ratio</h3><p>Tus kills divididas entre tus muertes. Ratio <b>3.91</b> significa que matas casi 4 enemigos por cada vez que mueres. Es solo informativo, <b>no ordena el top</b>: puedes tener el mejor ratio del servidor y estar séptimo si tienes menos kills que los de arriba.</p></div>
+      <div class="card"><h3>Tu línea</h3><p>Debajo del top 10 siempre sale tu línea con tus kills, muertes y ratio, aunque no estés entre los 10 primeros.</p></div>
+    </div>
+
+    <h3 class="subtitulo">2. MVP y Superviviente: <span>solo de ese mapa</span></h3>
+    <p class="modulo">Estos títulos cuentan <b>solo el mapa actual</b> y se reinician a cero en cada cambio de mapa. Se anuncian en el chat 15 segundos antes de que se acabe el tiempo del mapa.</p>
+    <div class="grid">
+      <div class="card"><h3>🏆 MVP del mapa</h3><p>El jugador con <b>más kills de monstruos en ese mapa</b>. Ejemplo: "MVP DEL MAPA: JAVIIII4 con 30 kills". Solo cuentan monstruos, no kills a jugadores.</p></div>
+      <div class="card"><h3>🛡️ Superviviente</h3><p>El jugador con <b>menos muertes en ese mapa</b>. Ejemplo: "Superviviente: EzLife con solo 1 muerte". Si el MVP también es el que menos murió, el título pasa al siguiente, nadie se lleva los dos.</p></div>
+    </div>
+
+    <h3 class="subtitulo">3. Comandos de <span>competencia</span></h3>
+    <div class="cmd">
+      <b>!top</b> o <b>!stats</b> ver el top 10 histórico con ratio y tu línea<br>
+      <b>!mvp</b> ver <b>tus</b> kills y muertes del mapa actual, para saber cómo vas antes del anuncio<br>
+      <b>!menu</b> menú principal, también trae el top 10
+    </div>
+    <div class="card">
+      <h3>En resumen</h3>
+      <p>El <b>MVP</b> es quién la rompió en este mapa. El <b>top</b> es quién ha farmeado más desde que existe el servidor. Y el <b>ratio</b> es tu eficiencia, para presumir o para esconderte.</p>
     </div>
   </div>
 </div>
@@ -344,24 +411,31 @@
   </div>
 </div>
 
-<!-- ============ STAFF ============ -->
+<!-- ============ STAFF: solo administración ============ -->
 <div class="pagina" id="staff">
   <div class="wrap">
     <h2 class="titulo">Administración</h2>
+    <p class="modulo">En este módulo hablamos solo del staff: quiénes administran la casa y cómo llegar a ser uno de ellos.</p>
     <div class="grid">
       <div class="card admin"><div class="avatar">👑</div><h3>Deadcool</h3><p class="rank">Owner / Fundador</p><p>Creador del servidor y del sistema de roles.</p></div>
       <div class="card admin"><div class="avatar">🤝</div><h3>Bigote</h3><p class="rank">Co-Fundador</p><p>Mano derecha de Deadcool desde 2016.</p></div>
       <div class="card admin"><div class="avatar">🛡️</div><h3>Por anunciar</h3><p class="rank">Administrador</p><p>Encargado de eventos y orden en el servidor.</p></div>
       <div class="card admin"><div class="avatar">⚔️</div><h3>Por anunciar</h3><p class="rank">Moderador</p><p>Apoyo a jugadores nuevos y vigilancia del chat.</p></div>
-      <div class="card admin"><div class="avatar">🎖️</div><h3>¿Tú?</h3><p class="rank">Postulaciones abiertas</p><p>Jugadores activos y respetuosos pueden postular en la comunidad. También puedes ganar el admin por un mes en la tienda de coins.</p></div>
+      <div class="card admin"><div class="avatar">🎖️</div><h3>¿Tú?</h3><p class="rank">Postulaciones abiertas</p><p>Jugadores activos y respetuosos pueden postular en la comunidad.</p></div>
+    </div>
+    <div class="card">
+      <h3>¿Cómo ser admin?</h3>
+      <p>Hay dos caminos: postular en la comunidad siendo jugador activo y respetuoso, o canjear el <b>Administrador por 1 mes</b> en la tienda de coins por 120 coins. En ambos casos, si abusas del cargo se te quita.</p>
+      <a onclick="irA('tienda')">Ver la tienda</a>
     </div>
   </div>
 </div>
 
-<!-- ============ COMUNIDAD ============ -->
+<!-- ============ COMUNIDAD: redes, reglas y FAQ ============ -->
 <div class="pagina" id="comunidad">
   <div class="wrap">
     <h2 class="titulo">Comunidad</h2>
+    <p class="modulo">En este módulo hablamos solo de la comunidad: redes, reglas de la casa y preguntas frecuentes. Los comandos de cada sistema están en su propio módulo.</p>
     <div class="grid">
       <div class="card"><h3>Fanpage de Facebook</h3><p>Eventos, anuncios, capturas y novedades del retorno. Síguenos y entérate de todo antes que nadie.</p><a class="btn" href="https://www.facebook.com/p/Fragpoint-100050399450784/" target="_blank">IR A LA FANPAGE</a></div>
       <div class="card"><h3>Grupo de la comunidad</h3><p>Más de 5,000 miembros que crecieron jugando aquí. El grupo sigue siendo el corazón de Fragpoint.</p></div>
@@ -372,7 +446,6 @@
       <p><b>¿Necesito descargar algo?</b> Solo Sven Co-op, gratis en Steam.</p>
       <p><b>¿Puedo cambiar de rol?</b> Solo al hacer prestigio en nivel 100.</p>
       <p><b>¿Se pierde mi avance?</b> No, se guarda automáticamente en el servidor.</p>
-      <p><b>¿Cómo gasto mis puntos?</b> Escribe !habilidades y elige con los números.</p>
       <p><b>¿Y si repito el mismo rol al prestigiar?</b> Tu legado sube de Maestría, no pierdes nada.</p>
       <p><b>¿Qué pasó con Herrero y Médico?</b> Se fusionaron en el Soporte, con las auras de ambos.</p>
       <p><b>¿Las misiones son iguales todos los días?</b> No. Cada día de la semana tiene su temática con 4 misiones distintas.</p>
@@ -380,11 +453,12 @@
       <p><b>¿Compré algo, y ahora?</b> Te llega un código único en el chat. Mándaselo a un admin para reclamar tu premio.</p>
       <p><b>¿Cómo cambio de mapa si no me gusta?</b> Escribe !rtv. Si el 60% del servidor lo pide, sale votación con los mapas nominados.</p>
       <p><b>¿El top se borra?</b> No, el top 10 histórico es permanente y va por tu cuenta de Steam, aunque cambies de nick.</p>
+      <p><b>¿Por qué estoy debajo de alguien con peor ratio?</b> Porque el top ordena por kills totales, el ratio es solo tu eficiencia.</p>
+      <p><b>¿Quién es el que se burla cuando muero?</b> El locutor de tu rol. Cada rol tiene el suyo.</p>
     </div>
-    <div class="card">
-      <h3>Comandos</h3>
-      <p><b>!menu</b> menú principal - <b>!rol</b> escoger rol - <b>!habilidades</b> gastar puntos - <b>!xp</b> tu progreso - <b>!misiones</b> misiones de hoy - <b>!coins</b> o <b>!cartera</b> tu saldo - <b>!tienda</b> comprar con coins - <b>!top</b> top 10 histórico - <b>!mvp</b> tus kills del mapa - <b>!reset</b> repartir puntos de nuevo - <b>!medallas</b> ver medallas - <b>!prestigio</b> prestigiar en nivel 100 - <b>!ayuda</b> ayuda general</p>
-      <p><b>Mapas:</b> <b>!nextmap</b> siguiente mapa - <b>!rtv</b> votar cambio de mapa - <b>!nominar &lt;mapa&gt;</b> proponer un mapa - <b>!nominaciones</b> ver nominados - <b>!votar &lt;1-5&gt;</b> votar en la elección</p>
+    <div class="cmd">
+      <b>!menu</b> menú principal con todo<br>
+      <b>!ayuda</b> ayuda general en el servidor
     </div>
   </div>
 </div>
@@ -394,9 +468,10 @@
   <div class="wrap">
     <h2 class="titulo">Noticias y Eventos</h2>
     <div class="grid">
-      <div class="card"><p class="date">PARCHE ACTUAL v10.0</p><h3>Misiones temáticas y tienda de coins</h3><p>Adiós a las 3 misiones repetidas: cada día tiene su temática, de la Masacre del lunes al Caos del domingo. Las misiones ya no dan XP, dan COINS, y las coins se gastan en la tienda: cuadro de honor, admin por un mes, sorteo y Yape de 10 soles.</p></div>
-      <div class="card"><p class="date">PARCHE ACTUAL v10.0</p><h3>Alas, luciérnagas y estelas</h3><p>El Soporte con legado luce alas de luz que crecen con su maestría, luciérnagas de colores según sus auras y un anillo en el suelo que marca su alcance. Los orbes del Tanque y el Asesino ahora dejan estela.</p></div>
-      <div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Menú, top y MVP</h3><p>El menú principal con !menu, el top 10 histórico permanente y el MVP anunciado al final de cada mapa.</p></div>
+      <div class="card"><p class="date">PARCHE ACTUAL v10.1</p><h3>Voces de muerte y ratio en el top</h3><p>Cada rol ahora tiene su locutor: si cae el tanque, el servidor no lo puede creer. Si cae el médico, alguien que llame a un médico. Además el !top ahora muestra tu ratio K/D con dos decimales, para que presumas o te escondas.</p></div>
+      <div class="card"><p class="date">PARCHE ANTERIOR v10.0</p><h3>Misiones temáticas y tienda de coins</h3><p>Adiós a las 3 misiones repetidas: cada día tiene su temática, de la Masacre del lunes al Caos del domingo. Las misiones ya no dan XP, dan COINS, y las coins se gastan en la tienda: cuadro de honor, admin por un mes, sorteo y Yape de 10 soles.</p></div>
+      <div class="card"><p class="date">PARCHE ANTERIOR v10.0</p><h3>Alas, luciérnagas y estelas</h3><p>El Soporte con legado luce alas de luz que crecen con su maestría, luciérnagas de colores según sus auras y un anillo en el suelo que marca su alcance. Los orbes del Tanque y el Asesino ahora dejan estela.</p></div>
+      <div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Menú, top y MVP</h3><p>El menú principal con !menu, el top 10 histórico permanente, el MVP y el Superviviente anunciados al final de cada mapa.</p></div>
       <div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Rotación inteligente + RTV</h3><p>Adiós al orden fijo: el siguiente mapa se sortea entre 59 mapas sin repetir los últimos 15 ni la misma serie. Y si el mapa no convence, !rtv y a votar con nominaciones.</p></div>
       <div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Sistema de Roles y Maestrías</h3><p>3 roles con 4 habilidades únicas, prestigio que sube el cap hasta 40 y legados que suben a Maestría II y III si repites rol.</p></div>
       <div class="card"><p class="date">EVENTO</p><h3>Retorno oficial</h3><p>Semana de reapertura con los veteranos de la comunidad. Trae a tu party de antes.</p></div>
@@ -418,8 +493,10 @@ document.querySelectorAll('[data-dia]').forEach(function(c){
   if(parseInt(c.dataset.dia)===hoy) c.classList.add('hoy');
 });
 function irA(pagina){
+  if(pagina==='clases'||pagina==='legados') pagina='roles';
   document.querySelectorAll('.pagina').forEach(function(p){p.classList.remove('visible')});
   var el=document.getElementById(pagina);
+  if(!el) el=document.getElementById('home');
   void el.offsetWidth;
   el.classList.add('visible');
   document.querySelectorAll('nav a').forEach(function(a){
@@ -435,7 +512,7 @@ function copyIP(id,btn){
   setTimeout(function(){btn.innerText="COPIAR IP"},2000);
 }
 var inicial=location.hash.replace('#','');
-if(document.getElementById(inicial)) irA(inicial);
+if(inicial) irA(inicial);
 else irA('home');
 </script>
 </body>
