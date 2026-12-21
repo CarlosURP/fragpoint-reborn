@@ -6,7 +6,7 @@
 <title>FRAGPOINT REBORN - Portal Oficial</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:#0d1117;color:#d6deeb;font-family:'Segoe UI',Verdana,Arial,sans-serif;margin:0;overflow-x:hidden;background-image:radial-gradient(ellipse at 50% -10%,rgba(56,189,248,.10),transparent 55%),radial-gradient(ellipse at 100% 30%,rgba(167,139,250,.07),transparent 50%)}
+body{background:#0d1117;color:#d6deeb;font-family:'Segoe UI',Verdana,Arial,sans-serif;margin:0;overflow-x:hidden;background-image:radial-gradient(ellipse at 50% -10%,rgba(56,189,248,.10),transparent 55%),radial-gradient(ellipse at 100% 30%,rgba(245,197,24,.06),transparent 50%)}
 a{color:#38bdf8;text-decoration:none}::selection{background:#38bdf8;color:#0d1117}
 nav{position:sticky;top:0;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a3a;box-shadow:0 4px 20px rgba(0,0,0,.5);padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;z-index:10}
 nav .logo{color:#f5c518;font-weight:800;font-size:20px;letter-spacing:2px;margin-right:auto;cursor:pointer}
@@ -16,19 +16,16 @@ nav a:hover{color:#e6edf3;background:#161e2a}
 nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
 .pagina{display:none}.pagina.visible{display:block;animation:entra .35s ease}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero{position:relative;text-align:center;padding:110px 20px 80px;overflow:hidden;background:linear-gradient(rgba(10,14,20,.62),#0d1117),url('https://cdn.akamai.steamstatic.com/steam/apps/225840/library_hero.jpg') center/cover}
-.hero h1{font-size:68px;margin:0;color:#f0f6fc;letter-spacing:6px;font-weight:800}
-.hero h1 b{color:#f5c518}
-.hero h2{font-size:22px;margin:6px 0;letter-spacing:14px;color:#8b9bb4;font-weight:300}
-.hero p{color:#c3cede;max-width:720px;margin:20px auto;line-height:1.7}
-.hero .tema{display:inline-block;border:1px solid #1e3a4f;border-left:4px solid #38bdf8;border-radius:6px;padding:9px 22px;color:#7dd3fc;font-weight:700;letter-spacing:2px;background:rgba(13,20,30,.85);font-size:13px}
+.hero{position:relative;text-align:center;padding:230px 20px 70px;overflow:hidden;background:linear-gradient(rgba(10,14,20,.05) 40%,rgba(13,17,23,.92) 82%,#0d1117),url('PORTADA.png') center top/cover no-repeat}
+.hero p{color:#e6edf3;max-width:720px;margin:20px auto;line-height:1.7;text-shadow:0 2px 10px #000}
+.hero .tema{display:inline-block;border:1px solid #f5c518;border-left:4px solid #f5c518;border-radius:6px;padding:9px 22px;color:#f5c518;font-weight:700;letter-spacing:2px;background:rgba(13,20,30,.88);font-size:13px}
 .btn{display:inline-block;background:#0ea5e9;color:#fff;font-weight:700;letter-spacing:1px;padding:14px 32px;border-radius:6px;margin:6px;cursor:pointer;transition:all .2s;border:1px solid #0ea5e9}
 .btn:hover{background:#38bdf8;transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,189,248,.35)}
-.btn.dark{background:transparent;color:#c3cede;border-color:#334155}
-.btn.dark:hover{color:#fff;border-color:#64748b;box-shadow:none}
+.btn.dark{background:rgba(13,20,30,.85);color:#c3cede;border-color:#334155}
+.btn.dark:hover{color:#fff;border-color:#f5c518;box-shadow:none}
 .wrap{max-width:1120px;margin:0 auto;padding:20px}
 h2.titulo{color:#f0f6fc;font-size:30px;font-weight:800;letter-spacing:1px;border-bottom:1px solid #1f2a3a;padding-bottom:10px;margin-bottom:6px}
-h2.titulo::before{content:"▸ ";color:#38bdf8}
+h2.titulo::before{content:"▸ ";color:#f5c518}
 h3.subtitulo{color:#e6edf3;font-size:21px;margin:38px 0 6px;font-weight:700}
 h3.subtitulo span{color:#38bdf8}
 .modulo{color:#8b9bb4;line-height:1.7;max-width:840px}
@@ -39,8 +36,8 @@ h3.subtitulo span{color:#38bdf8}
 .card img{width:100%;border-radius:8px;margin-bottom:12px;border:1px solid #1f2a3a}
 .card a{cursor:pointer;font-weight:700}
 .card a:hover{color:#7dd3fc}
-.card.hoy{border-color:#0ea5e9;box-shadow:0 0 0 1px #0ea5e9,0 8px 28px rgba(14,165,233,.18)}
-.card.hoy::before{content:"HOY";display:inline-block;background:#0ea5e9;color:#fff;font-weight:800;font-size:11px;letter-spacing:2px;padding:3px 12px;border-radius:4px;margin-bottom:10px}
+.card.hoy{border-color:#f5c518;box-shadow:0 0 0 1px #f5c518,0 8px 28px rgba(245,197,24,.20)}
+.card.hoy::before{content:"HOY";display:inline-block;background:#f5c518;color:#0d1117;font-weight:800;font-size:11px;letter-spacing:2px;padding:3px 12px;border-radius:4px;margin-bottom:10px}
 .stat{text-align:center;color:#8b9bb4;font-size:13px;text-transform:uppercase;letter-spacing:1px}
 .stat .num{font-size:40px;color:#f0f6fc;font-weight:800}
 table{width:100%;border-collapse:collapse;margin:16px 0;background:#0f1622;border:1px solid #1f2a3a;border-radius:8px;overflow:hidden}
@@ -67,24 +64,31 @@ tr:hover td{background:rgba(56,189,248,.05)}
 .sabado{border-top:4px solid #c084fc}.sabado h3{color:#d8b4fe}
 .domingo{border-top:4px solid #f472b6}.domingo h3{color:#f9a8d4}
 .arma{height:190px;object-fit:cover}
-.rol-img{height:260px;object-fit:cover;object-position:top}
+.rol-img{height:270px;object-fit:cover;object-position:top}
+.legado-img{height:230px;object-fit:cover;object-position:top}
+.logo-dia{width:96px!important;height:96px;object-fit:cover;border-radius:14px!important;display:block;margin:0 auto 12px!important}
+.tienda-img{height:210px;object-fit:cover;object-position:top}
+.moneda{display:block;width:min(560px,100%);margin:26px auto 6px;border-radius:12px;border:1px solid #2c4258;box-shadow:0 10px 34px rgba(245,197,24,.16)}
+.familia{width:100%;border-radius:12px;border:1px solid #2c4258;margin:18px 0 6px;box-shadow:0 12px 38px rgba(0,0,0,.5)}
 .dominio .tag{display:inline-block;font-size:11px;letter-spacing:2px;font-weight:800;padding:3px 12px;border-radius:4px;margin-bottom:10px;color:#fff}
 .tanque .tag{background:#dc2626}.asesino .tag{background:#7c3aed}.soporte .tag{background:#16a34a}
 .dominio ul{line-height:1.8;padding-left:18px;color:#c3cede}
 .founder{background:#111826;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;padding:36px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 .founder .crown{font-size:52px}
+.founder .retrato{width:min(340px,100%);border-radius:12px;border:1px solid #f5c518;margin:10px auto;display:block;box-shadow:0 10px 34px rgba(245,197,24,.18)}
 .founder h3{color:#f0f6fc;font-size:38px;margin:8px 0 2px;letter-spacing:3px;font-weight:800}
 .founder .title{color:#7dd3fc;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
 .founder p{max-width:760px;margin:18px auto;line-height:1.8;color:#c3cede}
 .quote{font-style:italic;color:#e6edf3;font-size:18px;border-left:3px solid #f5c518;padding-left:16px;text-align:left;max-width:600px}
-.avatar{width:92px;height:92px;border-radius:50%;background:#161e2a;border:2px solid #2c4258;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.avatar{width:110px;height:110px;border-radius:50%;background:#161e2a;border:2px solid #f5c518;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:top center;border:0!important;border-radius:0!important;margin:0!important;transform:scale(1.55);transform-origin:top center}
 .admin{text-align:center}
 .rank{color:#7dd3fc;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
 .date{color:#64748b;font-size:11px;letter-spacing:2px;font-weight:800}
 .honor{text-align:center;border-top:4px solid #f5c518}
 .honor .avatar{width:120px;height:120px;font-size:52px;border-color:#f5c518}
 footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding:36px 20px;color:#64748b;margin-top:56px}
-@media(max-width:640px){.hero h1{font-size:40px}.hero h2{letter-spacing:6px;font-size:17px}}
+@media(max-width:640px){.hero{padding:150px 16px 56px}}
 </style>
 </head>
 <body>
@@ -104,8 +108,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="home">
 <header class="hero">
-<h1>FRAG<b>POINT</b></h1><h2>R E B O R N</h2>
-<p>La leyenda regresa. El servidor cooperativo que marcó a una generación vuelve renovado: roles estilo RPG, niveles, prestigios, legados con maestrías, dominio de arma de clase con skin exclusiva por rol, misiones temáticas cada día, coins, tienda, top histórico con ratio, voces de muerte por rol y votación de mapas. Elige tu rol, farmea tu legado.</p>
+<p>La leyenda regresa. El servidor cooperativo que marcó a una generación vuelve renovado: roles estilo RPG, niveles, prestigios, legados con maestrías, dominio de arma de clase con skin exclusiva por rol, misiones temáticas cada día, Fragcoins, tienda, top histórico con ratio, voces de muerte por rol y votación de mapas. Elige tu rol, farmea tu legado.</p>
 <p><span class="tema" id="temaHoy">HOY: CARGANDO...</span></p>
 <a class="btn" onclick="irA('servidores')">JUGAR AHORA</a>
 <a class="btn dark" href="https://www.facebook.com/p/Fragpoint-100050399450784/" target="_blank">FACEBOOK</a>
@@ -120,12 +123,12 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <div class="card stat"><div class="num">5000+</div>Miembros en la comunidad</div>
 </div>
 <div class="grid">
-<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/capsule_616x353.jpg" alt="Sven Co-op"><h3>Roles, legados y dominio</h3><p>Tanque, Asesino o Soporte, cada uno con 4 habilidades, su arma dominada con skin exclusiva que solo ese rol puede lucir, su locutor que se burla cuando mueres y un legado permanente al prestigiar.</p><a onclick="irA('roles')">Ver roles →</a></div>
-<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op"><h3>Misiones temáticas</h3><p>Cada día su temática: Lunes de Masacre, Martes del Sanador, Sábado de Cacería. 4 misiones, 5 <span class="coin">COINS</span> al día.</p><a onclick="irA('misiones')">Ver temáticas →</a></div>
-<div class="card"><h3>Tienda de coins</h3><p>Cuadro de honor en este portal, emblema VIP en el servidor, administrador por un mes, códigos de sorteo y hasta Yape de 10 soles.</p><a onclick="irA('tienda')">Ver tienda →</a></div>
+<div class="card"><img src="COMUNIDAD.png" alt="La familia Fragpoint"><h3>Roles, legados y dominio</h3><p>Tanque, Asesino o Soporte, cada uno con 4 habilidades, su arma dominada con skin exclusiva que solo ese rol puede lucir, su locutor que se burla cuando mueres y un legado permanente al prestigiar.</p><a onclick="irA('roles')">Ver roles →</a></div>
+<div class="card"><img src="masacre.png" alt="Misiones temáticas"><h3>Misiones temáticas</h3><p>Cada día su temática: Lunes de Masacre, Martes del Sanador, Sábado de Cacería. 4 misiones, 5 <span class="coin">FRAGCOINS</span> al día.</p><a onclick="irA('misiones')">Ver temáticas →</a></div>
+<div class="card"><img src="FRAGCOINS.png" alt="Fragcoins"><h3>Tienda de Fragcoins</h3><p>Cuadro de honor en este portal, emblema VIP en el servidor, administrador por un mes, códigos de sorteo y hasta Yape de 10 soles.</p><a onclick="irA('tienda')">Ver tienda →</a></div>
 <div class="card"><h3>Competencia</h3><p>Top 10 histórico con ratio K/D, MVP y Superviviente de cada mapa. Aquí se explica cómo se gana cada título.</p><a onclick="irA('competencia')">Ver competencia →</a></div>
 <div class="card"><h3>Rotación inteligente + RTV</h3><p>El siguiente mapa se sortea entre 59, sin repetir los últimos 15. ¿No te gusta? Escribe !rtv, nomina y vota.</p><a onclick="irA('servidores')">Ver servidores →</a></div>
-<div class="card"><h3>Los fundadores</h3><p>Deadcool y Bigote, los que levantaron esta casa en 2016.</p><a onclick="irA('fundadores')">Conócelos →</a></div>
+<div class="card"><img src="DEADCOOL.png" alt="Deadcool, fundador"><h3>Los fundadores</h3><p>Deadcool y Bigote, los que levantaron esta casa en 2016.</p><a onclick="irA('fundadores')">Conócelos →</a></div>
 </div>
 </div>
 </div>
@@ -136,12 +139,12 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
 <table>
 <tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th></th></tr>
-<tr><td><b>(PERU) Fragpoint REBORN #1 | RPG Roles-Misiones-Tienda</b><br>Roles, dominio y skin de arma, misiones temáticas, coins, tienda y legados</td><td id="ip1">TU-IP-AQUI:27015</td><td>Cooperativo RPG</td><td class="online">● EN LINEA</td><td><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td></tr>
+<tr><td><b>(PERU) Fragpoint REBORN #1 | RPG Roles-Misiones-Tienda</b><br>Roles, dominio y skin de arma, misiones temáticas, Fragcoins, tienda y legados</td><td id="ip1">TU-IP-AQUI:27015</td><td>Cooperativo RPG</td><td class="online">● EN LINEA</td><td><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td></tr>
 <tr><td><b>FRAGPOINT REBORN #2</b><br>Mapas clasicos y eventos</td><td id="ip2">TU-IP-AQUI:27016</td><td>Cooperativo</td><td class="online">● EN LINEA</td><td><button class="copy" onclick="copyIP('ip2',this)">COPIAR IP</button></td></tr>
 </table>
 <div class="grid">
 <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op"><h3>Descarga Sven Co-op</h3><p>Es gratis en Steam. Instálalo, abre la consola y conéctate.</p><a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Ir a Steam →</a></div>
-<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" alt="Sven Co-op"><h3>Tu progreso se guarda</h3><p>Nivel, rol, habilidades, medallas, legados, misiones, coins y tu puesto en el top quedan guardados en el servidor aunque salgas.</p></div>
+<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" alt="Sven Co-op"><h3>Tu progreso se guarda</h3><p>Nivel, rol, habilidades, medallas, legados, misiones, Fragcoins y tu puesto en el top quedan guardados en el servidor aunque salgas.</p></div>
 <div class="card"><h3>Descarga automática</h3><p>Los modelos de rol y las skins de arma se descargan solos al entrar, son menos de 4 MB. No necesitas instalar nada de tu lado.</p></div>
 <div class="card"><h3>Todo con !menu</h3><p>Escribe !menu en el chat y tienes tu XP, el top 10, la votación de mapas y la web en un solo menú.</p></div>
 </div>
@@ -232,9 +235,9 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <tr><td>P3 en adelante</td><td>40</td><td>+10% por prestigio</td></tr>
 </table>
 <div class="grid">
-<div class="card tanque"><h3>Ultimo Aliento</h3><p><b>Legado Tanque.</b> El golpe mortal te deja en 1 HP y eres invencible unos segundos con brillo rojo. Un orbe rojo con estela orbita a tu alrededor.</p><ul><li>Maestría I: invencible 5 seg, recarga 60</li><li>Maestría II: invencible 7 seg, recarga 45</li><li>Maestría III: invencible 10 seg, recarga 30 y te curas 50 HP</li></ul></div>
-<div class="card asesino"><h3>Golpe de Gracia</h3><p><b>Legado Asesino.</b> Tu siguiente golpe mata de una a cualquier enemigo normal. Un orbe morado con estela orbita rápido a tu alrededor.</p><ul><li>Maestría I: boss x5, recarga 60</li><li>Maestría II: boss x7, recarga 45</li><li>Maestría III: boss x10, recarga 30</li></ul></div>
-<div class="card soporte"><h3>Resurreccion</h3><p><b>Legado Soporte.</b> Automática: el aliado que muera cerca tuyo revive solo donde cayó, sin que hagas nada, con aura blanca, coro de ángeles y el mensaje en pantalla de quién lo revivió. Aureola dorada y alas de luz que crecen con tu maestría.</p><ul><li>Maestría I: revive con 50% HP y 50% AP, invencible 4 seg, recarga 90, alas cortas</li><li>Maestría II: revive con 75% HP y 75% AP, invencible 6 seg, recarga 75, alas medianas</li><li>Maestría III: revive con 100% HP y AP, invencible 8 seg, recarga 60, alas completas y <b>Onda Sagrada</b>: empuja a todos los enemigos cercanos, les hace 100 de daño y cura 50 HP a los aliados</li></ul></div>
+<div class="card tanque"><img class="legado-img" src="ALIENTO.png" alt="Ultimo Aliento, legado del Tanque"><h3>Ultimo Aliento</h3><p><b>Legado Tanque.</b> El golpe mortal te deja en 1 HP y eres invencible unos segundos con brillo rojo. Un orbe rojo con estela orbita a tu alrededor.</p><ul><li>Maestría I: invencible 5 seg, recarga 60</li><li>Maestría II: invencible 7 seg, recarga 45</li><li>Maestría III: invencible 10 seg, recarga 30 y te curas 50 HP</li></ul></div>
+<div class="card asesino"><img class="legado-img" src="GRACIA.png" alt="Golpe de Gracia, legado del Asesino"><h3>Golpe de Gracia</h3><p><b>Legado Asesino.</b> Tu siguiente golpe mata de una a cualquier enemigo normal. Un orbe morado con estela orbita rápido a tu alrededor.</p><ul><li>Maestría I: boss x5, recarga 60</li><li>Maestría II: boss x7, recarga 45</li><li>Maestría III: boss x10, recarga 30</li></ul></div>
+<div class="card soporte"><img class="legado-img" src="RESURECCION.png" alt="Resurreccion, legado del Soporte"><h3>Resurreccion</h3><p><b>Legado Soporte.</b> Automática: el aliado que muera cerca tuyo revive solo donde cayó, sin que hagas nada, con aura blanca, coro de ángeles y el mensaje en pantalla de quién lo revivió. Aureola dorada y alas de luz que crecen con tu maestría.</p><ul><li>Maestría I: revive con 50% HP y 50% AP, invencible 4 seg, recarga 90, alas cortas</li><li>Maestría II: revive con 75% HP y 75% AP, invencible 6 seg, recarga 75, alas medianas</li><li>Maestría III: revive con 100% HP y AP, invencible 8 seg, recarga 60, alas completas y <b>Onda Sagrada</b>: empuja a todos los enemigos cercanos, les hace 100 de daño y cura 50 HP a los aliados</li></ul></div>
 </div>
 <div class="card"><h3>Ojo: Resurrección no es lo mismo que revivir con medkit</h3><p>Son dos sistemas que no se pisan. La <b>Resurrección</b> es el legado: automática, solo si completaste el rol Soporte en un prestigio anterior, revive al aliado en el acto donde murió y tiene recarga larga. El <b>revive manual con medkit</b> es del dominio del Soporte actual: tú vas, apuntas al caído y lo levantas tú, y despierta con brillo celeste y 3 segundos de invencibilidad. Uno es tu trofeo permanente, el otro es tu trabajo de hoy. Si eres Soporte con legado, tienes los dos.</p></div>
 <div class="card"><h3>Maestrías: repetir rol no se castiga</h3><p>¿Eres tanque de corazón y no quieres jugar otra cosa? Prestigia otra vez como tanque y tu legado sube de <b>Maestría I a II a III</b>: menos recarga y más poder. El cap de habilidades sube igual. O prueba los 3 roles y junta los 3 legados: orbe rojo, orbe morado, aureola y alas a la vez. Ese es el verdadero endgame de Fragpoint Reborn.</p></div>
@@ -253,34 +256,35 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <div class="pagina" id="misiones">
 <div class="wrap">
 <h2 class="titulo">Misiones Temáticas</h2>
-<p class="modulo">En este módulo hablamos solo de las misiones del día y de cómo se ganan las coins. Cada día de la semana tiene su temática con <b>4 misiones</b>, visibles en la esquina de tu pantalla sin escribir nada. La primera siempre es matar enemigos, y la cantidad cambia según el día. Cada misión paga <b>1 <span class="coin">COIN</span></b> y completar las 4 da <b>1 coin de bonus</b>: hasta <b>5 coins al día</b>.</p>
+<p class="modulo">En este módulo hablamos solo de las misiones del día y de cómo se ganan las Fragcoins. Cada día de la semana tiene su temática con <b>4 misiones</b>, visibles en la esquina de tu pantalla sin escribir nada. La primera siempre es matar enemigos, y la cantidad cambia según el día. Cada misión paga <b>1 <span class="coin">FRAGCOIN</span></b> y completar las 4 da <b>1 Fragcoin de bonus</b>: hasta <b>5 Fragcoins al día</b>.</p>
 <div class="grid">
-<div class="card lunes" data-dia="1"><h3>LUNES: MASACRE</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 10 con granada</li><li>Mata 20 headcrabs</li></ul></div>
-<div class="card martes" data-dia="2"><h3>MARTES: EL SANADOR</h3><ul><li>Mata enemigos, cantidad baja</li><li>Cura 300 de vida a aliados</li><li>Recarga 400 de armadura agarrando baterías</li><li>Revive 5 aliados</li></ul><p>El día del Soporte. La armadura que te regenera un aura no cuenta, solo la que farmeas tú.</p></div>
-<div class="card miercoles" data-dia="3"><h3>MIÉRCOLES: EL EXPLORADOR</h3><ul><li>Mata enemigos, cantidad normal</li><li>Juega 4 mapas</li><li>Recoge 25 objetos</li><li>Sobrevive 15 minutos acumulados</li></ul><p>Un mapa solo cuenta si juegas mínimo 3 minutos y haces 5 kills o asistencias. Nada de cambiar de mapa a cada rato.</p></div>
-<div class="card jueves" data-dia="4"><h3>JUEVES: EL ARSENAL</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 15 con escopeta</li><li>Mata 10 con gauss o egon</li><li>Mata 5 a melee</li></ul></div>
-<div class="card viernes" data-dia="5"><h3>VIERNES: EL ESCUADRÓN</h3><ul><li>Mata enemigos, cantidad baja</li><li>Haz 15 asistencias</li><li>Mata 30 enemigos cerca de un aliado</li><li>Revive 3 aliados</li></ul></div>
-<div class="card sabado" data-dia="6"><h3>SÁBADO: LA CACERÍA</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 15 enemigos voladores</li><li>Haz una racha de 15 sin morir</li></ul></div>
-<div class="card domingo" data-dia="0"><h3>DOMINGO: EL CAOS</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 10 con explosivos</li><li>Haz 8,000 de daño total</li><li>Mata 10 headcrabs o zombies</li></ul></div>
+<div class="card lunes" data-dia="1"><img class="logo-dia" src="masacre.png" alt="Lunes de Masacre"><h3>LUNES: MASACRE</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 10 con granada</li><li>Mata 20 headcrabs</li></ul></div>
+<div class="card martes" data-dia="2"><img class="logo-dia" src="sanador.png" alt="Martes del Sanador"><h3>MARTES: EL SANADOR</h3><ul><li>Mata enemigos, cantidad baja</li><li>Cura 300 de vida a aliados</li><li>Recarga 400 de armadura agarrando baterías</li><li>Revive 5 aliados</li></ul><p>El día del Soporte. La armadura que te regenera un aura no cuenta, solo la que farmeas tú.</p></div>
+<div class="card miercoles" data-dia="3"><img class="logo-dia" src="explorador.png" alt="Miercoles del Explorador"><h3>MIÉRCOLES: EL EXPLORADOR</h3><ul><li>Mata enemigos, cantidad normal</li><li>Juega 4 mapas</li><li>Recoge 25 objetos</li><li>Sobrevive 15 minutos acumulados</li></ul><p>Un mapa solo cuenta si juegas mínimo 3 minutos y haces 5 kills o asistencias. Nada de cambiar de mapa a cada rato.</p></div>
+<div class="card jueves" data-dia="4"><img class="logo-dia" src="arsenal.png" alt="Jueves del Arsenal"><h3>JUEVES: EL ARSENAL</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 15 con escopeta</li><li>Mata 10 con gauss o egon</li><li>Mata 5 a melee</li></ul></div>
+<div class="card viernes" data-dia="5"><img class="logo-dia" src="escuadron.png" alt="Viernes del Escuadron"><h3>VIERNES: EL ESCUADRÓN</h3><ul><li>Mata enemigos, cantidad baja</li><li>Haz 15 asistencias</li><li>Mata 30 enemigos cerca de un aliado</li><li>Revive 3 aliados</li></ul></div>
+<div class="card sabado" data-dia="6"><img class="logo-dia" src="cacenia.png" alt="Sabado de Caceria"><h3>SÁBADO: LA CACERÍA</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 15 enemigos voladores</li><li>Haz una racha de 15 sin morir</li></ul></div>
+<div class="card domingo" data-dia="0"><img class="logo-dia" src="caos.png" alt="Domingo del Caos"><h3>DOMINGO: EL CAOS</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 10 con explosivos</li><li>Haz 8,000 de daño total</li><li>Mata 10 headcrabs o zombies</li></ul></div>
 </div>
-<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op"><h3>Reglas de las misiones</h3><p>Las metas son iguales para todos el mismo día y se reinician a medianoche. Tu progreso del día se guarda aunque salgas del servidor. Al entrar se te anuncia la temática del día en pantalla.</p></div>
-<div class="cmd"><b>!misiones</b> ver tu avance de hoy<br><b>!coins</b> o <b>!cartera</b> ver tu saldo</div>
+<div class="card"><h3>Reglas de las misiones</h3><p>Las metas son iguales para todos el mismo día y se reinician a medianoche. Tu progreso del día se guarda aunque salgas del servidor. Al entrar se te anuncia la temática del día en pantalla.</p></div>
+<div class="cmd"><b>!misiones</b> ver tu avance de hoy<br><b>!coins</b> o <b>!cartera</b> ver tu saldo de Fragcoins</div>
 </div>
 </div>
 
 <div class="pagina" id="tienda">
 <div class="wrap">
-<h2 class="titulo">Tienda de Coins</h2>
-<p class="modulo">En este módulo hablamos solo de gastar coins. Se ganan jugando las misiones diarias, máximo 5 al día. Nada de la tienda te da ventaja en el juego: es estatus, suerte y premios reales. Compras en el servidor y te llega un <b>código único</b> que le mandas a un admin para reclamar. Guarda tu código, sin código no hay premio.</p>
+<h2 class="titulo">Tienda de Fragcoins</h2>
+<p class="modulo">En este módulo hablamos solo de gastar Fragcoins. Se ganan jugando las misiones diarias, máximo 5 al día. Nada de la tienda te da ventaja en el juego: es estatus, suerte y premios reales. Compras en el servidor y te llega un <b>código único</b> que le mandas a un admin para reclamar. Guarda tu código, sin código no hay premio.</p>
+<img class="moneda" src="FRAGCOINS.png" alt="Fragcoins, cara y sello">
 <div class="grid">
-<div class="card"><p class="tier">Tier Low</p><h3>Status en el Portal + Emblema VIP</h3><div class="precio">20 COINS</div><p>Tu nombre en el <b>Cuadro de Honor</b> de este portal por una semana, y en el servidor un <b>emblema VIP dorado flotando sobre tu cabeza</b> con tu chat en dorado por 7 días. Que todos sepan quién manda.</p></div>
-<div class="card"><p class="tier">Tier Medio</p><h3>Administrador por 1 mes</h3><div class="precio">120 COINS</div><p>Privilegios de administrador por un mes: kick, mute y cambio de mapa. Cupos limitados y con reglas: si abusas, se te quita sin devolución.</p></div>
-<div class="card"><p class="tier">Tier Alto</p><h3>Código de Sorteo</h3><div class="precio">30 COINS</div><p>Un ticket para el sorteo del mes. Puedes comprar varios códigos y aumentar tus chances. El premio se anuncia cada mes en la comunidad.</p></div>
-<div class="card"><p class="tier">Tier Premium</p><h3>Yape 10 Soles</h3><div class="precio">180 COINS</div><p>El premio mayor: 10 soles directo a tu Yape. Solo para los que farmean en serio, mes y medio de misiones.</p></div>
+<div class="card"><img class="tienda-img" src="VIP.png" alt="Status VIP"><p class="tier">Tier Low</p><h3>Status en el Portal + Emblema VIP</h3><div class="precio">20 FRAGCOINS</div><p>Tu nombre en el <b>Cuadro de Honor</b> de este portal por una semana, y en el servidor un <b>emblema VIP dorado flotando sobre tu cabeza</b> con tu chat en dorado por 7 días. Que todos sepan quién manda.</p></div>
+<div class="card"><img class="tienda-img" src="ADMIN.png" alt="Administrador por un mes"><p class="tier">Tier Medio</p><h3>Administrador por 1 mes</h3><div class="precio">120 FRAGCOINS</div><p>Privilegios de administrador por un mes: kick, mute y cambio de mapa. Cupos limitados y con reglas: si abusas, se te quita sin devolución.</p></div>
+<div class="card"><img class="tienda-img" src="SORTEO.png" alt="Codigo de sorteo"><p class="tier">Tier Alto</p><h3>Código de Sorteo</h3><div class="precio">30 FRAGCOINS</div><p>Un ticket para el sorteo del mes. Puedes comprar varios códigos y aumentar tus chances. El premio se anuncia cada mes en la comunidad.</p></div>
+<div class="card"><img class="tienda-img" src="YAPE.png" alt="Yape 10 soles"><p class="tier">Tier Premium</p><h3>Yape 10 Soles</h3><div class="precio">180 FRAGCOINS</div><p>El premio mayor: 10 soles directo a tu Yape. Solo para los que farmean en serio, mes y medio de misiones.</p></div>
 </div>
 <div class="cmd"><b>!tienda</b> abrir la tienda en el servidor<br><b>!coins</b> o <b>!cartera</b> ver tu saldo antes de comprar</div>
 <h2 class="titulo">Cuadro de Honor</h2>
-<p>Los que canjearon su Status aparecen aquí. ¿Quieres tu nombre en dorado? Son 20 coins.</p>
+<p>Los que canjearon su Status aparecen aquí. ¿Quieres tu nombre en dorado? Son 20 Fragcoins.</p>
 <div class="grid">
 <div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
 <div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
@@ -303,7 +307,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <h3 class="subtitulo">2. MVP y Superviviente: <span>solo de ese mapa</span></h3>
 <p class="modulo">Estos títulos cuentan <b>solo el mapa actual</b> y se reinician a cero en cada cambio de mapa. Se anuncian en el chat 15 segundos antes de que se acabe el tiempo del mapa.</p>
 <div class="grid">
-<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/capsule_616x353.jpg" alt="Sven Co-op"><h3>🏆 MVP del mapa</h3><p>El jugador con <b>más kills de monstruos en ese mapa</b>. Ejemplo: "MVP DEL MAPA: JAVIIII4 con 30 kills". Solo cuentan monstruos, no kills a jugadores.</p></div>
+<div class="card"><h3>🏆 MVP del mapa</h3><p>El jugador con <b>más kills de monstruos en ese mapa</b>. Ejemplo: "MVP DEL MAPA: JAVIIII4 con 30 kills". Solo cuentan monstruos, no kills a jugadores.</p></div>
 <div class="card"><h3>🛡️ Superviviente</h3><p>El jugador con <b>menos muertes en ese mapa</b>. Ejemplo: "Superviviente: EzLife con solo 1 muerte". Si el MVP también es el que menos murió, el título pasa al siguiente, nadie se lleva los dos.</p></div>
 </div>
 <h3 class="subtitulo">3. Comandos de <span>competencia</span></h3>
@@ -321,43 +325,57 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <h2 class="titulo">Los Fundadores</h2>
 <p style="text-align:center;color:#8b9bb4;max-width:760px;margin:0 auto 30px;line-height:1.7">Fragpoint nació en <b style="color:#f0f6fc">2016</b>, y no nació de una sola persona. Nació de dos amigos con una idea: que el cooperativo tuviera una casa, un nombre y una comunidad que durara años. Esta es su historia.</p>
 <div class="founder" style="margin-bottom:24px">
-<div class="crown">👑</div><h3>DEADCOOL</h3>
+<div class="crown">👑</div>
+<img class="retrato" src="DEADCOOL.png" alt="Deadcool, fundador de Fragpoint">
+<h3>DEADCOOL</h3>
 <p class="title">Fundador · Dueño · Creador de Fragpoint</p>
 <p>El arquitecto. El que soñó Fragpoint en 2016 y lo levantó pieza por pieza: los servidores, los eventos, la fanpage, la comunidad de miles que creció bajo su mando. Nada de esto existiría sin su visión.</p>
 <p>Hoy vuelve a hacerlo con sus propias manos: Fragpoint Reborn es su obra, programada por él sistema por sistema, rol por rol, legado por legado. Cuando Deadcool decide que algo regresa, regresa.</p>
 <p class="quote">"Fragpoint no murió. Estaba esperando su prestigio."</p>
 <p>Si lo ves en el servidor con el rango <b>[ OWNER ]</b>, salúdalo. Estás jugando en su casa.</p>
 </div>
-<div class="founder">
-<div class="crown">🤝</div><h3>BIGOTE</h3>
+<div class="founder" style="margin-bottom:24px">
+<div class="crown">🤝</div>
+<img class="retrato" src="BIGOTE.png" alt="Bigote, co-fundador de Fragpoint">
+<h3>BIGOTE</h3>
 <p class="title">Co-Fundador · Mano Derecha · Desde 2016</p>
 <p>Todo gran proyecto tiene un segundo nombre, y el de Fragpoint es <b>Bigote</b>. Desde el primer día en 2016, cuando esto era solo una idea entre dos amigos, él estuvo ahí: la mano derecha de Deadcool, el que nunca soltó el proyecto, el que estuvo en las buenas, en las malas y en las madrugadas de servidor vacío.</p>
 <p>Los servidores se caen, los mapas se acaban, los jugadores van y vienen. Lo que mantiene vivo un proyecto por años es la lealtad, y de eso Bigote es el ejemplo perfecto. Casi una década después, sigue aquí, al lado del fundador, viendo renacer lo que ayudó a crear.</p>
 <p class="quote">"Los proyectos se hacen con ideas. Las leyendas se hacen con lealtad."</p>
 <p>Si lo ves en el servidor, respétalo como lo que es: <b>co-fundador de esta casa</b>. Sin Bigote, no hay Fragpoint.</p>
 </div>
+<div class="founder">
+<div class="crown">⚔️</div>
+<img class="retrato" src="SMASH.png" alt="Smash, regente de Fragpoint">
+<h3>SMASH</h3>
+<p class="title">Regente · La Voz de los Fundadores</p>
+<p>Justo debajo de los fundadores y por encima de cualquier administrador o moderador está el <b>Regente</b>. Cuando Deadcool y Bigote no están, Smash gobierna: su palabra es la palabra de la casa.</p>
+<p>El soldado de la vieja guardia, de los models clásicos de siempre. Si Smash da una orden en el servidor, se cumple. Así de simple.</p>
+</div>
 <div class="grid" style="margin-top:24px">
 <div class="card stat"><div class="num">2016</div>Año de fundación</div>
 <div class="card stat"><div class="num">2</div>Fundadores</div>
+<div class="card stat"><div class="num">1</div>Regente</div>
 <div class="card stat"><div class="num">5000+</div>Miembros reunidos</div>
 <div class="card stat"><div class="num">1</div>Familia</div>
 </div>
-<div class="card" style="text-align:center"><h3>Deadcool y Bigote</h3><p>Dos nombres, una casa. Lo que empezaron en 2016 hoy renace como <b style="color:#f0f6fc">FRAGPOINT REBORN</b>, y esta vez viene para quedarse.</p></div>
+<div class="card" style="text-align:center"><h3>Deadcool, Bigote y Smash</h3><p>Dos nombres levantaron esta casa en 2016 y un regente la guarda. Hoy renace como <b style="color:#f0f6fc">FRAGPOINT REBORN</b>, y esta vez viene para quedarse.</p></div>
 </div>
 </div>
 
 <div class="pagina" id="staff">
 <div class="wrap">
 <h2 class="titulo">Administración</h2>
-<p class="modulo">En este módulo hablamos solo del staff: quiénes administran la casa y cómo llegar a ser uno de ellos.</p>
+<p class="modulo">En este módulo hablamos solo del staff: quiénes administran la casa y cómo llegar a ser uno de ellos. En orden de jerarquía.</p>
 <div class="grid">
-<div class="card admin"><div class="avatar">👑</div><h3>Deadcool</h3><p class="rank">Owner / Fundador</p><p>Creador del servidor y del sistema de roles.</p></div>
-<div class="card admin"><div class="avatar">🤝</div><h3>Bigote</h3><p class="rank">Co-Fundador</p><p>Mano derecha de Deadcool desde 2016.</p></div>
-<div class="card admin"><div class="avatar">🛡️</div><h3>Por anunciar</h3><p class="rank">Administrador</p><p>Encargado de eventos y orden en el servidor.</p></div>
+<div class="card admin"><div class="avatar"><img src="DEADCOOL.png" alt="Deadcool"></div><h3>Deadcool</h3><p class="rank">Owner / Fundador</p><p>Creador del servidor y del sistema de roles.</p></div>
+<div class="card admin"><div class="avatar"><img src="BIGOTE.png" alt="Bigote"></div><h3>Bigote</h3><p class="rank">Co-Fundador</p><p>Mano derecha de Deadcool desde 2016.</p></div>
+<div class="card admin"><div class="avatar"><img src="SMASH.png" alt="Smash"></div><h3>Smash</h3><p class="rank">Regente</p><p>Gobierna en ausencia de los fundadores. Por encima de todo admin y moderador.</p></div>
+<div class="card admin"><div class="avatar"><img src="ZERO.png" alt="Zero"></div><h3>Zero</h3><p class="rank">Administrador</p><p>El ASWAT rojo. Encargado de eventos y orden en el servidor.</p></div>
 <div class="card admin"><div class="avatar">⚔️</div><h3>Por anunciar</h3><p class="rank">Moderador</p><p>Apoyo a jugadores nuevos y vigilancia del chat.</p></div>
 <div class="card admin"><div class="avatar">🎖️</div><h3>¿Tú?</h3><p class="rank">Postulaciones abiertas</p><p>Jugadores activos y respetuosos pueden postular en la comunidad.</p></div>
 </div>
-<div class="card"><h3>¿Cómo ser admin?</h3><p>Hay dos caminos: postular en la comunidad siendo jugador activo y respetuoso, o canjear el <b>Administrador por 1 mes</b> en la tienda de coins por 120 coins. En ambos casos, si abusas del cargo se te quita.</p><a onclick="irA('tienda')">Ver la tienda →</a></div>
+<div class="card"><h3>¿Cómo ser admin?</h3><p>Hay dos caminos: postular en la comunidad siendo jugador activo y respetuoso, o canjear el <b>Administrador por 1 mes</b> en la tienda de Fragcoins por 120 Fragcoins. En ambos casos, si abusas del cargo se te quita.</p><a onclick="irA('tienda')">Ver la tienda →</a></div>
 </div>
 </div>
 
@@ -365,8 +383,10 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <div class="wrap">
 <h2 class="titulo">Comunidad</h2>
 <p class="modulo">En este módulo hablamos solo de la comunidad: redes, reglas de la casa y preguntas frecuentes. Los comandos de cada sistema están en su propio módulo.</p>
+<img class="familia" src="COMUNIDAD.png" alt="Toda la familia Fragpoint Reborn">
+<p style="text-align:center;color:#8b9bb4">La familia completa: fundadores, regente, staff y los 3 roles. Tú también eres parte.</p>
 <div class="grid">
-<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/capsule_616x353.jpg" alt="Sven Co-op"><h3>Fanpage de Facebook</h3><p>Eventos, anuncios, capturas y novedades del retorno. Síguenos y entérate de todo antes que nadie.</p><a class="btn" href="https://www.facebook.com/p/Fragpoint-100050399450784/" target="_blank">IR A LA FANPAGE</a></div>
+<div class="card"><h3>Fanpage de Facebook</h3><p>Eventos, anuncios, capturas y novedades del retorno. Síguenos y entérate de todo antes que nadie.</p><a class="btn" href="https://www.facebook.com/p/Fragpoint-100050399450784/" target="_blank">IR A LA FANPAGE</a></div>
 <div class="card"><h3>Grupo de la comunidad</h3><p>Más de 5,000 miembros que crecieron jugando aquí. El grupo sigue siendo el corazón de Fragpoint.</p></div>
 <div class="card"><h3>Reglas de la casa</h3><p>Respeta a tu equipo, nada de trampas, nada de bloquear mapas. El que ayuda a los nuevos, sube en la comunidad.</p></div>
 </div>
@@ -383,12 +403,13 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <p><b>¿La bala explosiva del Asesino gasta munición?</b> Sí, 3 balas por disparo, y necesita mínimo 3 en el cargador.</p>
 <p><b>¿Resurrección y revivir con medkit es lo mismo?</b> No. Resurrección es el legado, automática al morir un aliado cerca tuyo. El revive con medkit lo haces tú a mano como Soporte y da brillo celeste con invencibilidad corta.</p>
 <p><b>¿Las misiones son iguales todos los días?</b> No. Cada día de la semana tiene su temática con 4 misiones distintas.</p>
-<p><b>¿Para qué sirven las coins?</b> Para la tienda: cuadro de honor y emblema VIP, admin por un mes, códigos de sorteo y Yape de 10 soles.</p>
+<p><b>¿Para qué sirven las Fragcoins?</b> Para la tienda: cuadro de honor y emblema VIP, admin por un mes, códigos de sorteo y Yape de 10 soles.</p>
 <p><b>¿Compré algo, y ahora?</b> Te llega un código único en el chat. Mándaselo a un admin para reclamar tu premio.</p>
 <p><b>¿Cómo cambio de mapa si no me gusta?</b> Escribe !rtv. Si el 60% del servidor lo pide, sale votación con los mapas nominados.</p>
 <p><b>¿El top se borra?</b> No, el top 10 histórico es permanente y va por tu cuenta de Steam, aunque cambies de nick.</p>
 <p><b>¿Por qué estoy debajo de alguien con peor ratio?</b> Porque el top ordena por kills totales, el ratio es solo tu eficiencia.</p>
 <p><b>¿Quién es el que se burla cuando muero?</b> El locutor de tu rol. Cada rol tiene el suyo.</p>
+<p><b>¿Quién manda si no están los fundadores?</b> Smash, el Regente. Está por encima de cualquier administrador o moderador.</p>
 </div>
 <div class="cmd"><b>!menu</b> menú principal con todo<br><b>!ayuda</b> ayuda general en el servidor</div>
 </div>
@@ -398,10 +419,10 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <div class="wrap">
 <h2 class="titulo">Noticias y Eventos</h2>
 <div class="grid">
-<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/library_hero.jpg" alt="Sven Co-op"><p class="date">PARCHE ACTUAL v10.5</p><h3>Skin de arma por rol</h3><p>Tu arma dominada ahora se luce: escopeta futurista con esfera de energía para el Tanque, pistola custom para el Asesino y medkit custom para el Soporte. La skin se ve en tu mano, en manos de quien la mire y en el suelo si la dropeas, pero si la agarra otro rol vuelve a ser el arma normal. La skin sigue al dueño. Además las luciérnagas del Soporte tienen color más sólido y su anillo de aura en el piso se nota mucho más.</p></div>
+<div class="card"><img src="PORTADA.png" alt="Fragpoint Reborn"><p class="date">PARCHE ACTUAL v10.5</p><h3>Skin de arma por rol</h3><p>Tu arma dominada ahora se luce: escopeta futurista con esfera de energía para el Tanque, pistola custom para el Asesino y medkit custom para el Soporte. La skin se ve en tu mano, en manos de quien la mire y en el suelo si la dropeas, pero si la agarra otro rol vuelve a ser el arma normal. La skin sigue al dueño. Además las luciérnagas del Soporte tienen color más sólido y su anillo de aura en el piso se nota mucho más.</p></div>
 <div class="card"><p class="date">PARCHE ANTERIOR v10.4</p><h3>Dominio de arma de clase</h3><p>Cada rol domina un arma: el Tanque empuja y provoca con la escopeta y gana armadura por enemigo, el Asesino sangra enemigos con su pistola de 25 balas y dispara balas explosivas con click derecho, y el Soporte carga un medkit de 200 que cura, blinda y revive a mano con glow celeste. Además la Resurrección Maestría III ahora desata la Onda Sagrada.</p></div>
 <div class="card"><p class="date">PARCHE ANTERIOR v10.1</p><h3>Voces de muerte y ratio en el top</h3><p>Cada rol ahora tiene su locutor: si cae el tanque, el servidor no lo puede creer. Si cae el médico, alguien que llame a un médico. Además el !top ahora muestra tu ratio K/D con dos decimales, para que presumas o te escondas.</p></div>
-<div class="card"><p class="date">PARCHE ANTERIOR v10.0</p><h3>Misiones temáticas y tienda de coins</h3><p>Adiós a las 3 misiones repetidas: cada día tiene su temática, de la Masacre del lunes al Caos del domingo. Las misiones ya no dan XP, dan COINS, y las coins se gastan en la tienda: cuadro de honor, admin por un mes, sorteo y Yape de 10 soles.</p></div>
+<div class="card"><p class="date">PARCHE ANTERIOR v10.0</p><h3>Misiones temáticas y tienda de Fragcoins</h3><p>Adiós a las 3 misiones repetidas: cada día tiene su temática, de la Masacre del lunes al Caos del domingo. Las misiones ya no dan XP, dan FRAGCOINS, y las Fragcoins se gastan en la tienda: cuadro de honor, admin por un mes, sorteo y Yape de 10 soles.</p></div>
 <div class="card"><p class="date">PARCHE ANTERIOR v10.0</p><h3>Alas, luciérnagas y estelas</h3><p>El Soporte con legado luce alas de luz que crecen con su maestría, luciérnagas de colores según sus auras y un anillo en el suelo que marca su alcance. Los orbes del Tanque y el Asesino ahora dejan estela.</p></div>
 <div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Menú, top y MVP</h3><p>El menú principal con !menu, el top 10 histórico permanente, el MVP y el Superviviente anunciados al final de cada mapa.</p></div>
 <div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Rotación inteligente + RTV</h3><p>Adiós al orden fijo: el siguiente mapa se sortea entre 59 mapas sin repetir los últimos 15 ni la misma serie. Y si el mapa no convence, !rtv y a votar con nominaciones.</p></div>
