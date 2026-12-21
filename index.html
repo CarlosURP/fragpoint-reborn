@@ -496,5 +496,24 @@ setTimeout(function(){btn.innerText="COPIAR IP"},2000);
 var inicial=location.hash.replace('#','');
 if(inicial)irA(inicial);else irA('home');
 </script>
+  <button id="btnMusica" onclick="toggleMusica()" style="position:fixed;bottom:16px;right:16px;z-index:99;background:#161b22;color:#fff;border:1px solid #30363d;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer">🔊</button>
+<audio id="musicaFondo" src="musica.mp3" loop></audio>
+<audio id="sonidoClick" src="click.mp3"></audio>
+<script>
+var musica=document.getElementById('musicaFondo');
+var clickS=document.getElementById('sonidoClick');
+musica.volume=0.25;
+clickS.volume=0.6;
+var musicaOn=true;
+document.addEventListener('click',function(e){
+if(musicaOn&&musica.paused){musica.play();}
+if(e.target.closest('nav a,.btn,button')){clickS.currentTime=0;clickS.play();}
+});
+function toggleMusica(){
+musicaOn=!musicaOn;
+if(musicaOn){musica.play();document.getElementById('btnMusica').textContent='🔊';}
+else{musica.pause();document.getElementById('btnMusica').textContent='🔇';}
+}
+</script>
 </body>
 </html>
