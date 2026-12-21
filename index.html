@@ -16,7 +16,9 @@ nav a:hover{color:#e6edf3;background:#161e2a}
 nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
 .pagina{display:none}.pagina.visible{display:block;animation:entra .35s ease}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero{position:relative;text-align:center;padding:230px 20px 70px;overflow:hidden;background:linear-gradient(rgba(10,14,20,.05) 40%,rgba(13,17,23,.92) 82%,#0d1117),url('PORTADA.png') center top/cover no-repeat}
+.hero{position:relative;text-align:center;padding:0 0 60px;overflow:hidden;background:#0d1117}
+.portada{width:100%;display:block}
+.hero p{max-width:720px}
 .hero p{color:#e6edf3;max-width:720px;margin:20px auto;line-height:1.7;text-shadow:0 2px 10px #000}
 .hero .tema{display:inline-block;border:1px solid #f5c518;border-left:4px solid #f5c518;border-radius:6px;padding:9px 22px;color:#f5c518;font-weight:700;letter-spacing:2px;background:rgba(13,20,30,.88);font-size:13px}
 .btn{display:inline-block;background:#0ea5e9;color:#fff;font-weight:700;letter-spacing:1px;padding:14px 32px;border-radius:6px;margin:6px;cursor:pointer;transition:all .2s;border:1px solid #0ea5e9}
@@ -108,6 +110,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="home">
 <header class="hero">
+<img class="portada" src="PORTADA.png" alt="Fragpoint Reborn">
 <p>La leyenda regresa. El servidor cooperativo que marcó a una generación vuelve renovado: roles estilo RPG, niveles, prestigios, legados con maestrías, dominio de arma de clase con skin exclusiva por rol, misiones temáticas cada día, Fragcoins, tienda, top histórico con ratio, voces de muerte por rol y votación de mapas. Elige tu rol, farmea tu legado.</p>
 <p><span class="tema" id="temaHoy">HOY: CARGANDO...</span></p>
 <a class="btn" onclick="irA('servidores')">JUGAR AHORA</a>
@@ -120,7 +123,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <div class="card stat"><div class="num">100</div>Niveles por prestigio</div>
 <div class="card stat"><div class="num">7</div>Temáticas semanales</div>
 <div class="card stat"><div class="num">59</div>Mapas en rotación</div>
-<div class="card stat"><div class="num">5000+</div>Miembros en la comunidad</div>
+<div class="card stat"><div class="num">0</div>Empezamos desde cero</div>
 </div>
 <div class="grid">
 <div class="card"><img src="COMUNIDAD.png" alt="La familia Fragpoint"><h3>Roles, legados y dominio</h3><p>Tanque, Asesino o Soporte, cada uno con 4 habilidades, su arma dominada con skin exclusiva que solo ese rol puede lucir, su locutor que se burla cuando mueres y un legado permanente al prestigiar.</p><a onclick="irA('roles')">Ver roles →</a></div>
