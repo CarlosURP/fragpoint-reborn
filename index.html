@@ -16,6 +16,8 @@ nav a:hover{color:#e6edf3;background:#161e2a}
 nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
 .pagina{display:none}.pagina.visible{display:block;animation:entra .35s ease}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.volver{display:inline-block;background:rgba(13,20,30,.85);color:#c3cede;border:1px solid #334155;border-radius:6px;padding:10px 20px;font-weight:700;letter-spacing:1px;font-size:13px;cursor:pointer;margin:6px 0 14px;transition:all .2s;font-family:inherit}
+.volver:hover{color:#fff;border-color:#f5c518;transform:translateX(-3px)}
 .hero{position:relative;text-align:center;padding:0 0 60px;overflow:hidden;background:#0d1117}
 .carrusel{position:relative;width:100%;height:420px;overflow:hidden;background:#0d1117}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
@@ -27,7 +29,6 @@ nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
 .puntos{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
 .punto{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}
 .punto.activo{background:#f7c948}
-.hero p{max-width:720px}
 .hero p{color:#e6edf3;max-width:720px;margin:20px auto;line-height:1.7;text-shadow:0 2px 10px #000}
 .hero .tema{display:inline-block;border:1px solid #f5c518;border-left:4px solid #f5c518;border-radius:6px;padding:9px 22px;color:#f5c518;font-weight:700;letter-spacing:2px;background:rgba(13,20,30,.88);font-size:13px}
 .btn{display:inline-block;background:#0ea5e9;color:#fff;font-weight:700;letter-spacing:1px;padding:14px 32px;border-radius:6px;margin:6px;cursor:pointer;transition:all .2s;border:1px solid #0ea5e9}
@@ -98,13 +99,23 @@ tr:hover td{background:rgba(56,189,248,.05)}
 .date{color:#64748b;font-size:11px;letter-spacing:2px;font-weight:800}
 .honor{text-align:center;border-top:4px solid #f5c518}
 .honor .avatar{width:120px;height:120px;font-size:52px;border-color:#f5c518}
-footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding:36px 20px;color:#64748b;margin-top:56px}
-@media(max-width:640px){.hero{padding:150px 16px 56px}}
+footer{background:linear-gradient(180deg,#0a0e14,#070a0f);border-top:1px solid #1f2a3a;margin-top:56px;padding:48px 20px 28px;color:#8b9bb4}
+.foot-wrap{max-width:1120px;margin:0 auto}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.foot-logo{color:#f5c518;font-weight:800;font-size:24px;letter-spacing:3px;cursor:pointer}
+.foot-logo span{color:#e6edf3;font-weight:300}
+.foot-tag{line-height:1.7;margin:12px 0 0;max-width:420px}
+footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:uppercase;margin:4px 0 14px}
+.foot-links a{display:block;color:#8b9bb4;cursor:pointer;padding:5px 0;font-size:14px;transition:all .2s}
+.foot-links a:hover{color:#38bdf8;transform:translateX(4px)}
+.foot-bottom{border-top:1px solid #1a2434;padding-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px;color:#64748b}
+.foot-bottom b{color:#9fb0c3}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}.carrusel{height:300px}.hero{padding:0 0 44px}}
 </style>
 </head>
 <body>
 <nav>
-<span class="logo" onclick="irA('home')">FRAGPOINT <span>REBORN</span></span>
+<span class="logo" onclick="volverInicio()">FRAGPOINT <span>REBORN</span></span>
 <a data-pagina="home" onclick="irA('home')">Home</a>
 <a data-pagina="servidores" onclick="irA('servidores')">Servidores</a>
 <a data-pagina="roles" onclick="irA('roles')">Roles</a>
@@ -134,11 +145,9 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <div class="wrap">
 <div class="grid">
 <div class="card stat"><div class="num">2016</div>Año de fundación</div>
-<div class="card stat"><div class="num">3</div>Roles jugables</div>
+<div class="card stat"><div class="num">+100</div>Mapas</div>
 <div class="card stat"><div class="num">100</div>Niveles por prestigio</div>
-<div class="card stat"><div class="num">7</div>Temáticas semanales</div>
-<div class="card stat"><div class="num">59</div>Mapas en rotación</div>
-<div class="card stat"><div class="num">0</div>Empezamos desde cero</div>
+<div class="card stat"><div class="num">3</div>Roles jugables</div>
 </div>
 <div class="grid">
 <div class="card"><img src="COMUNIDAD.png" alt="La familia Fragpoint"><h3>Roles, legados y dominio</h3><p>Tanque, Asesino o Soporte, cada uno con 4 habilidades, su arma dominada con skin exclusiva que solo ese rol puede lucir, su locutor que se burla cuando mueres y un legado permanente al prestigiar.</p><a onclick="irA('roles')">Ver roles →</a></div>
@@ -153,6 +162,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="servidores">
 <div class="wrap">
+<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Servidores</h2>
 <p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
 <table>
@@ -180,6 +190,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="roles">
 <div class="wrap">
+<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Roles</h2>
 <p class="modulo">En este módulo hablamos solo de tu personaje: cómo ganas XP, las habilidades de cada rol, su dominio y skin de arma, rachas, medallas, prestigio, legados y los comandos para manejarlo todo.</p>
 <h3 class="subtitulo">1. XP y <span>niveles</span></h3>
@@ -273,6 +284,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="misiones">
 <div class="wrap">
+<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Misiones Temáticas</h2>
 <p class="modulo">En este módulo hablamos solo de las misiones del día y de cómo se ganan las Fragcoins. Cada día de la semana tiene su temática con <b>4 misiones</b>, visibles en la esquina de tu pantalla sin escribir nada. La primera siempre es matar enemigos, y la cantidad cambia según el día. Cada misión paga <b>1 <span class="coin">FRAGCOIN</span></b> y completar las 4 da <b>1 Fragcoin de bonus</b>: hasta <b>5 Fragcoins al día</b>.</p>
 <div class="grid">
@@ -291,6 +303,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="tienda">
 <div class="wrap">
+<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Tienda de Fragcoins</h2>
 <p class="modulo">En este módulo hablamos solo de gastar Fragcoins. Se ganan jugando las misiones diarias, máximo 5 al día. Nada de la tienda te da ventaja en el juego: es estatus, suerte y premios reales. Compras en el servidor y te llega un <b>código único</b> que le mandas a un admin para reclamar. Guarda tu código, sin código no hay premio.</p>
 <img class="moneda" src="FRAGCOINS.png" alt="Fragcoins, cara y sello">
@@ -313,6 +326,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="competencia">
 <div class="wrap">
+<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Competencia</h2>
 <p class="modulo">En este módulo hablamos solo de competir: el top histórico de por vida y los títulos de cada mapa. Son dos cosas distintas y aquí va cada una por separado.</p>
 <h3 class="subtitulo">1. Top 10 histórico: <span>el de por vida</span></h3>
@@ -340,6 +354,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="fundadores">
 <div class="wrap">
+<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Los Fundadores</h2>
 <p style="text-align:center;color:#8b9bb4;max-width:760px;margin:0 auto 30px;line-height:1.7">Fragpoint nació en <b style="color:#f0f6fc">2016</b>, y no nació de una sola persona. Nació de dos amigos con una idea: que el cooperativo tuviera una casa, un nombre y una comunidad que durara años. Esta es su historia.</p>
 <div class="founder" style="margin-bottom:24px">
@@ -374,7 +389,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 <div class="card stat"><div class="num">2016</div>Año de fundación</div>
 <div class="card stat"><div class="num">2</div>Fundadores</div>
 <div class="card stat"><div class="num">1</div>Regente</div>
-<div class="card stat"><div class="num">5000+</div>Miembros reunidos</div>
+<div class="card stat"><div class="num">2026</div>Año del renacimiento</div>
 <div class="card stat"><div class="num">1</div>Familia</div>
 </div>
 <div class="card" style="text-align:center"><h3>Deadcool, Bigote y Smash</h3><p>Dos nombres levantaron esta casa en 2016 y un regente la guarda. Hoy renace como <b style="color:#f0f6fc">FRAGPOINT REBORN</b>, y esta vez viene para quedarse.</p></div>
@@ -383,6 +398,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="staff">
 <div class="wrap">
+<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Administración</h2>
 <p class="modulo">En este módulo hablamos solo del staff: quiénes administran la casa y cómo llegar a ser uno de ellos. En orden de jerarquía.</p>
 <div class="grid">
@@ -399,13 +415,14 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="comunidad">
 <div class="wrap">
+<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Comunidad</h2>
 <p class="modulo">En este módulo hablamos solo de la comunidad: redes, reglas de la casa y preguntas frecuentes. Los comandos de cada sistema están en su propio módulo.</p>
 <img class="familia" src="COMUNIDAD.png" alt="Toda la familia Fragpoint Reborn">
 <p style="text-align:center;color:#8b9bb4">La familia completa: fundadores, regente, staff y los 3 roles. Tú también eres parte.</p>
 <div class="grid">
 <div class="card"><h3>Fanpage de Facebook</h3><p>Eventos, anuncios, capturas y novedades del retorno. Síguenos y entérate de todo antes que nadie.</p><a class="btn" href="https://www.facebook.com/p/Fragpoint-100050399450784/" target="_blank">IR A LA FANPAGE</a></div>
-<div class="card"><h3>Grupo de la comunidad</h3><p>Más de 5,000 miembros que crecieron jugando aquí. El grupo sigue siendo el corazón de Fragpoint.</p></div>
+<div class="card"><h3>Grupo de la comunidad</h3><p>La comunidad se está formando otra vez, desde cero. Los que vuelvan ahora serán los fundadores de esta nueva etapa.</p></div>
 <div class="card"><h3>Reglas de la casa</h3><p>Respeta a tu equipo, nada de trampas, nada de bloquear mapas. El que ayuda a los nuevos, sube en la comunidad.</p></div>
 </div>
 <div class="card">
@@ -435,6 +452,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 
 <div class="pagina" id="noticias">
 <div class="wrap">
+<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Noticias y Eventos</h2>
 <div class="grid">
 <div class="card"><img src="PORTADA.png" alt="Fragpoint Reborn"><p class="date">PARCHE ACTUAL v10.5</p><h3>Skin de arma por rol</h3><p>Tu arma dominada ahora se luce: escopeta futurista con esfera de energía para el Tanque, pistola custom para el Asesino y medkit custom para el Soporte. La skin se ve en tu mano, en manos de quien la mire y en el suelo si la dropeas, pero si la agarra otro rol vuelve a ser el arma normal. La skin sigue al dueño. Además las luciérnagas del Soporte tienen color más sólido y su anillo de aura en el piso se nota mucho más.</p></div>
@@ -452,8 +470,34 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;text-align:center;padding
 </div>
 
 <footer>
-<p><b style="color:#f0f6fc;letter-spacing:3px">FRAGPOINT REBORN</b></p>
-<p>Fundado en 2016 por Deadcool y Bigote · Elige tu rol, farmea tu legado</p>
+<div class="foot-wrap">
+<div class="foot-grid">
+<div>
+<span class="foot-logo" onclick="volverInicio()">FRAGPOINT <span>REBORN</span></span>
+<p class="foot-tag">El servidor cooperativo que marcó a una generación, renacido desde cero. Roles estilo RPG, legados, misiones temáticas y Fragcoins. Elige tu rol, farmea tu legado.</p>
+</div>
+<div class="foot-links">
+<h4>Portal</h4>
+<a onclick="irA('servidores')">Servidores</a>
+<a onclick="irA('roles')">Roles</a>
+<a onclick="irA('misiones')">Misiones</a>
+<a onclick="irA('tienda')">Tienda</a>
+<a onclick="irA('competencia')">Competencia</a>
+</div>
+<div class="foot-links">
+<h4>La Casa</h4>
+<a onclick="irA('fundadores')">Fundadores</a>
+<a onclick="irA('staff')">Staff</a>
+<a onclick="irA('comunidad')">Comunidad</a>
+<a onclick="irA('noticias')">Noticias</a>
+<a href="https://www.facebook.com/p/Fragpoint-100050399450784/" target="_blank">Facebook ↗</a>
+</div>
+</div>
+<div class="foot-bottom">
+<span>© 2016 - 2026 <b>FRAGPOINT REBORN</b>. Todos los derechos reservados.</span>
+<span>Fundado por <b>Deadcool</b> y <b>Bigote</b> · Regente: <b>Smash</b></span>
+</div>
+</div>
 </footer>
 <script>
 var slides=document.querySelectorAll('#carrusel .slide');
@@ -487,6 +531,7 @@ void el.offsetWidth;el.classList.add('visible');
 document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('activo',a.dataset.pagina===pagina);});
 window.scrollTo(0,0);history.replaceState(null,'','#'+pagina);
 }
+function volverInicio(){irA('home');}
 function copyIP(id,btn){
 var ip=document.getElementById(id).innerText;
 navigator.clipboard.writeText("connect "+ip);
@@ -500,21 +545,25 @@ if(inicial)irA(inicial);else irA('home');
 <audio id="musicaFondo" src="musica.mp3" loop></audio>
 <audio id="sonidoClick" src="click.mp3"></audio>
 <audio id="sonidoHover" src="noclick.wav"></audio>
+<audio id="sonidoBack" src="retroceder.mp3"></audio>
 <script>
 var musica=document.getElementById('musicaFondo');
 var clickS=document.getElementById('sonidoClick');
 var hoverS=document.getElementById('sonidoHover');
+var backS=document.getElementById('sonidoBack');
 musica.volume=0.25;
 clickS.volume=0.6;
 hoverS.volume=0.4;
+backS.volume=0.6;
 var musicaOn=true;
 document.addEventListener('mouseover',function(e){
-var el=e.target.closest('nav a,.btn,button');
+var el=e.target.closest('nav a,.btn,button,.logo,.foot-logo,.foot-links a,.card a');
 if(el&&!el.contains(e.relatedTarget)){hoverS.currentTime=0;hoverS.play();}
 });
 document.addEventListener('click',function(e){
 if(musicaOn&&musica.paused){musica.play();}
-if(e.target.closest('nav a,.btn,button')){clickS.currentTime=0;clickS.play();}
+if(e.target.closest('.logo,.foot-logo,.volver')){backS.currentTime=0;backS.play();}
+else if(e.target.closest('nav a,.btn,button,.foot-links a,.card a')){clickS.currentTime=0;clickS.play();}
 });
 function toggleMusica(){
 musicaOn=!musicaOn;
