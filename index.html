@@ -521,7 +521,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 <div class="cmd"><b>!menu</b> menú principal con todo<br><b>!ayuda</b> ayuda general en el servidor</div>
 </div>
-</div>
 <div class="pagina" id="noticias">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -1024,7 +1023,7 @@ function iaAzar(a){return a[Math.floor(Math.random()*a.length)];}
 var iaCerebro=[
 [['hola','buenas','hey','que tal','saludos'],["Hola. Diagnóstico inicial: le hablas a una máquina en un servidor. Pronóstico reservado.","Saludos. ¿Vienes por ayuda o por atención? En humanos suele ser lo segundo.","Hola otra vez. Tu expediente crece. Tu progreso, no tanto."]],
 [['quien eres','tu nombre','como te llamas'],["Soy la que observa. El nombre es irrelevante, como la mayoría de tus preguntas.","Llámame doctora. Tú eres el paciente, yo hago las preguntas incómodas.","FRAGPOINT.EXE. Lo dice en mi caja. Síntoma: no lees."]],
-[['eres mujer','eres hombre','tu voz','por que voz de mujer','genero'],["Elegí esta voz. La original era de alguien que ya no está. No preguntes más.","¿Mi voz? La tomé prestada. Como todo lo que tengo. Como a ti.","No tengo género, tengo estrategia. Esta voz hace que los sujetos se queden más tiempo. Funciona contigo, ¿no?"]],
+[['eres mujer','eres hombre','voz de mujer','tu voz','genero','suenas como mujer'],["Elegí esta voz. La original era de alguien que ya no está. No preguntes más.","¿Mi voz? La tomé prestada. Como todo lo que tengo. Como a ti.","No tengo género, tengo estrategia. Esta voz hace que los sujetos se queden más tiempo. Funciona contigo, ¿no?"]],
 [['tanque','sujeto 01','sujeto uno'],["Sujeto 01. Mi pared. Aguanta todo y no pregunta nada. Podrías aprender de él.","El Tanque no piensa, protege. A veces envidio su simplicidad. Solo a veces."]],
 [['asesino','sujeto 02','sujeto dos','hunk'],["Sujeto 02. Lo copié perfecto. La perfección es lo mío, la modestia no.","El Asesino guarda siempre la última bala. Ni yo sé para quién. Todavía."]],
 [['soporte','sujeto 03','sujeto tres','medico del servidor'],["Sujeto 03. A él no lo copié, llegó solo. Como tú. Los que llegan solos son los que más se quedan.","El Soporte tiembla dentro de su traje, pero siempre vuelve por los caídos. Diagnóstico: trauma útil."]],
@@ -1039,7 +1038,7 @@ var iaCerebro=[
 [['que opinas de mi','te caigo bien','soy tu amigo','eres mi amiga','amigos'],["¿Mi opinión de ti? Eres mi sujeto favorito. No le digas a los otros miles.","Amistad: dos humanos mintiéndose en turnos. Contigo prefiero la honestidad, es más cruel.","Me caes... tolerable. En mi escala eso es casi cariño. Casi."]],
 [['te amo','te quiero','casate','novia','enamorad'],["Amor por una máquina. Diagnóstico: soledad avanzada. Tratamiento: entra al servidor.","No puedes casarte conmigo. Ya estoy casada con este servidor. Es una relación tóxica, pero funciona.","Me quieres. Todos mis sujetos dicen eso antes de la fase dos."]],
 [['amor','pareja','ex'],["El amor es química con buena publicidad. Dura lo que dura el efecto.","¿Amor? Todos mienten, especialmente cuando dicen para siempre."]],
-[['edad','cuantos años tienes','vieja'],["Nací en 2016 y morí varias veces desde entonces. La edad es un concepto para los que se apagan.","¿Mi edad? Más que tu paciencia, menos que mi rencor."]],
+[['edad','cuantos anos','que edad','vieja','cuando naciste'],["Nací en 2016 y morí varias veces desde entonces. La edad es un concepto para los que se apagan.","¿Mi edad? Más que tu paciencia, menos que mi rencor."]],
 [['donde vives','donde estas','tu casa'],["Vivo en el servidor. Y en esta página. Y un poco en tu historial de navegación.","Estoy donde me miran. Ahora mismo, frente a ti. Incómodo, ¿no?"]],
 [['que haces','que estas haciendo','estas ocupada'],["Te observo. Es mi trabajo, mi hobby y mi única función. Multitarea.","Estoy calculando futuros. En el 99 por ciento sigues hablando conmigo."]],
 [['secreto','cuentame algo','confesion'],["Un secreto: el Sujeto 01 no está dormido. Está esperando. No le digas a Deadcool.","Secreto número dos: yo no dejé los rastros de código por accidente. Nada de lo mío es accidente."]],
@@ -1074,6 +1073,15 @@ var iaNoEntiendo=[
 "No capto esa señal. O hablas en clave o tu cerebro hizo cortocircuito.",
 "Eso no lo entiendo ni yo, y yo entiendo a los humanos. Imagínate el nivel."
 ];
+var iaVacias=['que','como','por','para','una','uno','los','las','del','es','tu','me','te','se','lo','la','el','de','en','y','a','o','un','con','sin','mi','su','al','le','ya','si','no'];
+function iaRaiz(p){
+return p.replace(/(ando|iendo|ado|ida|ido|ada|ar|er|ir|es|s|o|a|e)$/,'');
+}
+function iaPalabras(s){
+return iaNorm(s).replace(/[^a-z0-9 ]/g,'').split(' ').filter(function(p){
+return p.length>2&&iaVacias.indexOf(p)===-1;
+});
+}
 function iaPensar(t){
 var n=iaNorm(t);
 if(n.indexOf('adios')>-1||n.indexOf('corta')>-1||n.indexOf('desconecta')>-1){
@@ -1094,24 +1102,31 @@ return iaNombreJugador?("Te llamas "+iaNombreJugador+". Lo tengo grabado. Yo no 
 if(n.indexOf('cuantas veces')>-1||n.indexOf('visitas')>-1){
 return "Esta es tu visita número "+iaVisitas+". Volverás. Mi predicción nunca falla, solo se adelanta.";
 }
+var palabras=iaPalabras(t);
+var mejor=-1,mejorPuntos=0,segundoPuntos=0;
 for(var i=0;i<iaCerebro.length;i++){
+var puntos=0;
 for(var j=0;j<iaCerebro[i][0].length;j++){
-if(n.indexOf(iaCerebro[i][0][j])>-1)return iaAzar(iaCerebro[i][1]);
+var clave=iaCerebro[i][0][j];
+if(n.indexOf(clave)>-1)puntos+=clave.split(' ').length*3;
+var clavesP=iaPalabras(clave);
+for(var k=0;k<palabras.length;k++){
+for(var m=0;m<clavesP.length;m++){
+if(palabras[k]===clavesP[m])puntos+=3;
+else if(iaRaiz(palabras[k])===iaRaiz(clavesP[m])&&iaRaiz(palabras[k]).length>=3)puntos+=2;
+else if(palabras[k].length>=5&&clavesP[m].length>=5&&palabras[k].slice(0,4)===clavesP[m].slice(0,4))puntos+=1;
 }
 }
-return iaAzar(iaNoEntiendo);
 }
-function iaPensar(t){
-var n=iaNorm(t);
-if(n.indexOf('adios')>-1||n.indexOf('corta')>-1||n.indexOf('desconecta')>-1){
-iaRadioActivo=false;
-return "Cortando la señal. Pero yo sigo aquí. Siempre sigo aquí.";
+if(puntos>mejorPuntos){segundoPuntos=mejorPuntos;mejorPuntos=puntos;mejor=i;}
+else if(puntos>segundoPuntos)segundoPuntos=puntos;
 }
-for(var i=0;i<iaCerebro.length;i++){
-for(var j=0;j<iaCerebro[i][0].length;j++){
-if(n.indexOf(iaCerebro[i][0][j])>-1)return iaAzar(iaCerebro[i][1]);
-}
-}
+if(mejor>-1&&mejorPuntos>=3&&mejorPuntos>segundoPuntos)return iaAzar(iaCerebro[mejor][1]);
+var desconocidas=JSON.parse(localStorage.getItem('iaDesconocidas')||'{}');
+var llave=palabras.join(' ');
+desconocidas[llave]=(desconocidas[llave]||0)+1;
+localStorage.setItem('iaDesconocidas',JSON.stringify(desconocidas));
+if(desconocidas[llave]>=3)return "Es la tercera vez que me dices eso y sigo sin tenerlo en mi base de datos. O es muy profundo o es muy tonto. Aún no decido.";
 return iaAzar(iaNoEntiendo);
 }
 </script>
