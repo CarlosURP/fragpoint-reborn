@@ -185,6 +185,14 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 @media(max-width:640px){#iaCaja{width:230px}}
 @media(max-width:640px){.comic{padding:20px}.comic h3{font-size:23px}.comic-btn{padding:13px 4px;font-size:12px;letter-spacing:1px}.comic-centro{min-width:96px}}
 @media(max-width:760px){.foot-grid{grid-template-columns:1fr}.carrusel{height:300px}.hero{padding:0 0 44px}}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.estado-caja{display:inline-block;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.45);border-radius:10px;padding:10px 22px;margin:6px auto;font-size:14px;letter-spacing:1px;color:#d1d5db}
+.estado-caja.offline{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.45)}
+.punto-online{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;animation:pulso 1.6s infinite;vertical-align:middle}
+.punto-offline{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ef4444;vertical-align:middle}
+.estado-sep{color:#4b5563}
+.estado-nombres{margin-top:5px;font-size:12px;color:#9ca3af;letter-spacing:0}
+</style>
 </style>
 </head>
 <body>
@@ -211,7 +219,7 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 <p>La leyenda regresa. El servidor cooperativo que marcó a una generación vuelve renovado: roles estilo RPG, niveles, prestigios, legados con maestrías, dominio de arma de clase con skin exclusiva por rol, misiones temáticas cada día, Fragcoins, tienda, top histórico con ratio, voces de muerte por rol y votación de mapas. Elige tu rol, farmea tu legado.</p>
 <p><span class="tema" id="temaHoy">HOY: CARGANDO...</span></p>
-<p><span class="tema" id="estadoServidor" style="border-color:#4ade80;color:#4ade80">● CARGANDO SERVIDOR...</span></p>
+<div class="estado-caja" id="estadoServidor">Cargando servidor...</div>
 <a class="btn" onclick="irA('servidores')">JUGAR AHORA</a>
 <a class="btn dark" href="https://www.facebook.com/groups/2652017161966721" target="_blank">FACEBOOK</a>
 <a class="btn dark" href="https://discord.gg/YpxqBA54uv" target="_blank">DISCORD</a>
@@ -1279,17 +1287,20 @@ async function cargarEstado(){
     var caja=document.getElementById('estadoServidor');
     var tabla=document.getElementById('estadoTabla');
     if(e.online){
-      var texto='● ONLINE · '+e.mapa+' · '+e.jugadores+'/'+e.maximo+' JUGADORES';
-      if(e.nombres && e.nombres.length) texto+=' · '+e.nombres.join(', ');
-      caja.textContent=texto;
-      caja.style.borderColor='#4ade80'; caja.style.color='#4ade80';
+      caja.classList.remove('offline');
+      caja.innerHTML=
+        '<span class="punto-online"></span> '+
+        '<b style="color:#4ade80">ONLINE</b>'+
+        '<span class="estado-sep"> &nbsp;|&nbsp; </span>MAPA <b style="color:#fff">'+e.mapa+'</b>'+
+        '<span class="estado-sep"> &nbsp;|&nbsp; </span>JUGADORES <b style="color:#fff">'+e.jugadores+'/'+e.maximo+'</b>'+
+        (e.nombres && e.nombres.length ? '<div class="estado-nombres">'+e.nombres.join(' · ')+'</div>' : '');
       tabla.textContent='● EN LINEA';
       tabla.style.color='#4ade80';
       document.getElementById('jugadoresTabla').textContent=e.jugadores+'/'+e.maximo;
       document.getElementById('mapaTabla').textContent=e.mapa;
     }else{
-      caja.textContent='● SERVIDOR OFFLINE';
-      caja.style.borderColor='#ef4444'; caja.style.color='#ef4444';
+      caja.classList.add('offline');
+      caja.innerHTML='<span class="punto-offline"></span> <b style="color:#ef4444">SERVIDOR OFFLINE</b>';
       tabla.textContent='● OFFLINE';
       tabla.style.color='#ef4444';
       document.getElementById('jugadoresTabla').textContent='0/20';
