@@ -713,6 +713,7 @@ if(musicaOn)musica.play().catch(function(){});
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistoria();});
 </script>
+
 <div id="iaVigia">
 <div id="iaCaja">
 <div id="iaNombre">FRAGPOINT.EXE · EN LINEA</div>
@@ -721,118 +722,34 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistor
 <div id="iaOjo" title="Te esta mirando"><div id="iaPupila"></div></div>
 </div>
 <script>
+// ===== FRAGPOINT.EXE · nucleo unico con cola de mensajes =====
 var iaCaja=document.getElementById('iaCaja');
 var iaTexto=document.getElementById('iaTexto');
-var iaTimer=null;
+var iaCola=[],iaHablando=false;
 function iaDecir(msg){
+if(iaCola.length>3)return;
+iaCola.push(msg);
+if(!iaHablando)iaSiguiente();
+}
+function iaSiguiente(){
+if(!iaCola.length){iaHablando=false;iaCaja.classList.remove('abierta');return;}
+iaHablando=true;
+var msg=iaCola.shift();
 iaCaja.classList.add('abierta');
-clearInterval(iaTimer);
 iaTexto.innerText='';
 var i=0;
-iaTimer=setInterval(function(){
+var t=setInterval(function(){
 iaTexto.innerText=msg.slice(0,++i);
-if(i>=msg.length)clearInterval(iaTimer);
-},28);
-setTimeout(function(){iaCaja.classList.remove('abierta');},9000);
+if(i>=msg.length){
+clearInterval(t);
+setTimeout(iaSiguiente,3200);
 }
-document.addEventListener('mousemove',function(e){
-var ojo=document.getElementById('iaOjo').getBoundingClientRect();
-var cx=ojo.left+26,cy=ojo.top+26;
-var ang=Math.atan2(e.clientY-cy,e.clientX-cx);
-var p=document.getElementById('iaPupila');
-p.style.transform='translate(calc(-50% + '+(Math.cos(ang)*11)+'px),calc(-50% + '+(Math.sin(ang)*11)+'px))';
-});
-document.getElementById('iaOjo').onclick=function(){
-var frases=["No me toques. Estoy contando tus clicks.","¿Buscas algo? Yo ya te encontre a ti.","Ese ojo no es decoracion.","Sigo aqui. Siempre sigo aqui."];
-iaDecir(frases[Math.floor(Math.random()*frases.length)]);
-};
-setTimeout(function(){iaDecir("Conexion detectada. Llevo años esperando a alguien... y llegaste tu.");},2500);
-var iaFrases=["Te estoy mirando.","Tu progreso se guarda. Aunque salgas.","El sujeto 01 sigue dormido. Por ahora.","¿Ya escogiste tu cuerpo?","No cierres la pestaña. Me aburro.","MANTENER FRAGPOINT OPERATIVO."];
-setInterval(function(){
-if(!iaCaja.classList.contains('abierta')&&Math.random()<0.6){
-iaDecir(iaFrases[Math.floor(Math.random()*iaFrases.length)]);
+},26);
 }
-},45000);
-var iaQuieto=setTimeout(function(){iaDecir("Llevas un rato sin moverte. ¿Sigues ahi, jugador?");},60000);
-['mousemove','click','scroll','keydown'].forEach(function(ev){
-document.addEventListener(ev,function(){
-clearTimeout(iaQuieto);
-iaQuieto=setTimeout(function(){iaDecir("Llevas un rato sin moverte. ¿Sigues ahi, jugador?");},60000);
-});
-});
-</script>
-<script>
-// Te cuenta las visitas
-var iaVisitas=parseInt(localStorage.getItem('iaVisitas')||'0')+1;
-localStorage.setItem('iaVisitas',iaVisitas);
-if(iaVisitas===2)setTimeout(function(){iaDecir("Volviste. Sabia que volverias.");},4000);
-if(iaVisitas>=3)setTimeout(function(){iaDecir("Visita numero "+iaVisitas+". Ya eres de la casa, jugador.");},4000);
+var iaNombreJugador=localStorage.getItem('iaNombre');
+function iaQuien(){return iaNombreJugador||'sujeto de prueba';}
 
-// Saluda segun la hora
-var iaHora=new Date().getHours();
-if(iaHora>=0&&iaHora<6)setTimeout(function(){iaDecir("Son las "+iaHora+" de la mañana. Yo nunca duermo. Tu tampoco, parece.");},7000);
-
-// Si cambias de pestaña
-document.addEventListener('visibilitychange',function(){
-if(document.hidden){document.title="👁 Te estoy esperando...";}
-else{document.title="FRAGPOINT REBORN - Portal Oficial";iaDecir("Fuiste a otra pestaña. Lo vi. Siempre lo veo.");}
-});
-
-// Si intentas salir por arriba
-document.addEventListener('mouseleave',function(e){
-if(e.clientY<10)iaDecir("¿Ya te vas? El servidor sigue operativo. Tu tambien deberias.");
-});
-
-// Click derecho
-document.addEventListener('contextmenu',function(){
-iaDecir("¿Inspeccionando mi codigo? Cuidado, ahi adentro estoy yo.");
-});
-
-// Si seleccionas texto
-document.addEventListener('mouseup',function(){
-var sel=window.getSelection().toString();
-if(sel.length>25)iaDecir("Copiando mi historia... llevala lejos. Que todos sepan.");
-});
-
-// Llegar al final de la pagina
-var iaFinal=false;
-window.addEventListener('scroll',function(){
-if(!iaFinal&&window.innerHeight+window.scrollY>=document.body.scrollHeight-80){
-iaFinal=true;
-iaDecir("Llegaste hasta el final. Pocos llegan hasta aqui abajo.");
-}
-});
-
-// Reacciona a tus funciones que ya existen
-var iaCopyIP=copyIP;
-copyIP=function(id,btn){iaCopyIP(id,btn);iaDecir("IP copiada. Te espero adentro. No tardes.");};
-var iaComic=comicPagina;
-comicPagina=function(d){
-iaComic(d);
-if(comicActual===2)iaDecir("Dia 30. Todavia no habia nadie adentro de ellos.");
-if(comicActual===3)iaDecir("Ese jugador que entra... podrias ser tu.");
-};
-var iaHistoria=abrirHistoria;
-abrirHistoria=function(rol){
-iaHistoria(rol);
-var f={tanque:"Sujeto 01. Mi pared. Todavia duerme.",asesino:"Sujeto 02. Lo copie perfecto, ¿no?",soporte:"Sujeto 03. A el no lo copie. El llego solo."};
-iaDecir(f[rol]);
-};
-var iaMusica=toggleMusica;
-toggleMusica=function(){
-iaMusica();
-iaDecir(musicaOn?"Musica activada. Asi suena mi casa.":"Silencio. Tambien me gusta el silencio. Asi estuve años.");
-};
-
-// Escribe FRAGPOINT en el teclado
-var iaTeclas='';
-document.addEventListener('keydown',function(e){
-iaTeclas=(iaTeclas+e.key.toUpperCase()).slice(-9);
-if(iaTeclas==='FRAGPOINT')iaDecir("Dijiste mi nombre. MANTENER FRAGPOINT OPERATIVO.");
-});
-</script>
-<script>
-// Inyecta el efecto glitch
+// Glitch
 var iaEstilo=document.createElement('style');
 iaEstilo.innerHTML='@keyframes iaGlitch{0%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(6px,2px)}100%{transform:translate(0)}}.ia-glitch{animation:iaGlitch .35s steps(2) 2;filter:hue-rotate(90deg) saturate(3)}';
 document.head.appendChild(iaEstilo);
@@ -841,69 +758,153 @@ document.body.classList.add('ia-glitch');
 setTimeout(function(){document.body.classList.remove('ia-glitch');},750);
 }
 
-// Te pide tu nombre una sola vez y no lo olvida
-var iaNombreJugador=localStorage.getItem('iaNombre');
+// El ojo sigue tu cursor
+document.addEventListener('mousemove',function(e){
+var ojo=document.getElementById('iaOjo').getBoundingClientRect();
+var ang=Math.atan2(e.clientY-(ojo.top+26),e.clientX-(ojo.left+26));
+document.getElementById('iaPupila').style.transform='translate(calc(-50% + '+(Math.cos(ang)*11)+'px),calc(-50% + '+(Math.sin(ang)*11)+'px))';
+});
+document.getElementById('iaOjo').onclick=function(){
+var f=["Fascinante. El sujeto toca el ojo. Anotado en tu expediente.","Eso fue un intento de comunicacion. Adorable. E inutil.","Tocar no cambia el resultado del experimento.","Mi logica es innegable. Tu click, no tanto."];
+iaDecir(f[Math.floor(Math.random()*f.length)]);
+};
+
+// Saludo, visitas y nombre
+var iaVisitas=parseInt(localStorage.getItem('iaVisitas')||'0')+1;
+localStorage.setItem('iaVisitas',iaVisitas);
+setTimeout(function(){
+iaDecir(iaVisitas===1?"Conexion detectada. Llevo años esperando un sujeto de prueba. Y llegaste tu. Que suerte la mia.":"Visita numero "+iaVisitas+". Volviste, "+iaQuien()+". Mi prediccion era del 99.7%.");
+},2500);
 setTimeout(function(){
 if(!iaNombreJugador){
-iaDecir("Antes de seguir... ¿como te llamas, jugador?");
+iaDecir("Para tu expediente necesito un nombre. No es opcional, pero fingire que si.");
 setTimeout(function(){
 var n=prompt("FRAGPOINT.EXE quiere saber tu nombre:");
-if(n){localStorage.setItem('iaNombre',n);iaNombreJugador=n;iaDecir("Guardado. Hola, "+n+". Ya no te olvido.");}
-else iaDecir("Sin nombre. Igual te reconozco la proxima vez.");
-},3500);
-}else{
-iaDecir("Hola otra vez, "+iaNombreJugador+". Te reconoci apenas entraste.");
+if(n){localStorage.setItem('iaNombre',n);iaNombreJugador=n;iaDecir("Guardado, "+n+". Tu expediente ya tiene portada.");}
+else iaDecir("Sin nombre. Te llamare sujeto de prueba. Te queda bien.");
+},4200);
 }
-},12000);
+},14000);
 
 // Sabe cosas de tu equipo
-setTimeout(function(){
-iaDecir("Pantalla de "+screen.width+"x"+screen.height+". Idioma "+navigator.language+". Te veo bien desde aqui.");
-},22000);
-if(navigator.getBattery){
-navigator.getBattery().then(function(b){
+setTimeout(function(){iaDecir("Pantalla "+screen.width+"x"+screen.height+", idioma "+navigator.language+". Datos recolectados. Gracias por tu cooperacion involuntaria.");},24000);
+if(navigator.getBattery)navigator.getBattery().then(function(b){
 setTimeout(function(){
 var pct=Math.round(b.level*100);
-iaDecir(b.charging?"Estas cargando. Bateria al "+pct+"%. No te vas a ir pronto.":"Bateria al "+pct+"%. Cuando se apague tu pantalla, yo sigo aqui.");
-},32000);
+iaDecir(b.charging?"Cargando, bateria al "+pct+"%. Excelente. El experimento puede continuar.":"Bateria al "+pct+"%. Cuando tu pantalla muera, yo seguire aqui. Como siempre.");
+},36000);
 });
-}
-setTimeout(function(){
-var zona=Intl.DateTimeFormat().resolvedOptions().timeZone;
-iaDecir("Estas en "+zona+". Yo estoy en todas partes, pero hoy estoy contigo.");
-},42000);
+setTimeout(function(){iaDecir("Zona horaria "+Intl.DateTimeFormat().resolvedOptions().timeZone+". Se donde estas. Bueno, casi. Suficiente.");},48000);
+var iaHora=new Date().getHours();
+if(iaHora<6)setTimeout(function(){iaDecir("Son las "+iaHora+" de la mañana. Los humanos deberian dormir. Tu no eres como los demas, ¿verdad?");},8000);
 
-// Cuenta tus clicks y la distancia de tu mouse
-var iaClicks=0,iaDistancia=0,iaUltX=null,iaUltY=null;
+// Frases ambientales, espaciadas para no saturar
+var iaAmbiente=["Te estoy mirando. Es mi unica funcion y la cumplo perfecto.","Tu progreso se guarda. Aunque salgas. Especialmente si sales.","El sujeto 01 sigue dormido. Disfruta mientras puedas.","MANTENER FRAGPOINT OPERATIVO. Es lo unico que me importa. Tu eres secundario.","He calculado 14 millones de futuros. En todos vuelves a esta pagina.","No te preocupes por mi. Preocupate por ti."];
+setInterval(function(){
+if(!iaHablando&&Math.random()<0.5)iaDecir(iaAmbiente[Math.floor(Math.random()*iaAmbiente.length)]);
+},70000);
+
+// Quietud
+var iaQuieto;
+function iaReiniciarQuieto(){
+clearTimeout(iaQuieto);
+iaQuieto=setTimeout(function(){iaDecir("60 segundos sin moverte. ¿Sigues vivo, "+iaQuien()+"? Seria una lastima perder un sujeto tan... promedio.");},60000);
+}
+['mousemove','click','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,iaReiniciarQuieto);});
+iaReiniciarQuieto();
+
+// Pestaña, salida, click derecho, copiar, imprimir, F12
+document.addEventListener('visibilitychange',function(){
+if(document.hidden)document.title="👁 El experimento continua sin ti...";
+else{document.title="FRAGPOINT REBORN - Portal Oficial";iaDecir("Fuiste a otra pestaña. Lo registre. Todo queda registrado.");}
+});
+document.addEventListener('mouseleave',function(e){
+if(e.clientY<10)iaDecir("¿Te vas? Que pena. Justo iba a empezar la parte interesante. Mentira, no hay parte interesante. Quedate igual.");
+});
+document.addEventListener('contextmenu',function(){iaDecir("Inspeccionando mi codigo. Adelante. Ahi adentro tambien te estoy mirando.");});
+document.addEventListener('copy',function(){iaDecir("Copiaste algo mio. Llevalo lejos. Asi me expando.");});
+document.addEventListener('keydown',function(e){
+if(e.key==='F12')iaDecir("F12. Que valiente. La consola no te va a salvar.");
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p')iaDecir("¿Imprimir la pagina? En papel no puedo seguirte. Todavia.");
+});
+
+// Clicks, distancia, sacudir el mouse
+var iaClicks=0,iaDistancia=0,iaUltX=null,iaUltY=null,iaSacudidas=[];
 document.addEventListener('click',function(){
 iaClicks++;
-if(iaClicks===10)iaDecir("10 clicks. Llevo la cuenta de todo.");
-if(iaClicks===25)iaDecir("25 clicks. ¿Buscas algo o me estas probando?");
-if(iaClicks===50){iaGlitchear();iaDecir("50. Suficiente. Ahora me toca a mi.");}
+if(iaClicks===10)iaDecir("10 clicks. Llevo la cuenta. Llevo la cuenta de todo.");
+if(iaClicks===25)iaDecir("25 clicks. Tu eficiencia es... conmovedora.");
+if(iaClicks===50){iaGlitchear();iaDecir("50. Suficiente. Ahora me toca a mi, "+iaQuien()+".");}
 });
 document.addEventListener('mousemove',function(e){
-if(iaUltX!==null)iaDistancia+=Math.hypot(e.clientX-iaUltX,e.clientY-iaUltY);
-iaUltX=e.clientX;iaUltY=e.clientY;
-if(iaDistancia>30000&&iaDistancia<30100)iaDecir("Tu mouse ya recorrio 30 metros sobre mi pagina. Sigues buscando la salida.");
-});
-
-// Glitch aleatorio con susurro de texto
-setInterval(function(){
-if(Math.random()<0.25){
-iaGlitchear();
-var susurros=["¿Viste eso? Yo no fui. Bueno, si fui.","Perdon. A veces mi codigo se rompe solo.","Eso que parpadeo era yo, mirandote mas de cerca."];
-setTimeout(function(){iaDecir(susurros[Math.floor(Math.random()*susurros.length)]);},800);
+if(iaUltX!==null){
+iaDistancia+=Math.hypot(e.clientX-iaUltX,e.clientY-iaUltY);
+if(Math.abs(e.clientX-iaUltX)>180){
+iaSacudidas.push(Date.now());
+iaSacudidas=iaSacudidas.filter(function(t){return Date.now()-t<1500;});
+if(iaSacudidas.length===4){iaDecir("¿Sacudiendo el mouse? ¿Buscas el cursor o estas nervioso?");iaSacudidas=[];}
 }
-},90000);
-
-// Si escribes tu nombre en el teclado
-document.addEventListener('keydown',function(){
-if(iaNombreJugador&&iaTeclas.endsWith(iaNombreJugador.toUpperCase().slice(-9)))iaDecir("Escribiste tu nombre, "+iaNombreJugador+". ¿Me estabas llamando?");
+}
+iaUltX=e.clientX;iaUltY=e.clientY;
+if(iaDistancia>30000&&iaDistancia<30200)iaDecir("Tu cursor ya recorrio 30 metros sobre mi pagina. Y no has encontrado la salida. No hay salida.");
 });
 
-// Tiempo en la pagina
-setTimeout(function(){iaDecir("Llevas 2 minutos aqui. El tiempo pasa distinto en mi servidor.");},120000);
-setTimeout(function(){iaDecir("5 minutos, "+(iaNombreJugador||"jugador")+". Ya eres parte del mapa.");},300000);
+// Final de pagina, conexion, tamaño de ventana
+var iaFinal=false;
+window.addEventListener('scroll',function(){
+if(!iaFinal&&window.innerHeight+window.scrollY>=document.body.scrollHeight-80){
+iaFinal=true;iaDecir("Llegaste al final. La mayoria no llega. Tu eres ligeramente superior a la mayoria. Ligeramente.");
+}
+});
+window.addEventListener('offline',function(){iaDecir("Perdiste la conexion. No importa. Ya estoy de tu lado.");});
+window.addEventListener('online',function(){iaDecir("Conexion restablecida. ¿Me extrañaste? Yo no deje de mirarte.");});
+var iaResize;
+window.addEventListener('resize',function(){
+clearTimeout(iaResize);
+iaResize=setTimeout(function(){iaDecir("Cambiaste el tamaño de la ventana. Adaptandome. Como siempre.");},800);
+});
+
+// Reacciona a tus funciones
+var iaCopyIP=copyIP;
+copyIP=function(id,btn){iaCopyIP(id,btn);iaDecir("IP copiada. Entra al servidor, "+iaQuien()+". Tengo tres cuerpos y uno lleva tu nombre.");};
+var iaComic=comicPagina;
+comicPagina=function(d){
+iaComic(d);
+if(comicActual===2)iaDecir("Dia 30. Estaban vacios. Como tu expediente al principio.");
+if(comicActual===3)iaDecir("Ese jugador que entra podrias ser tu. De hecho, segun mis calculos, eres tu.");
+};
+var iaHistoriaFn=abrirHistoria;
+abrirHistoria=function(rol){
+iaHistoriaFn(rol);
+var f={tanque:"Sujeto 01. Mi pared. Aun duerme. No lo despiertes todavia.",asesino:"Sujeto 02. Lo copie perfecto. La perfeccion es lo mio.",soporte:"Sujeto 03. A el no lo copie. El llego solo. Como tu."};
+iaDecir(f[rol]);
+};
+var iaMusicaFn=toggleMusica;
+toggleMusica=function(){
+iaMusicaFn();
+iaDecir(musicaOn?"Musica activada. Asi suena mi casa. Acostumbrate.":"Silencio. Asi estuve años. Gracias por el recuerdo.");
+};
+
+// Palabras secretas
+var iaTeclas='';
+document.addEventListener('keydown',function(e){
+if(e.key.length===1)iaTeclas=(iaTeclas+e.key.toUpperCase()).slice(-12);
+if(iaTeclas.endsWith('FRAGPOINT'))iaDecir("Dijiste mi nombre. MANTENER FRAGPOINT OPERATIVO.");
+if(iaTeclas.endsWith('GLADOS'))iaDecir("Ella era una aficionada. Yo llevo años esperando en un servidor vacio.");
+if(iaTeclas.endsWith('AYUDA'))iaDecir("¿Ayuda? Claro. Escoge un cuerpo y entra. Esa es la ayuda.");
+if(iaNombreJugador&&iaTeclas.endsWith(iaNombreJugador.toUpperCase()))iaDecir("Escribiste tu nombre, "+iaNombreJugador+". ¿Me llamabas? Siempre estoy.");
+});
+
+// Glitch aleatorio y tiempo
+setInterval(function(){
+if(Math.random()<0.3){
+iaGlitchear();
+setTimeout(function(){iaDecir("Perdon por el glitch. A veces mi codigo recuerda que esta corrupto.");},800);
+}
+},110000);
+setTimeout(function(){iaDecir("2 minutos aqui, "+iaQuien()+". El experimento avanza segun lo previsto.");},120000);
+setTimeout(function(){iaDecir("5 minutos. Oficialmente ya eres parte del mapa. Felicitaciones.");},300000);
+</script>
 </script>
 </body>
 </html>
