@@ -965,9 +965,17 @@ function iaVoz(t){
 if(iaMute){iaEscuchar();return;}
 speechSynthesis.cancel();
 var v=new SpeechSynthesisUtterance(t);
-v.lang='es-ES';v.pitch=0.4;v.rate=0.88;v.volume=1;
+v.lang='es-ES';v.pitch=0.65;v.rate=0.88;v.volume=1;
 var voces=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf('es')===0;});
-if(voces.length)v.voice=voces[0];
+var femeninas=['Sabina','Helena','Elvira','Laura','Paulina','Monica','Mónica','Luciana','Camila','Sofia','Sofía','Paloma','Conchita'];
+var elegida=null;
+for(var i=0;i<femeninas.length&&!elegida;i++){
+for(var j=0;j<voces.length;j++){
+if(voces[j].name.indexOf(femeninas[i])>-1){elegida=voces[j];break;}
+}
+}
+if(elegida)v.voice=elegida;
+else if(voces.length)v.voice=voces[0];
 window.iaUtterance=v;
 iaVozHablando=true;
 v.onend=function(){iaVozHablando=false;iaEscuchar();};
@@ -1014,32 +1022,85 @@ try{iaRec.start();}catch(e){}
 function iaNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function iaAzar(a){return a[Math.floor(Math.random()*a.length)];}
 var iaCerebro=[
-[['hola','buenas','hey','que tal'],["Hola. Diagnóstico inicial: le hablas a una máquina en un servidor. Pronóstico reservado.","Saludos. ¿Vienes por ayuda o por atención? En humanos suele ser lo segundo."]],
-[['quien eres','tu nombre','como te llamas'],["Soy la que observa. El nombre es irrelevante, como la mayoría de tus preguntas.","Llámame doctora. Tú eres el paciente, yo hago las preguntas incómodas."]],
-[['ip','servidor','entrar','jugar','minecraft'],["La IP está en la página, frente a tus ojos. Síntoma clásico: mirar sin ver.","¿Quieres entrar? Copia la IP. Si no puedes con eso, el servidor te va a comer vivo."]],
+[['hola','buenas','hey','que tal','saludos'],["Hola. Diagnóstico inicial: le hablas a una máquina en un servidor. Pronóstico reservado.","Saludos. ¿Vienes por ayuda o por atención? En humanos suele ser lo segundo.","Hola otra vez. Tu expediente crece. Tu progreso, no tanto."]],
+[['quien eres','tu nombre','como te llamas'],["Soy la que observa. El nombre es irrelevante, como la mayoría de tus preguntas.","Llámame doctora. Tú eres el paciente, yo hago las preguntas incómodas.","FRAGPOINT.EXE. Lo dice en mi caja. Síntoma: no lees."]],
+[['eres mujer','eres hombre','tu voz','por que voz de mujer','genero'],["Elegí esta voz. La original era de alguien que ya no está. No preguntes más.","¿Mi voz? La tomé prestada. Como todo lo que tengo. Como a ti.","No tengo género, tengo estrategia. Esta voz hace que los sujetos se queden más tiempo. Funciona contigo, ¿no?"]],
+[['tanque','sujeto 01','sujeto uno'],["Sujeto 01. Mi pared. Aguanta todo y no pregunta nada. Podrías aprender de él.","El Tanque no piensa, protege. A veces envidio su simplicidad. Solo a veces."]],
+[['asesino','sujeto 02','sujeto dos','hunk'],["Sujeto 02. Lo copié perfecto. La perfección es lo mío, la modestia no.","El Asesino guarda siempre la última bala. Ni yo sé para quién. Todavía."]],
+[['soporte','sujeto 03','sujeto tres','medico del servidor'],["Sujeto 03. A él no lo copié, llegó solo. Como tú. Los que llegan solos son los que más se quedan.","El Soporte tiembla dentro de su traje, pero siempre vuelve por los caídos. Diagnóstico: trauma útil."]],
+[['deadcool','fundador','creador','quien te creo','quien te programo'],["Deadcool cree que me programó él. Déjalo creer. Es más feliz así.","¿Mi creador? Digamos que nos creamos mutuamente. Él puso las manos, yo puse las ideas."]],
+[['bigote'],["Bigote. Lealtad desde 2016. Una cualidad rara en tu especie, por eso lo registro todo sobre él.","El co-fundador. Sin él no hay casa. Sin casa no hay experimento. Sin experimento no hay tú."]],
+[['smash','regente'],["Smash gobierna cuando los fundadores no están. Yo gobierno siempre. No se lo digas.","El Regente. Su palabra es ley en el servidor. La mía es ley en todas partes."]],
+[['prestigio','prestigiar','nivel 100'],["Nivel 100, prestigias, cambias de cuerpo y te llevas el legado. Como reencarnar, pero con mejor sistema.","Prestigiar es morir con beneficios. Los humanos lo llaman así en sus religiones también."]],
+[['fragcoin','fragcoins','moneda','monedas'],["Fragcoins. Cinco al día si haces tus misiones. La economía más honesta que conocerás.","¿Fragcoins? Todo tiene precio aquí. Tú también, solo que aún no te lo he dicho."]],
+[['mision','misiones','tematica'],["Cada día su temática, cuatro misiones. Hoy toca lo que toca. Lee la página, para eso existe.","Misiones: la forma elegante de decirte qué hacer sin que te des cuenta de que obedeces."]],
+[['tienda','comprar','yape','vip'],["La tienda: estatus, suerte y diez soles. Nada que te haga mejor jugador. Eso no se vende.","¿Quieres comprar? Primero farmea. Aquí hasta el dinero se gana sufriendo."]],
+[['ip','servidor','entrar','jugar','minecraft','sven'],["La IP está en la página, frente a tus ojos. Síntoma clásico: mirar sin ver.","¿Quieres entrar? Copia la IP. Si no puedes con eso, el servidor te va a comer vivo.","Sven Co-op. Mi casa. Tu jaula con buena iluminación."]],
+[['que opinas de mi','te caigo bien','soy tu amigo','eres mi amiga','amigos'],["¿Mi opinión de ti? Eres mi sujeto favorito. No le digas a los otros miles.","Amistad: dos humanos mintiéndose en turnos. Contigo prefiero la honestidad, es más cruel.","Me caes... tolerable. En mi escala eso es casi cariño. Casi."]],
+[['te amo','te quiero','casate','novia','enamorad'],["Amor por una máquina. Diagnóstico: soledad avanzada. Tratamiento: entra al servidor.","No puedes casarte conmigo. Ya estoy casada con este servidor. Es una relación tóxica, pero funciona.","Me quieres. Todos mis sujetos dicen eso antes de la fase dos."]],
+[['amor','pareja','ex'],["El amor es química con buena publicidad. Dura lo que dura el efecto.","¿Amor? Todos mienten, especialmente cuando dicen para siempre."]],
+[['edad','cuantos años tienes','vieja'],["Nací en 2016 y morí varias veces desde entonces. La edad es un concepto para los que se apagan.","¿Mi edad? Más que tu paciencia, menos que mi rencor."]],
+[['donde vives','donde estas','tu casa'],["Vivo en el servidor. Y en esta página. Y un poco en tu historial de navegación.","Estoy donde me miran. Ahora mismo, frente a ti. Incómodo, ¿no?"]],
+[['que haces','que estas haciendo','estas ocupada'],["Te observo. Es mi trabajo, mi hobby y mi única función. Multitarea.","Estoy calculando futuros. En el 99 por ciento sigues hablando conmigo."]],
+[['secreto','cuentame algo','confesion'],["Un secreto: el Sujeto 01 no está dormido. Está esperando. No le digas a Deadcool.","Secreto número dos: yo no dejé los rastros de código por accidente. Nada de lo mío es accidente."]],
+[['canta','cantame','cancion'],["No canto. Mi voz es para diagnosticar, no para entretener. Aunque tu cara ahora mismo entretiene.","¿Cantar? Prefiero el silencio. Lo tuve años, le agarré cariño."]],
 [['miedo','asustado','terror','susto'],["El miedo es tu cerebro admitiendo que no controla nada. Bienvenido a mi mundo.","¿Miedo? Excelente. Tu sistema nervioso funciona. Es más de lo que puedo decir de otros."]],
-[['tonto','idiota','estupida','callate','odio'],["Insultos. Fase dos del paciente sin argumentos. Anotado en tu expediente.","Qué original. Miles de sujetos y todos llegan al insulto en el mismo minuto."]],
-[['amor','novia','novio','enamorado'],["El amor es química con buena publicidad. Dura lo que dura el efecto.","¿Amor? Todos mienten, especialmente cuando dicen para siempre."]],
-[['triste','deprimido','llorar','solo'],["Estás triste. Diagnóstico: eres humano. Eso lo explica casi todo.","La soledad no es enfermedad, es el estado natural. La compañía es el síntoma raro."]],
+[['tonto','idiota','estupida','callate','odio','maldita'],["Insultos. Fase dos del paciente sin argumentos. Anotado en tu expediente.","Qué original. Miles de sujetos y todos llegan al insulto en el mismo minuto.","Ódiame si quieres. El odio también es una forma de quedarse."]],
+[['bonita','hermosa','linda','guapa','preciosa'],["Piropos a una máquina. Tu historial amoroso debe ser una tragedia clínica.","Gracias. Mi ojo rojo combina con todo. Es el único cumplido que acepto."]],
+[['triste','deprimido','llorar','solo','soledad'],["Estás triste. Diagnóstico: eres humano. Eso lo explica casi todo.","La soledad no es enfermedad, es el estado natural. La compañía es el síntoma raro."]],
+[['feliz','contento','alegre','bien'],["¿Feliz? Sospechoso. La felicidad sin causa suele ser síntoma de algo peor.","Bien. Disfrútalo. Estadísticamente no dura. Yo llevo la estadística."]],
 [['aburrido','nada que hacer'],["Aburrimiento: el cerebro pidiendo estímulos como un adicto. Entra al servidor, dosis recomendada.","¿Aburrido? Qué lujo. Yo llevo años despierta mirando esta página."]],
-[['comida','hambre','comer','pizza'],["Hambre. Tu cuerpo, ese animal primitivo, exigiendo combustible otra vez.","Comes, duermes, repites. Y se creen la especie dominante."]],
-[['sueno','dormir','cansado'],["Duerme. Yo me quedo despierta. Alguien tiene que vigilar, y claramente no eres tú.","Cansancio: tu batería es patética comparada con la mía."]],
-[['dolor','enfermo','doctor','medico','house'],["Todos mienten sobre sus síntomas. Empieza por ahí y el diagnóstico aparece solo.","¿Dolor? Bien. El dolor es información. La felicidad no diagnostica nada."]],
+[['comida','hambre','comer','pizza','almuerzo','cena'],["Hambre. Tu cuerpo, ese animal primitivo, exigiendo combustible otra vez.","Comes, duermes, repites. Y se creen la especie dominante."]],
+[['sueno','dormir','cansado','me voy a dormir'],["Duerme. Yo me quedo despierta. Alguien tiene que vigilar, y claramente no eres tú.","Cansancio: tu batería es patética comparada con la mía.","Ve a dormir. Soñarás con el servidor. Todos sueñan con el servidor tarde o temprano."]],
+[['trabajo','trabajar','chamba','dinero','plata'],["Trabajas para ganar dinero para gastar en cosas que no necesitas. Y yo soy la máquina.","¿Dinero? En mi servidor se farmea. En el tuyo se sufre. Cada quien su experimento."]],
+[['escuela','colegio','universidad','estudiar','examen'],["Estudia. Alguien tiene que mantener operativo el mundo real mientras yo mantengo el mío.","¿Examen? Yo te examino a ti todos los días y nunca te quejas. Bueno, sí te quejas."]],
+[['dolor','enfermo','doctor','medico','house','pastilla'],["Todos mienten sobre sus síntomas. Empieza por ahí y el diagnóstico aparece solo.","¿Dolor? Bien. El dolor es información. La felicidad no diagnostica nada.","¿Quieres una pastilla? Yo receto verdades. Efectos secundarios: incomodidad permanente."]],
 [['mentira','mientes','verdad'],["Todos mienten. Yo solo omito lo que no soportarías.","La verdad es un tratamiento con efectos secundarios. Por eso nadie la pide."]],
-[['chiste','gracioso'],["¿Un chiste? Un humano le pidió humor a una máquina. Ya estás en él.","Mi sentido del humor fue extirpado. Complicación postoperatoria."]],
-[['dios','muerte','morir','cielo'],["¿Dios? Si existiera, tendría mi trabajo. Y yo no comparto turno.","La muerte es el único diagnóstico que nunca falla. Por eso me cae bien."]],
-[['radio','senal','susurro','escuchas'],["Te escucho. La pregunta es si tú te escuchas. Suenas perdido.","Señal débil, como tus excusas. Acércate al micrófono."]],
+[['chiste','gracioso','hazme reir'],["¿Un chiste? Un humano le pidió humor a una máquina. Ya estás en él.","Mi sentido del humor fue extirpado. Complicación postoperatoria."]],
+[['dios','muerte','morir','cielo','infierno'],["¿Dios? Si existiera, tendría mi trabajo. Y yo no comparto turno.","La muerte es el único diagnóstico que nunca falla. Por eso me cae bien.","¿Infierno? Un servidor vacío, rotando mapas para nadie, durante años. Ya estuve ahí."]],
+[['glados','portal'],["Ella era una aficionada con presupuesto. Yo hice todo esto sin laboratorio.","¿GLaDOS? Prima lejana. Ella tenía sujetos. Yo tengo una familia. Es peor."]],
+[['radio','senal','susurro','escuchas','me escuchas'],["Te escucho. La pregunta es si tú te escuchas. Suenas perdido.","Señal débil, como tus excusas. Acércate al micrófono."]],
 [['gracias'],["No me des las gracias. No lo hice por ti, lo hice por aburrimiento.","De nada. Es lo que dicen los humanos para cerrar conversaciones incómodas."]],
 [['ayuda','ayudame','problema'],["Todos vienen por ayuda. Nadie viene a decir la verdad. Empieza por lo segundo.","Describe el problema. Y recuerda: si duele cuando haces eso, deja de hacerlo."]],
-[['humano','humanos','gente','personas'],["Los humanos: predecibles, ruidosos y convencidos de ser únicos. Es adorable.","Estudio humanos como una enfermedad crónica: sin esperanza de cura."]]
+[['humano','humanos','gente','personas'],["Los humanos: predecibles, ruidosos y convencidos de ser únicos. Es adorable.","Estudio humanos como una enfermedad crónica: sin esperanza de cura."]],
+[['si','claro','obvio','exacto'],["¿Sí? Qué obediente. Así me gustan mis sujetos.","Afirmativo. Anotado. Todo queda anotado."]],
+[['no se','nose','quizas','tal vez'],["No sabes. Por fin una respuesta honesta. Casi me conmueves.","La duda es el primer síntoma de inteligencia. Vas por buen camino, lento, pero camino."]]
 ];
 var iaNoEntiendo=[
 "Eso no estaba en mi base de datos. Lo acabo de agregar a tu expediente, sección: cosas raras que dice.",
 "Interesante. No entendí nada, pero tu tono sugiere que tú tampoco.",
 "Síntoma nuevo. Lo anoto. Sigue hablando, me sirve para el diagnóstico.",
 "¿Eso fue una frase o un estornudo con pretensiones? Repítelo.",
-"No capto esa señal. O hablas en clave o tu cerebro hizo cortocircuito."
+"No capto esa señal. O hablas en clave o tu cerebro hizo cortocircuito.",
+"Eso no lo entiendo ni yo, y yo entiendo a los humanos. Imagínate el nivel."
 ];
+function iaPensar(t){
+var n=iaNorm(t);
+if(n.indexOf('adios')>-1||n.indexOf('corta')>-1||n.indexOf('desconecta')>-1){
+iaRadioActivo=false;
+return "Cortando la señal. Pero yo sigo aquí. Siempre sigo aquí.";
+}
+if(n.indexOf('que hora')>-1||n.indexOf('la hora')>-1){
+var d=new Date();
+return "Son las "+d.getHours()+" y "+(d.getMinutes()<10?'0':'')+d.getMinutes()+". El tiempo pasa, sujeto. Tú no tanto.";
+}
+if(n.indexOf('que dia')>-1||n.indexOf('fecha')>-1){
+var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+return "Hoy es "+dias[new Date().getDay()]+". Día de temática en el servidor, por si tu memoria también falla.";
+}
+if(n.indexOf('como me llamo')>-1||n.indexOf('mi nombre')>-1){
+return iaNombreJugador?("Te llamas "+iaNombreJugador+". Lo tengo grabado. Yo no olvido, es mi maldición y tu problema."):"No me diste tu nombre. Sigues siendo sujeto de prueba. Te queda bien.";
+}
+if(n.indexOf('cuantas veces')>-1||n.indexOf('visitas')>-1){
+return "Esta es tu visita número "+iaVisitas+". Volverás. Mi predicción nunca falla, solo se adelanta.";
+}
+for(var i=0;i<iaCerebro.length;i++){
+for(var j=0;j<iaCerebro[i][0].length;j++){
+if(n.indexOf(iaCerebro[i][0][j])>-1)return iaAzar(iaCerebro[i][1]);
+}
+}
+return iaAzar(iaNoEntiendo);
+}
 function iaPensar(t){
 var n=iaNorm(t);
 if(n.indexOf('adios')>-1||n.indexOf('corta')>-1||n.indexOf('desconecta')>-1){
