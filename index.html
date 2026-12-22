@@ -142,6 +142,27 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 .comic-bloqueado{border-top-color:#ef4444;background:repeating-linear-gradient(45deg,#0d1117,#0d1117 18px,#0a0e14 18px,#0a0e14 36px);text-align:center;padding:38px 28px}
 .comic-bloqueado h3{color:#ef4444;letter-spacing:5px}
 .comic-bloqueado .comic-cap{color:#ef4444}
+.honor-section{margin:64px 0 24px;padding:36px 24px;border-radius:24px;background:radial-gradient(ellipse at top,rgba(255,190,40,.18),transparent 60%),linear-gradient(180deg,#171208,#0c0c10);border:1px solid rgba(255,200,60,.45);box-shadow:0 0 60px rgba(255,180,0,.15) inset,0 20px 50px rgba(0,0,0,.6)}
+.honor-head{text-align:center;margin-bottom:28px}
+.honor-kicker{letter-spacing:4px;color:#ffcf5c;font-weight:700;font-size:13px;margin:0}
+.honor-title{font-size:44px;margin:6px 0;background:linear-gradient(180deg,#fff3c4,#ffc93c 55%,#b97e00);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
+.honor-sub{color:#d8d2c4;max-width:560px;margin:0 auto}
+.honor-featured{display:grid;grid-template-columns:1.4fr 1fr;border-radius:18px;overflow:hidden;border:2px solid #ffc93c;box-shadow:0 0 35px rgba(255,190,40,.35);background:#101014}
+.honor-photo{position:relative}
+.honor-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.honor-vip{position:absolute;top:14px;left:14px;background:linear-gradient(180deg,#ffe27a,#f5a623);color:#3a2600;font-weight:900;padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.honor-info{padding:28px;display:flex;flex-direction:column;justify-content:center}
+.honor-rank{color:#ffcf5c;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700;margin:0}
+.honor-name{font-size:38px;margin:6px 0;color:#fff}
+.honor-name span{color:#ffc93c;font-size:22px}
+.honor-role{color:#bdb6a4;margin:0 0 14px}
+.honor-quote{color:#e8e2d2;font-style:italic;line-height:1.55;border-left:3px solid #ffc93c;padding-left:14px;margin:0 0 18px}
+.honor-tags{display:flex;flex-wrap:wrap;gap:8px}
+.honor-tags span{background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.5);color:#ffe1a0;padding:6px 12px;border-radius:999px;font-size:13px}
+.honor-slots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.honor-slot{text-align:center;padding:22px;border:1px dashed rgba(255,201,60,.4);border-radius:16px;color:#9a937f;background:rgba(255,255,255,.02)}
+.honor-slot h3{color:#cfc7ae;letter-spacing:2px;margin:8px 0 4px}
+@media(max-width:760px){.honor-featured{grid-template-columns:1fr}.honor-title{font-size:32px}.honor-slots{grid-template-columns:1fr}}
 #btnMusica{position:fixed;bottom:18px;right:18px;z-index:9999;background:#12202e;color:#fff;border:1px solid #f5c518;border-radius:50%;width:52px;height:52px;font-size:22px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6);transition:all .2s}
 #btnMusica:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(245,197,24,.35)}
 #iaVigia{position:fixed;bottom:18px;left:18px;z-index:9998;font-family:Consolas,monospace}
@@ -346,13 +367,32 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="card"><img class="tienda-img" src="YAPE.png" alt="Yape 10 soles"><p class="tier">Tier Premium</p><h3>Yape 10 Soles</h3><div class="precio">180 FRAGCOINS</div><p>El premio mayor: 10 soles directo a tu Yape. Solo para los que farmean en serio, mes y medio de misiones.</p></div>
 </div>
 <div class="cmd"><b>!tienda</b> abrir la tienda en el servidor<br><b>!coins</b> o <b>!cartera</b> ver tu saldo antes de comprar</div>
-<h2 class="titulo">Cuadro de Honor</h2>
-<p>Los que canjearon su Status aparecen aquí. ¿Quieres tu nombre en dorado? Son 20 Fragcoins.</p>
-<div class="grid">
-<div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
-<div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
-<div class="card honor"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p class="rank">Jugador Destacado de la Semana</p><p>Este espacio puede ser tuyo.</p></div>
+<section class="honor-section">
+<div class="honor-head">
+<p class="honor-kicker">🏆 FRAGPOINT · HALL OF FAME</p>
+<h2 class="honor-title">Cuadro de Honor</h2>
+<p class="honor-sub">Los que apoyan, reviven y sostienen al equipo quedan grabados aquí. ¿Quieres tu nombre en dorado? Son <b>20 Fragcoins</b>.</p>
 </div>
+<article class="honor-featured">
+<div class="honor-photo">
+<img src="JAVI.png" alt="JAVIIII4, Soporte VIP de FragPoint">
+<span class="honor-vip">★ VIP</span>
+</div>
+<div class="honor-info">
+<p class="honor-rank">Jugador Destacado de la Semana</p>
+<h3 class="honor-name">JAVIIII4 <span>[SHD]</span></h3>
+<p class="honor-role">🩺 Soporte · Nivel 3 · El que te levanta cuando caes</p>
+<p class="honor-quote">"Revivió, curó, repartió munición y encima ayudó a cazar los bugs del servidor. VIP ganado a pulso, no comprado."</p>
+<div class="honor-tags">
+<span>💉 Revividas</span><span>🛡️ Aura de munición</span><span>🐛 Cazador de bugs</span>
+</div>
+</div>
+</article>
+<div class="honor-slots">
+<div class="honor-slot"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p>Este espacio puede ser tuyo.</p></div>
+<div class="honor-slot"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p>Este espacio puede ser tuyo.</p></div>
+</div>
+</section>
 </div>
 </div>
 <div class="pagina" id="competencia">
