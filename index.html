@@ -8,6 +8,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{background:#0d1117;color:#d6deeb;font-family:'Segoe UI',Verdana,Arial,sans-serif;margin:0;overflow-x:hidden;background-image:radial-gradient(ellipse at 50% -10%,rgba(56,189,248,.10),transparent 55%),radial-gradient(ellipse at 100% 30%,rgba(245,197,24,.06),transparent 50%)}
 a{color:#38bdf8;text-decoration:none}::selection{background:#38bdf8;color:#0d1117}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#0a0e14}::-webkit-scrollbar-thumb{background:#2c4258;border-radius:6px;border:2px solid #0a0e14}::-webkit-scrollbar-thumb:hover{background:#f5c518}
 nav{position:sticky;top:0;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a3a;box-shadow:0 4px 20px rgba(0,0,0,.5);padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;z-index:10}
 nav .logo{color:#f5c518;font-weight:800;font-size:20px;letter-spacing:2px;margin-right:auto;cursor:pointer}
 nav .logo span{color:#e6edf3;font-weight:300}
@@ -42,8 +43,8 @@ h3.subtitulo{color:#e6edf3;font-size:21px;margin:38px 0 6px;font-weight:700}
 h3.subtitulo span{color:#38bdf8}
 .modulo{color:#8b9bb4;line-height:1.7;max-width:840px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
-.card{background:#111826;border:1px solid #1f2a3a;border-radius:10px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s,border-color .2s;animation:entra .5s ease both}
-.card:hover{transform:translateY(-4px);border-color:#2c4258}
+.card{background:#111826;border:1px solid #1f2a3a;border-radius:10px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s,border-color .2s,box-shadow .2s;animation:entra .5s ease both}
+.card:hover{transform:translateY(-4px);border-color:#2c4258;box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 0 1px rgba(56,189,248,.15)}
 .card h3{margin-top:0;color:#f0f6fc;font-size:18px}
 .card img{width:100%;border-radius:8px;margin-bottom:12px;border:1px solid #1f2a3a}
 .card a{cursor:pointer;font-weight:700}
@@ -126,6 +127,7 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 .comic-cap{color:#f5c518;letter-spacing:4px;font-size:12px;font-weight:800;text-transform:uppercase;margin:0}
 .comic h3{color:#f0f6fc;font-size:30px;letter-spacing:3px;margin:4px 0 16px}
 .comic p{color:#c3cede;line-height:1.8}
+.comic-texto{animation:entra .4s ease}
 .comic-texto p{font-size:16.5px;line-height:1.9;text-align:justify}
 .comic-texto p b{color:#f0f6fc}
 .comic-pagina{width:100%;max-height:620px;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #334155;display:block;margin:20px 0 4px;box-shadow:0 8px 28px rgba(0,0,0,.6)}
@@ -140,6 +142,8 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 .comic-bloqueado{border-top-color:#ef4444;background:repeating-linear-gradient(45deg,#0d1117,#0d1117 18px,#0a0e14 18px,#0a0e14 36px);text-align:center;padding:38px 28px}
 .comic-bloqueado h3{color:#ef4444;letter-spacing:5px}
 .comic-bloqueado .comic-cap{color:#ef4444}
+#btnMusica{position:fixed;bottom:18px;right:18px;z-index:9999;background:#12202e;color:#fff;border:1px solid #f5c518;border-radius:50%;width:52px;height:52px;font-size:22px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6);transition:all .2s}
+#btnMusica:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(245,197,24,.35)}
 @media(max-width:640px){.comic{padding:20px}.comic h3{font-size:23px}.comic-btn{padding:13px 4px;font-size:12px;letter-spacing:1px}.comic-centro{min-width:96px}}
 @media(max-width:760px){.foot-grid{grid-template-columns:1fr}.carrusel{height:300px}.hero{padding:0 0 44px}}
 </style>
@@ -158,12 +162,10 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <a data-pagina="comunidad" onclick="irA('comunidad')">Comunidad</a>
 <a data-pagina="noticias" onclick="irA('noticias')">Noticias</a>
 </nav>
-
 <div class="pagina" id="home">
 <header class="hero">
 <div class="carrusel" id="carrusel">
 <div class="slide activo" style="--fondo:url('PORTADA.png')"><img src="PORTADA.png" alt="Fragpoint Reborn"></div>
-<!-- Para agregar otra imagen, copia la línea de arriba y cambia el nombre del archivo, en los dos lugares -->
 <button class="flecha" style="left:16px" onclick="moverSlide(-1)">‹</button>
 <button class="flecha" style="right:16px" onclick="moverSlide(1)">›</button>
 <div class="puntos" id="puntos"></div>
@@ -191,7 +193,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 </div>
 </div>
-
 <div class="pagina" id="servidores">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -219,7 +220,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 </div>
 </div>
-
 <div class="pagina" id="roles">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -246,33 +246,9 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <h3 class="subtitulo">2. Dominio y skin de <span>arma de clase</span></h3>
 <p class="modulo">Cada cuerpo domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal, y si él la dropea, queda normal en el suelo. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
 <div class="grid">
-<div class="card tanque dominio">
-<img class="arma" src="ESCOPETA.png" alt="Escopeta de Asedio del Tanque">
-<span class="tag">TANQUE</span><h3>Escopeta de Asedio</h3>
-<ul><li><b>Empuje:</b> cada perdigón que conecta empuja al enemigo hacia atrás y hacia arriba. Los bosses no se mueven, son bosses.</li>
-<li><b>Provocación:</b> el enemigo que golpeas se olvida de tus aliados y viene por ti.</li>
-<li><b>Armadura por enemigo:</b> +2 AP por cada enemigo distinto que conectes, máximo +6 por disparo. Premia disparar a la manada, no a uno solo.</li>
-<li><b>Skin exclusiva:</b> escopeta futurista con esfera de energía. Solo un Tanque la puede lucir.</li></ul>
-<p>Entras, disparas, la manada sale volando y encima te recargas la armadura. Eso es ser tanque.</p>
-</div>
-<div class="card asesino dominio">
-<img class="arma" src="PISTOLA.PNG" alt="Pistola de Caza del Asesino">
-<span class="tag">ASESINO</span><h3>Pistola de Caza</h3>
-<ul><li><b>Cargador de 25:</b> la pistola normal carga 17, la tuya 25. Y naces con 250 balas de 9mm.</li>
-<li><b>Sangrado:</b> cada bala deja al enemigo sangrando 3 de daño por segundo durante 4 segundos. Se renueva con cada impacto.</li>
-<li><b>Click derecho, bala explosiva:</b> gasta 3 balas y explota donde apuntas, hasta 40 de daño en área. Recarga de 1.5 segundos.</li>
-<li><b>Skin exclusiva:</b> pistola custom de cazador. En manos de otro rol es una 9mm común y corriente.</li></ul>
-<p>La pistola que todos ignoran, en tus manos es un arma de verdad.</p>
-</div>
-<div class="card soporte dominio">
-<img class="arma" src="MEDKIT.png" alt="Medkit de Combate del Soporte">
-<span class="tag">SOPORTE</span><h3>Medkit de Combate</h3>
-<ul><li><b>Capacidad 200:</b> el medkit normal carga 100, el tuyo el doble, y se regenera solo.</li>
-<li><b>Curar da armadura:</b> cada curación suma +5 AP al aliado mientras lo estás curando de verdad.</li>
-<li><b>Revive manual mejorado:</b> el aliado que levantas tú mismo con el medkit despierta con brillo celeste y 3 segundos de invencibilidad, para que no lo maten apenas se para.</li>
-<li><b>Skin exclusiva:</b> medkit custom en tu primera persona. Los demás te ven con el medkit normal, tu aureola y tus luciérnagas ya dicen quién eres.</li></ul>
-<p>No solo curas: blindas. Y tus revividos se paran con estilo.</p>
-</div>
+<div class="card tanque dominio"><img class="arma" src="ESCOPETA.png" alt="Escopeta de Asedio del Tanque"><span class="tag">TANQUE</span><h3>Escopeta de Asedio</h3><ul><li><b>Empuje:</b> cada perdigón que conecta empuja al enemigo hacia atrás y hacia arriba. Los bosses no se mueven, son bosses.</li><li><b>Provocación:</b> el enemigo que golpeas se olvida de tus aliados y viene por ti.</li><li><b>Armadura por enemigo:</b> +2 AP por cada enemigo distinto que conectes, máximo +6 por disparo. Premia disparar a la manada, no a uno solo.</li><li><b>Skin exclusiva:</b> escopeta futurista con esfera de energía. Solo un Tanque la puede lucir.</li></ul><p>Entras, disparas, la manada sale volando y encima te recargas la armadura. Eso es ser tanque.</p></div>
+<div class="card asesino dominio"><img class="arma" src="PISTOLA.PNG" alt="Pistola de Caza del Asesino"><span class="tag">ASESINO</span><h3>Pistola de Caza</h3><ul><li><b>Cargador de 25:</b> la pistola normal carga 17, la tuya 25. Y naces con 250 balas de 9mm.</li><li><b>Sangrado:</b> cada bala deja al enemigo sangrando 3 de daño por segundo durante 4 segundos. Se renueva con cada impacto.</li><li><b>Click derecho, bala explosiva:</b> gasta 3 balas y explota donde apuntas, hasta 40 de daño en área. Recarga de 1.5 segundos.</li><li><b>Skin exclusiva:</b> pistola custom de cazador. En manos de otro rol es una 9mm común y corriente.</li></ul><p>La pistola que todos ignoran, en tus manos es un arma de verdad.</p></div>
+<div class="card soporte dominio"><img class="arma" src="MEDKIT.png" alt="Medkit de Combate del Soporte"><span class="tag">SOPORTE</span><h3>Medkit de Combate</h3><ul><li><b>Capacidad 200:</b> el medkit normal carga 100, el tuyo el doble, y se regenera solo.</li><li><b>Curar da armadura:</b> cada curación suma +5 AP al aliado mientras lo estás curando de verdad.</li><li><b>Revive manual mejorado:</b> el aliado que levantas tú mismo con el medkit despierta con brillo celeste y 3 segundos de invencibilidad, para que no lo maten apenas se para.</li><li><b>Skin exclusiva:</b> medkit custom en tu primera persona. Los demás te ven con el medkit normal, tu aureola y tus luciérnagas ya dicen quién eres.</li></ul><p>No solo curas: blindas. Y tus revividos se paran con estilo.</p></div>
 </div>
 <div class="card"><h3>¿Y si prestigio y cambio de cuerpo?</h3><p>Pierdes el dominio y la skin de tu cuerpo anterior, porque dejaste de habitarlo: tu especialidad de arma es tu presente. Lo que sí te quedas para siempre es el <b>legado</b>, que es tu historia, lo que tu alma se lleva de cuerpo en cuerpo. Prestigias como Tanque, pasas a Asesino, y sigues con tu Último Aliento, pero la escopeta en tus manos vuelve a ser normal y ahora tu arma especial es la pistola.</p></div>
 <h3 class="subtitulo">3. Prestigio y <span>legados</span></h3>
@@ -325,7 +301,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 </div>
 </div>
-
 <div class="pagina" id="misiones">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -367,7 +342,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 </div>
 </div>
-
 <div class="pagina" id="competencia">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -395,7 +369,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="card"><h3>En resumen</h3><p>El <b>MVP</b> es quién la rompió en este mapa. El <b>top</b> es quién ha farmeado más desde que existe el servidor. Y el <b>ratio</b> es tu eficiencia, para presumir o para esconderte.</p></div>
 </div>
 </div>
-
 <div class="pagina" id="fundadores">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -439,7 +412,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="card" style="text-align:center"><h3>Deadcool, Bigote y Smash</h3><p>Dos nombres levantaron esta casa en 2016 y un regente la guarda. Hoy renace como <b style="color:#f0f6fc">FRAGPOINT REBORN</b>, y esta vez viene para quedarse.</p></div>
 </div>
 </div>
-
 <div class="pagina" id="staff">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -456,7 +428,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="card"><h3>¿Cómo ser admin?</h3><p>Hay dos caminos: postular en la comunidad siendo jugador activo y respetuoso, o canjear el <b>Administrador por 1 mes</b> en la tienda de Fragcoins por 120 Fragcoins. En ambos casos, si abusas del cargo se te quita.</p><a onclick="irA('tienda')">Ver la tienda →</a></div>
 </div>
 </div>
-
 <div class="pagina" id="comunidad">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -494,7 +465,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="cmd"><b>!menu</b> menú principal con todo<br><b>!ayuda</b> ayuda general en el servidor</div>
 </div>
 </div>
-
 <div class="pagina" id="noticias">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -543,6 +513,7 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 <button class="comic-btn" id="comicNext" onclick="comicPagina(1)">SIGUIENTE →</button>
 </div>
+</div>
 <div class="comic comic-bloqueado">
 <p class="comic-cap">Capítulo II · Archivo bloqueado</p>
 <h3>🔒 PRÓXIMAMENTE</h3>
@@ -564,7 +535,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 </div>
 </div>
-
 <div class="modal-fondo" id="modalHistoria" onclick="if(event.target===this)cerrarHistoria()">
 <div class="modal">
 <button class="modal-cerrar" onclick="cerrarHistoria()">✕</button>
@@ -577,7 +547,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 </div>
 <audio id="musicaHistoria" loop></audio>
-
 <footer>
 <div class="foot-wrap">
 <div class="foot-grid">
@@ -648,23 +617,23 @@ navigator.clipboard.writeText("connect "+ip);
 btn.innerText="¡COPIADO!";
 setTimeout(function(){btn.innerText="COPIAR IP"},2000);
 }
-var inicial=location.hash.replace('#','');
-if(inicial)irA(inicial);else irA('home');
 var comicActual=1;
 var comicTotal=3;
 function comicPagina(d){
 comicActual+=d;
 if(comicActual<1)comicActual=1;
 if(comicActual>comicTotal)comicActual=comicTotal;
-for(var i=1;i<=comicTotal;i++){document.getElementById('comicPag'+i).style.display=(i===comicActual)?'block':'none';}
+for(var i=1;i<=comicTotal;i++){var pag=document.getElementById('comicPag'+i);pag.style.display=(i===comicActual)?'block':'none';if(i===comicActual){pag.style.animation='none';void pag.offsetWidth;pag.style.animation='';}}
 document.getElementById('comicContador').innerText='PÁGINA '+comicActual+' / '+comicTotal;
 document.getElementById('comicProgreso').style.width=(comicActual/comicTotal*100)+'%';
 document.getElementById('comicPrev').disabled=(comicActual===1);
 document.getElementById('comicNext').disabled=(comicActual===comicTotal);
 }
+var inicial=location.hash.replace('#','');
+if(inicial)irA(inicial);else irA('home');
 comicPagina(0);
 </script>
-<button id="btnMusica" onclick="toggleMusica()" style="position:fixed;bottom:16px;right:16px;z-index:99;background:#161b22;color:#fff;border:1px solid #30363d;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer">🔊</button>
+<button id="btnMusica" onclick="toggleMusica()" title="Musica">🔊</button>
 <audio id="musicaFondo" src="musica.mp3" loop></audio>
 <audio id="sonidoClick" src="click.mp3"></audio>
 <audio id="sonidoHover" src="noclick.wav"></audio>
@@ -681,16 +650,16 @@ backS.volume=0.6;
 var musicaOn=true;
 document.addEventListener('mouseover',function(e){
 var el=e.target.closest('nav a,.btn,button,.logo,.foot-logo,.foot-links a,.card a');
-if(el&&!el.contains(e.relatedTarget)){hoverS.currentTime=0;hoverS.play();}
+if(el&&!el.contains(e.relatedTarget)){hoverS.currentTime=0;hoverS.play().catch(function(){});}
 });
 document.addEventListener('click',function(e){
-if(musicaOn&&musica.paused&&!document.getElementById('modalHistoria').classList.contains('abierto')){musica.play();}
-if(e.target.closest('.logo,.foot-logo,.volver')){backS.currentTime=0;backS.play();}
-else if(e.target.closest('nav a,.btn,button,.foot-links a,.card a')){clickS.currentTime=0;clickS.play();}
+if(musicaOn&&musica.paused&&!document.getElementById('modalHistoria').classList.contains('abierto')){musica.play().catch(function(){});}
+if(e.target.closest('.logo,.foot-logo,.volver')){backS.currentTime=0;backS.play().catch(function(){});}
+else if(e.target.closest('nav a,.btn,button,.foot-links a,.card a')){clickS.currentTime=0;clickS.play().catch(function(){});}
 });
 function toggleMusica(){
 musicaOn=!musicaOn;
-if(musicaOn){musica.play();document.getElementById('btnMusica').textContent='🔊';}
+if(musicaOn){musica.play().catch(function(){});document.getElementById('btnMusica').textContent='🔊';}
 else{musica.pause();musicaHistoria.pause();document.getElementById('btnMusica').textContent='🔇';}
 }
 var HISTORIAS={
@@ -718,12 +687,12 @@ document.getElementById('histPerfil').innerHTML=h.perfil;
 document.getElementById('histTexto').innerText=h.texto;
 document.getElementById('histFrase').innerText=h.frase;
 document.getElementById('modalHistoria').classList.add('abierto');
-if(musicaOn){musica.pause();musicaHistoria.src=h.musica;musicaHistoria.play();}
+if(musicaOn){musica.pause();musicaHistoria.src=h.musica;musicaHistoria.play().catch(function(){});}
 }
 function cerrarHistoria(){
 document.getElementById('modalHistoria').classList.remove('abierto');
 musicaHistoria.pause();musicaHistoria.currentTime=0;
-if(musicaOn)musica.play();
+if(musicaOn)musica.play().catch(function(){});
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistoria();});
 </script>
