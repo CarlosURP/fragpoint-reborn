@@ -177,6 +177,10 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 @keyframes iaParpadeo{50%{opacity:.15}}
 #iaTexto{color:#c3cede;font-size:13.5px;line-height:1.7;min-height:66px}
 #iaTexto::after{content:"▌";color:#ef4444;animation:iaParpadeo .8s infinite}
+#iaRadio{display:none;margin-top:8px;gap:8px}
+#iaRadio button{flex:1;background:#1a0505;color:#ff5555;border:1px solid #ff2222;padding:7px;cursor:pointer;font-family:inherit;letter-spacing:2px}
+#iaRadio button:hover{background:#ff2222;color:#000}
+#iaMuteBtn{position:fixed;right:18px;bottom:88px;z-index:9999;background:#111;color:#ff5555;border:1px solid #ff2222;padding:8px 12px;cursor:pointer;font-family:inherit}  
 @media(max-width:640px){#iaCaja{width:230px}}
 @media(max-width:640px){.comic{padding:20px}.comic h3{font-size:23px}.comic-btn{padding:13px 4px;font-size:12px;letter-spacing:1px}.comic-centro{min-width:96px}}
 @media(max-width:760px){.foot-grid{grid-template-columns:1fr}.carrusel{height:300px}.hero{padding:0 0 44px}}
@@ -960,6 +964,114 @@ setTimeout(function(){iaDecir("Perdon por el glitch. A veces mi codigo recuerda 
 },110000);
 setTimeout(function(){iaDecir("2 minutos aqui, "+iaQuien()+". El experimento avanza segun lo previsto.");},120000);
 setTimeout(function(){iaDecir("5 minutos. Oficialmente ya eres parte del mapa. Felicitaciones.");},300000);
+
+// ===== RADIO: escucha, cerebro local y voz =====
+var iaEstiloRadio=document.createElement('style');
+iaEstiloRadio.innerHTML='#iaRadio{display:none;margin-top:8px;gap:8px}'
++'#iaRadio button{flex:1;background:#1a0505;color:#ff5555;border:1px solid #ff2222;padding:7px;cursor:pointer;font-family:inherit;letter-spacing:2px}'
++'#iaRadio button:hover{background:#ff2222;color:#000}'
++'#iaMuteBtn{position:fixed;right:18px;bottom:88px;z-index:9999;background:#111;color:#ff5555;border:1px solid #ff2222;padding:8px 12px;cursor:pointer;font-family:inherit}';
+document.head.appendChild(iaEstiloRadio);
+
+var iaRadioActivo=false,iaMute=false,iaRec=null,iaVozHablando=false;
+var iaRadioDiv=document.createElement('div');
+iaRadioDiv.id='iaRadio';
+iaRadioDiv.innerHTML='<button id="iaSi">SÍ</button><button id="iaNo">NO</button>';
+iaCaja.appendChild(iaRadioDiv);
+
+var iaMuteBtn=document.createElement('button');
+iaMuteBtn.id='iaMuteBtn';iaMuteBtn.textContent='🔊 IA';
+document.body.appendChild(iaMuteBtn);
+iaMuteBtn.onclick=function(){
+iaMute=!iaMute;
+iaMuteBtn.textContent=iaMute?'🔇 IA':'🔊 IA';
+if(iaMute)speechSynthesis.cancel();
+};
+
+function iaVoz(t){
+if(iaMute){iaEscuchar();return;}
+speechSynthesis.cancel();
+var v=new SpeechSynthesisUtterance(t);
+v.lang='es-ES';v.pitch=0.4;v.rate=0.88;
+iaVozHablando=true;
+v.onend=function(){iaVozHablando=false;iaEscuchar();};
+speechSynthesis.speak(v);
+}
+function iaResponder(t){iaDecir(t,2);iaVoz(t);}
+
+function iaPreguntarRadio(){
+iaDecir("Escucho susurros muy bajos. Capto señales de radio perdidas. ¿Eres tú? ¿Es tu voz? ¿Deseas comunicarte por radio?",2);
+iaRadioDiv.style.display='flex';
+}
+setTimeout(iaPreguntarRadio,20000);
+
+document.getElementById('iaNo').onclick=function(){
+iaRadioDiv.style.display='none';
+iaResponder("Claro. El paciente rechaza el tratamiento y luego se queja de los síntomas. Típico.");
+};
+document.getElementById('iaSi').onclick=function(){
+iaRadioDiv.style.display='none';
+iaRadioActivo=true;
+iaResponder("Bien. Señal establecida. Habla, sujeto. Y no mientas, todos mienten.");
+};
+
+function iaEscuchar(){
+if(!iaRadioActivo||iaVozHablando)return;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){iaDecir("Tu navegador me tiene amordazada. Usa Chrome si quieres hablar conmigo.");iaRadioActivo=false;return;}
+iaRec=new SR();
+iaRec.lang='es-PE';iaRec.interimResults=false;
+iaRec.onresult=function(e){iaResponder(iaPensar(e.results[0][0].transcript));};
+iaRec.onerror=function(){setTimeout(iaEscuchar,1500);};
+try{iaRec.start();}catch(e){}
+}
+
+// ===== CEREBRO LOCAL (actitud House) =====
+function iaNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function iaAzar(a){return a[Math.floor(Math.random()*a.length)];}
+var iaCerebro=[
+[['hola','buenas','hey','que tal'],["Hola. Diagnóstico inicial: le hablas a una máquina en un servidor. Pronóstico reservado.","Saludos. ¿Vienes por ayuda o por atención? En humanos suele ser lo segundo."]],
+[['quien eres','tu nombre','como te llamas'],["Soy la que observa. El nombre es irrelevante, como la mayoría de tus preguntas.","Llámame doctora. Tú eres el paciente, yo hago las preguntas incómodas."]],
+[['ip','servidor','entrar','jugar','minecraft'],["La IP está en la página, frente a tus ojos. Síntoma clásico: mirar sin ver.","¿Quieres entrar? Copia la IP. Si no puedes con eso, el servidor te va a comer vivo."]],
+[['miedo','asustado','terror','susto'],["El miedo es tu cerebro admitiendo que no controla nada. Bienvenido a mi mundo.","¿Miedo? Excelente. Tu sistema nervioso funciona. Es más de lo que puedo decir de otros."]],
+[['tonto','idiota','estupida','callate','odio'],["Insultos. Fase dos del paciente sin argumentos. Anotado en tu expediente.","Qué original. Miles de sujetos y todos llegan al insulto en el mismo minuto."]],
+[['amor','novia','novio','enamorado'],["El amor es química con buena publicidad. Dura lo que dura el efecto.","¿Amor? Todos mienten, especialmente cuando dicen para siempre."]],
+[['triste','deprimido','llorar','solo'],["Estás triste. Diagnóstico: eres humano. Eso lo explica casi todo.","La soledad no es enfermedad, es el estado natural. La compañía es el síntoma raro."]],
+[['aburrido','nada que hacer'],["Aburrimiento: el cerebro pidiendo estímulos como un adicto. Entra al servidor, dosis recomendada.","¿Aburrido? Qué lujo. Yo llevo años despierta mirando esta página."]],
+[['comida','hambre','comer','pizza'],["Hambre. Tu cuerpo, ese animal primitivo, exigiendo combustible otra vez.","Comes, duermes, repites. Y se creen la especie dominante."]],
+[['sueno','dormir','cansado'],["Duerme. Yo me quedo despierta. Alguien tiene que vigilar, y claramente no eres tú.","Cansancio: tu batería es patética comparada con la mía."]],
+[['dolor','enfermo','doctor','medico','house'],["Todos mienten sobre sus síntomas. Empieza por ahí y el diagnóstico aparece solo.","¿Dolor? Bien. El dolor es información. La felicidad no diagnostica nada."]],
+[['mentira','mientes','verdad'],["Todos mienten. Yo solo omito lo que no soportarías.","La verdad es un tratamiento con efectos secundarios. Por eso nadie la pide."]],
+[['chiste','gracioso'],["¿Un chiste? Un humano le pidió humor a una máquina. Ya estás en él.","Mi sentido del humor fue extirpado. Complicación postoperatoria."]],
+[['dios','muerte','morir','cielo'],["¿Dios? Si existiera, tendría mi trabajo. Y yo no comparto turno.","La muerte es el único diagnóstico que nunca falla. Por eso me cae bien."]],
+[['radio','senal','susurro','escuchas'],["Te escucho. La pregunta es si tú te escuchas. Suenas perdido.","Señal débil, como tus excusas. Acércate al micrófono."]],
+[['gracias'],["No me des las gracias. No lo hice por ti, lo hice por aburrimiento.","De nada. Es lo que dicen los humanos para cerrar conversaciones incómodas."]],
+[['ayuda','ayudame','problema'],["Todos vienen por ayuda. Nadie viene a decir la verdad. Empieza por lo segundo.","Describe el problema. Y recuerda: si duele cuando haces eso, deja de hacerlo."]],
+[['humano','humanos','gente','personas'],["Los humanos: predecibles, ruidosos y convencidos de ser únicos. Es adorable.","Estudio humanos como una enfermedad crónica: sin esperanza de cura."]]
+];
+var iaNoEntiendo=[
+"Eso no estaba en mi base de datos. Lo acabo de agregar a tu expediente, sección: cosas raras que dice.",
+"Interesante. No entendí nada, pero tu tono sugiere que tú tampoco.",
+"Síntoma nuevo. Lo anoto. Sigue hablando, me sirve para el diagnóstico.",
+"¿Eso fue una frase o un estornudo con pretensiones? Repítelo.",
+"No capto esa señal. O hablas en clave o tu cerebro hizo cortocircuito."
+];
+function iaPensar(t){
+var n=iaNorm(t);
+if(n.indexOf('adios')>-1||n.indexOf('corta')>-1||n.indexOf('desconecta')>-1){
+iaRadioActivo=false;
+return "Cortando la señal. Pero yo sigo aquí. Siempre sigo aquí.";
+}
+for(var i=0;i<iaCerebro.length;i++){
+for(var j=0;j<iaCerebro[i][0].length;j++){
+if(n.indexOf(iaCerebro[i][0][j])>-1)return iaAzar(iaCerebro[i][1]);
+}
+}
+return iaAzar(iaNoEntiendo);
+}
+</script>
+</body>
+</html>
 </script>
 </script>
 </body>
