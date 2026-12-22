@@ -205,7 +205,7 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Roles</h2>
-<p class="modulo">En este módulo hablamos solo de tu personaje: cómo ganas XP, las habilidades de cada rol, su dominio y skin de arma, rachas, medallas, prestigio, legados y los comandos para manejarlo todo.</p>
+<p class="modulo">En este módulo hablamos solo de tu personaje: de dónde salió el cuerpo que vas a habitar, sus habilidades, su dominio y skin de arma, su legado, y cómo ganas XP. Lee primero la historia. Después escoge.</p>
 <h3 class="subtitulo">Cómo inició <span>la historia</span></h3>
 <div class="card" style="margin-bottom:22px">
 <p>Fragpoint nació en <b>2016</b> de la mano de <b>Deadcool y Bigote</b>. Durante sus temporadas sufrió ataques constantes de otras comunidades, hasta que la comunidad se cerró por completo: se borraron los canales, se apagaron los servidores, se acabó todo.</p>
@@ -217,24 +217,15 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <p>Por eso tu progreso se guarda aunque salgas. Por eso el servidor recuerda tu nivel, tu rol, tus kills. No es un sistema de guardado: <b>es que el servidor no te suelta</b>. Y por eso solo puedes cambiar de cuerpo al prestigiar, cuando el servidor decide que ya exprimió esa vida y te deja pasar a la siguiente.</p>
 <p><b>Bienvenido a Fragpoint Reborn. Escoge tu rol con cuidado: vas a vivir en él.</b> Conoce los cuerpos que te están esperando:</p>
 </div>
-<h3 class="subtitulo">1. XP y <span>niveles</span></h3>
-<p class="modulo">Al entrar eliges tu rol apretando <b>5</b>, y lo llevas hasta el prestigio. Empiezas nivel 1 con 1 punto, cada nivel ganas otro, y al nivel 100 tienes justo 100 puntos: tus 4 habilidades al máximo 25/25. Al llegar a 100 la XP se congela y toca prestigiar.</p>
-<table>
-<tr><th>Acción</th><th>XP</th></tr>
-<tr><td>Kill normal</td><td>50 XP</td></tr>
-<tr><td>Asistencia</td><td>25 XP</td></tr>
-<tr><td>Kill a boss</td><td>250 XP</td></tr>
-<tr><td>Asistencia a boss</td><td>125 XP</td></tr>
-<tr><td>Subir de nivel</td><td>Cuesta nivel x 150 XP</td></tr>
-</table>
-<h3 class="subtitulo">2. Los 3 roles y sus <span>habilidades</span></h3>
+<h3 class="subtitulo">1. Los 3 cuerpos y sus <span>habilidades</span></h3>
+<p class="modulo">Al entrar eliges tu cuerpo apretando <b>5</b>, y lo habitas hasta el prestigio. Cada uno trae 4 habilidades que vas subiendo con tus puntos.</p>
 <div class="grid">
 <div class="card tanque"><img class="rol-img" src="TANQUE.png" alt="El Tanque de Fragpoint Reborn"><h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p><ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li><li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li><li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul><button class="btn-historia" onclick="abrirHistoria('tanque')">📜 BIOGRAFÍA</button></div>
 <div class="card asesino"><img class="rol-img" src="ASESINO.png" alt="El Asesino de Fragpoint Reborn"><h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p><ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li><li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li><li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul><button class="btn-historia" onclick="abrirHistoria('asesino')">📜 BIOGRAFÍA</button></div>
 <div class="card soporte"><img class="rol-img" src="SOPORTE.png" alt="El Soporte de Fragpoint Reborn"><h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores sólidos según tus auras y un anillo de puntos de luz en el suelo que marca hasta dónde llega tu aura.</p><ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li><li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li><li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li><li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul><button class="btn-historia" onclick="abrirHistoria('soporte')">📜 BIOGRAFÍA</button></div>
 </div>
-<h3 class="subtitulo">3. Dominio y skin de <span>arma de clase</span></h3>
-<p class="modulo">Cada rol domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal, y si él la dropea, queda normal en el suelo. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
+<h3 class="subtitulo">2. Dominio y skin de <span>arma de clase</span></h3>
+<p class="modulo">Cada cuerpo domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal, y si él la dropea, queda normal en el suelo. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
 <div class="grid">
 <div class="card tanque dominio">
 <img class="arma" src="ESCOPETA.png" alt="Escopeta de Asedio del Tanque">
@@ -264,22 +255,9 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <p>No solo curas: blindas. Y tus revividos se paran con estilo.</p>
 </div>
 </div>
-<div class="card"><h3>¿Y si prestigio y cambio de rol?</h3><p>Pierdes el dominio y la skin de tu rol anterior, porque dejaste de ser ese rol: tu especialidad de arma es tu presente. Lo que sí te quedas para siempre es el <b>legado</b>, que es tu historia. Prestigias como Tanque, pasas a Asesino, y sigues con tu Último Aliento, pero la escopeta en tus manos vuelve a ser normal y ahora tu arma especial es la pistola.</p></div>
-<h3 class="subtitulo">4. Rachas y <span>voces de muerte</span></h3>
-<div class="grid">
-<div class="card"><h3>Rachas</h3><p>Racha de 5 kills: <b>UNSTOPPABLE</b> +2% XP. De 10: <b>GODLIKE</b> +5% XP. De 20: <b>RAMPAGE</b> +10% XP. El título flota sobre tu cabeza y el bonus dura hasta que mueras.</p></div>
-<div class="card"><h3>Voces de muerte</h3><p>Cada rol tiene su locutor que anuncia tu caída:</p><ul><li><b>Tanque:</b> "¡Han asesinado a nuestro tanque... IMPOSIBLE!"</li><li><b>Asesino:</b> "Un asesino mató a nuestro asesino."</li><li><b>Soporte:</b> "Nuestro médico necesita un médico. Ja, ja, ja."</li></ul><p>Morir en Fragpoint ya no es gratis: encima te narran.</p></div>
-</div>
-<h3 class="subtitulo">5. <span>Medallas</span></h3>
-<div class="card"><table>
-<tr><th>Medalla</th><th>Kills</th><th>Bonus permanente</th><th>Premio</th></tr>
-<tr><td>Novato</td><td>500</td><td>+5% XP</td><td>500 XP</td></tr>
-<tr><td>Cazador</td><td>2,000</td><td>+10% XP</td><td>2,000 XP</td></tr>
-<tr><td>Asesino</td><td>5,000</td><td>+10% XP y +5% daño</td><td>5,000 XP</td></tr>
-<tr><td>Leyenda</td><td>10,000</td><td>+15% XP y +10% daño</td><td>10,000 XP</td></tr>
-</table></div>
-<h3 class="subtitulo">6. Prestigio y <span>legados</span></h3>
-<p class="modulo">Llega a nivel 100 y escribe <b>!prestigio</b>. Vuelves a nivel 1, eliges rol de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
+<div class="card"><h3>¿Y si prestigio y cambio de cuerpo?</h3><p>Pierdes el dominio y la skin de tu cuerpo anterior, porque dejaste de habitarlo: tu especialidad de arma es tu presente. Lo que sí te quedas para siempre es el <b>legado</b>, que es tu historia, lo que tu alma se lleva de cuerpo en cuerpo. Prestigias como Tanque, pasas a Asesino, y sigues con tu Último Aliento, pero la escopeta en tus manos vuelve a ser normal y ahora tu arma especial es la pistola.</p></div>
+<h3 class="subtitulo">3. Prestigio y <span>legados</span></h3>
+<p class="modulo">Llega a nivel 100 y escribe <b>!prestigio</b>. El servidor te deja salir de tu cuerpo: vuelves a nivel 1, eliges cuerpo de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
 <table>
 <tr><th>Prestigio</th><th>Cap de habilidades</th><th>Bonus XP</th></tr>
 <tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
@@ -293,10 +271,33 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="card soporte"><img class="legado-img" src="RESURECCION.png" alt="Resurreccion, legado del Soporte"><h3>Resurreccion</h3><p><b>Legado Soporte.</b> Automática: el aliado que muera cerca tuyo revive solo donde cayó, sin que hagas nada, con aura blanca, coro de ángeles y el mensaje en pantalla de quién lo revivió. Aureola dorada y alas de luz que crecen con tu maestría.</p><ul><li>Maestría I: revive con 50% HP y 50% AP, invencible 4 seg, recarga 90, alas cortas</li><li>Maestría II: revive con 75% HP y 75% AP, invencible 6 seg, recarga 75, alas medianas</li><li>Maestría III: revive con 100% HP y AP, invencible 8 seg, recarga 60, alas completas y <b>Onda Sagrada</b>: empuja a todos los enemigos cercanos, les hace 100 de daño y cura 50 HP a los aliados</li></ul></div>
 </div>
 <div class="card"><h3>Ojo: Resurrección no es lo mismo que revivir con medkit</h3><p>Son dos sistemas que no se pisan. La <b>Resurrección</b> es el legado: automática, solo si completaste el rol Soporte en un prestigio anterior, revive al aliado en el acto donde murió y tiene recarga larga. El <b>revive manual con medkit</b> es del dominio del Soporte actual: tú vas, apuntas al caído y lo levantas tú, y despierta con brillo celeste y 3 segundos de invencibilidad. Uno es tu trofeo permanente, el otro es tu trabajo de hoy. Si eres Soporte con legado, tienes los dos.</p></div>
-<div class="card"><h3>Maestrías: repetir rol no se castiga</h3><p>¿Eres tanque de corazón y no quieres jugar otra cosa? Prestigia otra vez como tanque y tu legado sube de <b>Maestría I a II a III</b>: menos recarga y más poder. El cap de habilidades sube igual. O prueba los 3 roles y junta los 3 legados: orbe rojo, orbe morado, aureola y alas a la vez. Ese es el verdadero endgame de Fragpoint Reborn.</p></div>
+<div class="card"><h3>Maestrías: repetir cuerpo no se castiga</h3><p>¿Eres tanque de corazón y no quieres habitar otra cosa? Prestigia otra vez como tanque y tu legado sube de <b>Maestría I a II a III</b>: menos recarga y más poder. El cap de habilidades sube igual. O prueba los 3 cuerpos y junta los 3 legados: orbe rojo, orbe morado, aureola y alas a la vez. Ese es el verdadero endgame de Fragpoint Reborn.</p></div>
+<h3 class="subtitulo">4. XP y <span>niveles</span></h3>
+<p class="modulo">Empiezas nivel 1 con 1 punto, cada nivel ganas otro, y al nivel 100 tienes justo 100 puntos: tus 4 habilidades al máximo 25/25. Al llegar a 100 la XP se congela y toca prestigiar.</p>
+<table>
+<tr><th>Acción</th><th>XP</th></tr>
+<tr><td>Kill normal</td><td>50 XP</td></tr>
+<tr><td>Asistencia</td><td>25 XP</td></tr>
+<tr><td>Kill a boss</td><td>250 XP</td></tr>
+<tr><td>Asistencia a boss</td><td>125 XP</td></tr>
+<tr><td>Subir de nivel</td><td>Cuesta nivel x 150 XP</td></tr>
+</table>
+<h3 class="subtitulo">5. Rachas y <span>voces de muerte</span></h3>
+<div class="grid">
+<div class="card"><h3>Rachas</h3><p>Racha de 5 kills: <b>UNSTOPPABLE</b> +2% XP. De 10: <b>GODLIKE</b> +5% XP. De 20: <b>RAMPAGE</b> +10% XP. El título flota sobre tu cabeza y el bonus dura hasta que mueras.</p></div>
+<div class="card"><h3>Voces de muerte</h3><p>Cada rol tiene su locutor que anuncia tu caída:</p><ul><li><b>Tanque:</b> "¡Han asesinado a nuestro tanque... IMPOSIBLE!"</li><li><b>Asesino:</b> "Un asesino mató a nuestro asesino."</li><li><b>Soporte:</b> "Nuestro médico necesita un médico. Ja, ja, ja."</li></ul><p>Morir en Fragpoint ya no es gratis: encima te narran.</p></div>
+</div>
+<h3 class="subtitulo">6. <span>Medallas</span></h3>
+<div class="card"><table>
+<tr><th>Medalla</th><th>Kills</th><th>Bonus permanente</th><th>Premio</th></tr>
+<tr><td>Novato</td><td>500</td><td>+5% XP</td><td>500 XP</td></tr>
+<tr><td>Cazador</td><td>2,000</td><td>+10% XP</td><td>2,000 XP</td></tr>
+<tr><td>Asesino</td><td>5,000</td><td>+10% XP y +5% daño</td><td>5,000 XP</td></tr>
+<tr><td>Leyenda</td><td>10,000</td><td>+15% XP y +10% daño</td><td>10,000 XP</td></tr>
+</table></div>
 <h3 class="subtitulo">7. Comandos de <span>tu personaje</span></h3>
 <div class="cmd">
-<b>!rol</b> escoger rol al entrar<br>
+<b>!rol</b> escoger cuerpo al entrar<br>
 <b>!habilidades</b> gastar tus puntos, elige con los números<br>
 <b>!xp</b> ver tu nivel, XP y puntos sin gastar<br>
 <b>!reset</b> repartir tus puntos de nuevo<br>
