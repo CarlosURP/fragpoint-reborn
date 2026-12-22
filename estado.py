@@ -1,4 +1,4 @@
-import socket, struct, json, time, os
+import socket, json, time, os
 
 IP = "181.66.159.93"
 PUERTO = 27017
@@ -8,10 +8,12 @@ def consultar(peticion):
     s.settimeout(4)
     s.sendto(peticion, (IP, PUERTO))
     datos, _ = s.recvfrom(4096)
-    # Si el servidor pide challenge, se reenvia con el numero que dio
-    if len(datos) > 5 and datos[4:5] == b'S':
+    if len(datos) > 5 and datos[4:5] == b'A':
         challenge = datos[5:9]
-        s.sendto(peticion + challenge, (IP, PUERTO))
+        if peticion[4:5] == b'U':
+            s.sendto(peticion[:5] + challenge, (IP, PUERTO))
+        else:
+            s.sendto(peticion + challenge, (IP, PUERTO))
         datos, _ = s.recvfrom(4096)
     s.close()
     return datos
@@ -22,16 +24,26 @@ def leer_texto(datos, pos):
 
 def estado_servidor():
     datos = consultar(b'\xff\xff\xff\xffTSource Engine Query\x00')
-    if datos[4:5] != b'I':
-        raise Exception('Respuesta inesperada')
-    pos = 6  # salta cabecera y protocolo
-    nombre, pos = leer_texto(datos, pos)
-    mapa, pos = leer_texto(datos, pos)
-    carpeta, pos = leer_texto(datos, pos)
-    juego, pos = leer_texto(datos, pos)
-    pos += 2  # app id
-    jugadores = datos[pos]; maximo = datos[pos+1]; bots = datos[pos+2]
-    return mapa, jugadores, maximo
+    tipo = datos[4:5]
+    if tipo == b'I':
+        pos = 6
+        nombre, pos = leer_texto(datos, pos)
+        mapa, pos = leer_texto(datos, pos)
+        carpeta, pos = leer_texto(datos, pos)
+        juego, pos = leer_texto(datos, pos)
+        pos += 2
+        jugadores = datos[pos]; maximo = datos[pos+1]
+        return mapa, jugadores, maximo
+    if tipo == b'm':
+        pos = 5
+        direccion, pos = leer_texto(datos, pos)
+        nombre, pos = leer_texto(datos, pos)
+        mapa, pos = leer_texto(datos, pos)
+        carpeta, pos = leer_texto(datos, pos)
+        juego, pos = leer_texto(datos, pos)
+        jugadores = datos[pos]; maximo = datos[pos+1]
+        return mapa, jugadores, maximo
+    raise Exception('Respuesta inesperada: ' + repr(tipo))
 
 def lista_jugadores():
     datos = consultar(b'\xff\xff\xff\xffU\xff\xff\xff\xff')
@@ -41,9 +53,9 @@ def lista_jugadores():
     pos = 6
     nombres = []
     for _ in range(cantidad):
-        pos += 1  # indice
+        pos += 1
         nombre, pos = leer_texto(datos, pos)
-        pos += 8  # score y duracion
+        pos += 8
         if nombre:
             nombres.append(nombre)
     return nombres
@@ -59,10 +71,10 @@ try:
         "actualizado": int(time.time())
     }
 except Exception as e:
-    nuevo = {"online": False, "mapa": "", "jugadores": 0, "maximo": 32,
+    print('Error consultando:', e)
+    nuevo = {"online": False, "mapa": "", "jugadores": 0, "maximo": 20,
              "nombres": [], "actualizado": int(time.time())}
 
-# Solo se escribe si algo cambio, para no llenar el repo de commits
 viejo = {}
 if os.path.exists('estado.json'):
     try:
