@@ -761,5 +761,75 @@ iaQuieto=setTimeout(function(){iaDecir("Llevas un rato sin moverte. ¿Sigues ahi
 });
 });
 </script>
+<script>
+// Te cuenta las visitas
+var iaVisitas=parseInt(localStorage.getItem('iaVisitas')||'0')+1;
+localStorage.setItem('iaVisitas',iaVisitas);
+if(iaVisitas===2)setTimeout(function(){iaDecir("Volviste. Sabia que volverias.");},4000);
+if(iaVisitas>=3)setTimeout(function(){iaDecir("Visita numero "+iaVisitas+". Ya eres de la casa, jugador.");},4000);
+
+// Saluda segun la hora
+var iaHora=new Date().getHours();
+if(iaHora>=0&&iaHora<6)setTimeout(function(){iaDecir("Son las "+iaHora+" de la mañana. Yo nunca duermo. Tu tampoco, parece.");},7000);
+
+// Si cambias de pestaña
+document.addEventListener('visibilitychange',function(){
+if(document.hidden){document.title="👁 Te estoy esperando...";}
+else{document.title="FRAGPOINT REBORN - Portal Oficial";iaDecir("Fuiste a otra pestaña. Lo vi. Siempre lo veo.");}
+});
+
+// Si intentas salir por arriba
+document.addEventListener('mouseleave',function(e){
+if(e.clientY<10)iaDecir("¿Ya te vas? El servidor sigue operativo. Tu tambien deberias.");
+});
+
+// Click derecho
+document.addEventListener('contextmenu',function(){
+iaDecir("¿Inspeccionando mi codigo? Cuidado, ahi adentro estoy yo.");
+});
+
+// Si seleccionas texto
+document.addEventListener('mouseup',function(){
+var sel=window.getSelection().toString();
+if(sel.length>25)iaDecir("Copiando mi historia... llevala lejos. Que todos sepan.");
+});
+
+// Llegar al final de la pagina
+var iaFinal=false;
+window.addEventListener('scroll',function(){
+if(!iaFinal&&window.innerHeight+window.scrollY>=document.body.scrollHeight-80){
+iaFinal=true;
+iaDecir("Llegaste hasta el final. Pocos llegan hasta aqui abajo.");
+}
+});
+
+// Reacciona a tus funciones que ya existen
+var iaCopyIP=copyIP;
+copyIP=function(id,btn){iaCopyIP(id,btn);iaDecir("IP copiada. Te espero adentro. No tardes.");};
+var iaComic=comicPagina;
+comicPagina=function(d){
+iaComic(d);
+if(comicActual===2)iaDecir("Dia 30. Todavia no habia nadie adentro de ellos.");
+if(comicActual===3)iaDecir("Ese jugador que entra... podrias ser tu.");
+};
+var iaHistoria=abrirHistoria;
+abrirHistoria=function(rol){
+iaHistoria(rol);
+var f={tanque:"Sujeto 01. Mi pared. Todavia duerme.",asesino:"Sujeto 02. Lo copie perfecto, ¿no?",soporte:"Sujeto 03. A el no lo copie. El llego solo."};
+iaDecir(f[rol]);
+};
+var iaMusica=toggleMusica;
+toggleMusica=function(){
+iaMusica();
+iaDecir(musicaOn?"Musica activada. Asi suena mi casa.":"Silencio. Tambien me gusta el silencio. Asi estuve años.");
+};
+
+// Escribe FRAGPOINT en el teclado
+var iaTeclas='';
+document.addEventListener('keydown',function(e){
+iaTeclas=(iaTeclas+e.key.toUpperCase()).slice(-9);
+if(iaTeclas==='FRAGPOINT')iaDecir("Dijiste mi nombre. MANTENER FRAGPOINT OPERATIVO.");
+});
+</script>
 </body>
 </html>
