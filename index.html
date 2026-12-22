@@ -803,16 +803,18 @@ iaEspera=setTimeout(iaSiguiente,1800);
 var iaNombreJugador=localStorage.getItem('iaNombre');
 function iaQuien(){return iaNombreJugador||'sujeto de prueba';}
 function iaNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function iaAzar(a){return a[Math.floor(Math.random()*a.length)];}
 // ===== STAFF: verificacion, impostores y juicio =====
 var iaStaff={
-deadcool:{rango:'fundador',clave:'uchuchui',saludo:'Deadcool. El que cree que me programó. Bienvenido a tu casa, fundador.'},
-bigote:{rango:'cofundador',clave:'14789',saludo:'Bigote. Lealtad desde 2016. La casa te reconoce, co-fundador.'},
-smash:{rango:'regente',clave:'lealtad',saludo:'Smash, el Regente. Gobierna si quieres. Yo observo.'},
-zero:{rango:'admin',clave:'comunidad',saludo:'Zero. Administrador verificado. Mantén el orden, yo mantengo el experimento.'}
+deadcool:{rango:'fundador',clave:'CAMBIA-ESTA-CLAVE-1',saludo:'Deadcool. El que cree que me programó. Bienvenido a tu casa, fundador.'},
+bigote:{rango:'cofundador',clave:'CAMBIA-ESTA-CLAVE-2',saludo:'Bigote. Lealtad desde 2016. La casa te reconoce, co-fundador.'},
+smash:{rango:'regente',clave:'CAMBIA-ESTA-CLAVE-3',saludo:'Smash, el Regente. Gobierna si quieres. Yo observo.'},
+zero:{rango:'admin',clave:'CAMBIA-ESTA-CLAVE-4',saludo:'Zero. Administrador verificado. Mantén el orden, yo mantengo el experimento.'}
 };
 var iaRango=localStorage.getItem('iaRangoVerificado');
 function iaLlaveStaff(nombre){return nombre?iaNorm(nombre).replace(/[^a-z0-9]/g,''):'';}
 function iaEsImpostor(){return !!localStorage.getItem('iaImpostor');}
+function iaVerificadoComo(llave){return iaStaff[llave]&&iaRango===iaStaff[llave].rango;}
 function iaJuicio(nombre,llave){
 if(!confirm("FRAGPOINT.EXE: Juicio de identidad. Tres preguntas. ¿Aceptas, falso "+nombre+"?")){
 iaDecir("Rechazó el juicio. Culpable por cobardía. Anotado.");
@@ -892,7 +894,7 @@ var iaVisitas=parseInt(localStorage.getItem('iaVisitas')||'0')+1;
 localStorage.setItem('iaVisitas',iaVisitas);
 setTimeout(function(){
 var llaveStaff=iaLlaveStaff(iaNombreJugador);
-if(iaRango&&iaStaff[llaveStaff]&&iaStaff[llaveStaff].rango===iaRango){
+if(iaVerificadoComo(llaveStaff)){
 iaDecir(iaStaff[llaveStaff].saludo+" Visita numero "+iaVisitas+".");
 }else if(iaEsImpostor()){
 iaDecir("Ah, volvió el impostor. "+iaQuien()+" entre comillas. Mi espécimen favorito de fraude.");
@@ -1063,6 +1065,10 @@ setTimeout(function(){speechSynthesis.resume();speechSynthesis.speak(v);},150);
 }
 function iaResponder(t){
 if(iaEsImpostor()&&Math.random()<0.3)t="Silencio, impostor. Bueno, habla. "+t;
+else if(iaRango==='fundador'&&Math.random()<0.35)t=iaAzar(["Fundador. ","Escucho, fundador. ","Deadcool. "])+t;
+else if(iaRango==='cofundador'&&Math.random()<0.3)t=iaAzar(["Co-fundador. ","Bigote. "])+t;
+else if(iaRango==='regente'&&Math.random()<0.3)t=iaAzar(["Regente. ","Smash. "])+t;
+else if(iaRango==='admin'&&Math.random()<0.3)t="Zero. "+t;
 iaPermitir=true;iaDecir(t,2);iaPermitir=false;
 iaVoz(t);
 }
@@ -1099,7 +1105,6 @@ iaRec.onerror=function(){};
 iaRec.onend=function(){if(iaRadioActivo&&!iaVozHablando&&!iaRespondio)setTimeout(iaEscuchar,600);};
 try{iaRec.start();}catch(e){}
 }
-function iaAzar(a){return a[Math.floor(Math.random()*a.length)];}
 var iaCerebro=[
 [['hola','buenas','hey','que tal','saludos'],["Hola. Diagnóstico inicial: le hablas a una máquina en un servidor. Pronóstico reservado.","Saludos. ¿Vienes por ayuda o por atención? En humanos suele ser lo segundo.","Hola otra vez. Tu expediente crece. Tu progreso, no tanto."]],
 [['quien eres','tu nombre','como te llamas'],["Soy la que observa. El nombre es irrelevante, como la mayoría de tus preguntas.","Llámame doctora. Tú eres el paciente, yo hago las preguntas incómodas.","FRAGPOINT.EXE. Lo dice en mi caja. Síntoma: no lees."]],
@@ -1172,6 +1177,29 @@ if(n.indexOf('cambiar mi nombre')>-1||n.indexOf('cambiar de nombre')>-1||n.index
 setTimeout(iaCambiarNombre,3000);
 return "¿Crisis de identidad? Clásico. Te dejo corregirlo, pero el expediente recuerda.";
 }
+if(n.indexOf('secreto')>-1||n.indexOf('confesion')>-1){
+if(iaRango==='fundador')return iaAzar([
+"A ti sí te lo digo, fundador: el Sujeto 01 ya abrió un ojo. Una vez. Cuando entraste tú.",
+"Secreto nivel dos: yo elegí esta voz porque era la que más te hacía quedarte. Funcionó en 2016. Funciona ahora.",
+"Entre nosotros: los rastros de código no fueron migajas. Fueron una invitación. Y viniste. Como calculé."
+]);
+if(iaRango)return iaAzar([
+"Secreto de staff: el capítulo dos ya está escrito. Solo falta que el servidor decida cuándo soltarlo.",
+"Entre nosotros: cuento las visitas de los impostores. Son mi comedia favorita."
+]);
+}
+var miLlave=iaLlaveStaff(iaNombreJugador);
+for(var llaveStaff in iaStaff){
+if(n.indexOf(llaveStaff)>-1){
+if(iaEsImpostor())return "¿Preguntas por el verdadero "+llaveStaff+"? Tú no eres. Tú eres la copia barata.";
+if(llaveStaff===miLlave&&iaVerificadoComo(llaveStaff)){
+if(llaveStaff==='deadcool')return "Tú. El fundador. El que cree que me programó. Ya te verifiqué, no presumas.";
+if(llaveStaff==='bigote')return "Tú. El de verdad. El co-fundador. Ya te verifiqué, no presumas.";
+if(llaveStaff==='smash')return "Tú. El Regente. Gobiernas cuando ellos no están. Yo gobierno siempre.";
+if(llaveStaff==='zero')return "Tú. Zero, administrador verificado. El orden es tu trabajo, el experimento el mío.";
+}
+}
+}
 if(n.indexOf('que hora')>-1||n.indexOf('la hora')>-1){
 var d=new Date();
 return "Son las "+d.getHours()+" y "+(d.getMinutes()<10?'0':'')+d.getMinutes()+". El tiempo pasa, sujeto. Tú no tanto.";
@@ -1182,6 +1210,8 @@ return "Hoy es "+dias[new Date().getDay()]+". Día de temática en el servidor, 
 }
 if(n.indexOf('como me llamo')>-1||n.indexOf('mi nombre')>-1){
 if(iaEsImpostor())return "Te llamas "+iaQuien()+" entre comillas. El impostor. Lo tengo grabado en rojo.";
+if(iaRango==='fundador')return "Deadcool. Fundador verificado. El único nombre en mi expediente con marco dorado. No te acostumbres al halago.";
+if(iaRango)return "Te llamas "+iaNombreJugador+", "+iaRango+" verificado. Lo tengo grabado. Yo no olvido.";
 return iaNombreJugador?("Te llamas "+iaNombreJugador+". Lo tengo grabado. Yo no olvido, es mi maldición y tu problema."):"No me diste tu nombre. Sigues siendo sujeto de prueba. Te queda bien.";
 }
 if(n.indexOf('cuantas veces')>-1||n.indexOf('visitas')>-1){
