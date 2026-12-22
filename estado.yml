@@ -1,0 +1,21 @@
+name: Estado del servidor
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preguntar al servidor
+        run: python3 estado.py
+      - name: Guardar si cambio
+        run: |
+          git config user.name "FRAGPOINT.EXE"
+          git config user.email "robot@fragpoint.local"
+          git add estado.json
+          git diff --cached --quiet || git commit -m "Estado del servidor"
+          git push
