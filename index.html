@@ -1042,26 +1042,51 @@ if(iaMute)speechSynthesis.cancel();
 };
 speechSynthesis.getVoices();
 if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
+function iaElegirVoz(){
+var voces=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf('es')===0;});
+if(!voces.length)return null;
+var femeninas=['Dalia','Elvira','Sabina','Helena','Laura','Paulina','Monica','Mónica','Luciana','Camila','Sofia','Sofía','Paloma','Conchita','Ximena','Renata','Valentina'];
+var i,j;
+for(i=0;i<femeninas.length;i++){
+for(j=0;j<voces.length;j++){
+if(voces[j].name.indexOf(femeninas[i])>-1&&/natural|online/i.test(voces[j].name))return voces[j];
+}
+}
+for(j=0;j<voces.length;j++){
+if(/natural|online/i.test(voces[j].name))return voces[j];
+}
+for(i=0;i<femeninas.length;i++){
+for(j=0;j<voces.length;j++){
+if(voces[j].name.indexOf(femeninas[i])>-1)return voces[j];
+}
+}
+for(j=0;j<voces.length;j++){
+if(voces[j].name.indexOf('Google')>-1)return voces[j];
+}
+return voces[0];
+}
 function iaVoz(t){
 if(iaMute){iaEscuchar();return;}
 speechSynthesis.cancel();
-var v=new SpeechSynthesisUtterance(t);
-v.lang='es-ES';v.pitch=0.65;v.rate=0.88;v.volume=1;
-var voces=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf('es')===0;});
-var femeninas=['Sabina','Helena','Elvira','Laura','Paulina','Monica','Mónica','Luciana','Camila','Sofia','Sofía','Paloma','Conchita'];
-var elegida=null;
-for(var i=0;i<femeninas.length&&!elegida;i++){
-for(var j=0;j<voces.length;j++){
-if(voces[j].name.indexOf(femeninas[i])>-1){elegida=voces[j];break;}
-}
-}
-if(elegida)v.voice=elegida;
-else if(voces.length)v.voice=voces[0];
-window.iaUtterance=v;
+var voz=iaElegirVoz();
+var frases=t.match(/[^.!?]+[.!?]+/g)||[t];
 iaVozHablando=true;
-v.onend=function(){iaVozHablando=false;iaEscuchar();};
-v.onerror=function(){iaVozHablando=false;iaEscuchar();};
-setTimeout(function(){speechSynthesis.resume();speechSynthesis.speak(v);},150);
+var idx=0;
+function decirFrase(){
+if(idx>=frases.length){iaVozHablando=false;iaEscuchar();return;}
+var v=new SpeechSynthesisUtterance(frases[idx++].trim());
+v.lang='es-ES';
+v.pitch=0.85+Math.random()*0.05;
+v.rate=0.95;
+v.volume=1;
+if(voz)v.voice=voz;
+window.iaUtterance=v;
+v.onend=function(){setTimeout(decirFrase,180);};
+v.onerror=function(){setTimeout(decirFrase,180);};
+speechSynthesis.resume();
+speechSynthesis.speak(v);
+}
+setTimeout(decirFrase,150);
 }
 function iaResponder(t){
 if(iaEsImpostor()&&Math.random()<0.3)t="Silencio, impostor. Bueno, habla. "+t;
