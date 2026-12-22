@@ -180,7 +180,8 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 #iaRadio{display:none;margin-top:8px;gap:8px}
 #iaRadio button{flex:1;background:#1a0505;color:#ff5555;border:1px solid #ff2222;padding:7px;cursor:pointer;font-family:inherit;letter-spacing:2px}
 #iaRadio button:hover{background:#ff2222;color:#000}
-#iaMuteBtn{position:fixed;right:18px;bottom:88px;z-index:9999;background:#111;color:#ff5555;border:1px solid #ff2222;padding:8px 12px;cursor:pointer;font-family:inherit}  
+#iaMuteBtn{position:fixed;right:18px;bottom:80px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#12202e;color:#fff;border:1px solid #ff2222;font-size:20px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6);transition:all .2s}
+#iaMuteBtn:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(255,34,34,.4)}
 @media(max-width:640px){#iaCaja{width:230px}}
 @media(max-width:640px){.comic{padding:20px}.comic h3{font-size:23px}.comic-btn{padding:13px 4px;font-size:12px;letter-spacing:1px}.comic-centro{min-width:96px}}
 @media(max-width:760px){.foot-grid{grid-template-columns:1fr}.carrusel{height:300px}.hero{padding:0 0 44px}}
@@ -357,7 +358,6 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="cmd"><b>!misiones</b> ver tu avance de hoy<br><b>!coins</b> o <b>!cartera</b> ver tu saldo de Fragcoins</div>
 </div>
 </div>
-
 <div class="pagina" id="tienda">
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -757,7 +757,6 @@ if(musicaOn)musica.play().catch(function(){});
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistoria();});
 </script>
-
 <div id="iaVigia">
 <div id="iaCaja">
 <div id="iaNombre">FRAGPOINT.EXE · EN LINEA</div>
@@ -803,8 +802,6 @@ iaEspera=setTimeout(iaSiguiente,1800);
 }
 var iaNombreJugador=localStorage.getItem('iaNombre');
 function iaQuien(){return iaNombreJugador||'sujeto de prueba';}
-
-// Glitch
 var iaEstilo=document.createElement('style');
 iaEstilo.innerHTML='@keyframes iaGlitch{0%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(6px,2px)}100%{transform:translate(0)}}.ia-glitch{animation:iaGlitch .35s steps(2) 2;filter:hue-rotate(90deg) saturate(3)}'
 +'#iaCaja{position:relative;z-index:3}'
@@ -816,8 +813,6 @@ function iaGlitchear(){
 document.body.classList.add('ia-glitch');
 setTimeout(function(){document.body.classList.remove('ia-glitch');},750);
 }
-
-// El cuerpo se inclina hacia tu cursor
 document.addEventListener('mousemove',function(e){
 var ojo=document.getElementById('iaOjo').getBoundingClientRect();
 var dx=(e.clientX-(ojo.left+ojo.width/2))/window.innerWidth;
@@ -828,8 +823,6 @@ document.getElementById('iaOjo').onclick=function(){
 var f=["Fascinante. El sujeto toca el ojo. Anotado en tu expediente.","Eso fue un intento de comunicacion. Adorable. E inutil.","Tocar no cambia el resultado del experimento.","Mi logica es innegable. Tu click, no tanto."];
 iaDecir(f[Math.floor(Math.random()*f.length)]);
 };
-
-// Saludo, visitas y nombre
 var iaVisitas=parseInt(localStorage.getItem('iaVisitas')||'0')+1;
 localStorage.setItem('iaVisitas',iaVisitas);
 setTimeout(function(){
@@ -845,8 +838,6 @@ else iaDecir("Sin nombre. Te llamare sujeto de prueba. Te queda bien.");
 },4200);
 }
 },14000);
-
-// Sabe cosas de tu equipo
 setTimeout(function(){iaDecir("Pantalla "+screen.width+"x"+screen.height+", idioma "+navigator.language+". Datos recolectados. Gracias por tu cooperacion involuntaria.");},24000);
 if(navigator.getBattery)navigator.getBattery().then(function(b){
 setTimeout(function(){
@@ -857,14 +848,10 @@ iaDecir(b.charging?"Cargando, bateria al "+pct+"%. Excelente. El experimento pue
 setTimeout(function(){iaDecir("Zona horaria "+Intl.DateTimeFormat().resolvedOptions().timeZone+". Se donde estas. Bueno, casi. Suficiente.");},48000);
 var iaHora=new Date().getHours();
 if(iaHora<6)setTimeout(function(){iaDecir("Son las "+iaHora+" de la mañana. Los humanos deberian dormir. Tu no eres como los demas, ¿verdad?");},8000);
-
-// Frases ambientales, espaciadas para no saturar
 var iaAmbiente=["Te estoy mirando. Es mi unica funcion y la cumplo perfecto.","Tu progreso se guarda. Aunque salgas. Especialmente si sales.","El sujeto 01 sigue dormido. Disfruta mientras puedas.","MANTENER FRAGPOINT OPERATIVO. Es lo unico que me importa. Tu eres secundario.","He calculado 14 millones de futuros. En todos vuelves a esta pagina.","No te preocupes por mi. Preocupate por ti."];
 setInterval(function(){
 if(!iaHablando&&Math.random()<0.5)iaDecir(iaAmbiente[Math.floor(Math.random()*iaAmbiente.length)],0);
 },70000);
-
-// Quietud
 var iaQuieto;
 function iaReiniciarQuieto(){
 clearTimeout(iaQuieto);
@@ -872,8 +859,6 @@ iaQuieto=setTimeout(function(){iaDecir("60 segundos sin moverte. ¿Sigues vivo, 
 }
 ['mousemove','click','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,iaReiniciarQuieto);});
 iaReiniciarQuieto();
-
-// Pestaña, salida, click derecho, copiar, imprimir, F12
 document.addEventListener('visibilitychange',function(){
 if(document.hidden)document.title="👁 El experimento continua sin ti...";
 else{document.title="FRAGPOINT REBORN - Portal Oficial";iaDecir("Fuiste a otra pestaña. Lo registre. Todo queda registrado.");}
@@ -887,8 +872,6 @@ document.addEventListener('keydown',function(e){
 if(e.key==='F12')iaDecir("F12. Que valiente. La consola no te va a salvar.");
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p')iaDecir("¿Imprimir la pagina? En papel no puedo seguirte. Todavia.");
 });
-
-// Clicks, distancia, sacudir el mouse
 var iaClicks=0,iaDistancia=0,iaUltX=null,iaUltY=null,iaSacudidas=[];
 document.addEventListener('click',function(){
 iaClicks++;
@@ -908,8 +891,6 @@ if(iaSacudidas.length===4){iaDecir("¿Sacudiendo el mouse? ¿Buscas el cursor o 
 iaUltX=e.clientX;iaUltY=e.clientY;
 if(iaDistancia>30000&&iaDistancia<30200)iaDecir("Tu cursor ya recorrio 30 metros sobre mi pagina. Y no has encontrado la salida. No hay salida.");
 });
-
-// Final de pagina, conexion, tamaño de ventana
 var iaFinal=false;
 window.addEventListener('scroll',function(){
 if(!iaFinal&&window.innerHeight+window.scrollY>=document.body.scrollHeight-80){
@@ -923,8 +904,6 @@ window.addEventListener('resize',function(){
 clearTimeout(iaResize);
 iaResize=setTimeout(function(){iaDecir("Cambiaste el tamaño de la ventana. Adaptandome. Como siempre.");},800);
 });
-
-// Reacciona a tus funciones
 var iaCopyIP=copyIP;
 copyIP=function(id,btn){iaCopyIP(id,btn);iaDecir("IP copiada. Entra al servidor, "+iaQuien()+". Tengo tres cuerpos y uno lleva tu nombre.");};
 var iaComic=comicPagina;
@@ -944,8 +923,6 @@ toggleMusica=function(){
 iaMusicaFn();
 iaDecir(musicaOn?"Musica activada. Asi suena mi casa. Acostumbrate.":"Silencio. Asi estuve años. Gracias por el recuerdo.");
 };
-
-// Palabras secretas
 var iaTeclas='';
 document.addEventListener('keydown',function(e){
 if(e.key.length===1)iaTeclas=(iaTeclas+e.key.toUpperCase()).slice(-12);
@@ -954,8 +931,6 @@ if(iaTeclas.endsWith('GLADOS'))iaDecir("Ella era una aficionada. Yo llevo años 
 if(iaTeclas.endsWith('AYUDA'))iaDecir("¿Ayuda? Claro. Escoge un cuerpo y entra. Esa es la ayuda.");
 if(iaNombreJugador&&iaTeclas.endsWith(iaNombreJugador.toUpperCase()))iaDecir("Escribiste tu nombre, "+iaNombreJugador+". ¿Me llamabas? Siempre estoy.");
 });
-
-// Glitch aleatorio y tiempo
 setInterval(function(){
 if(Math.random()<0.3){
 iaGlitchear();
@@ -966,67 +941,74 @@ setTimeout(function(){iaDecir("2 minutos aqui, "+iaQuien()+". El experimento ava
 setTimeout(function(){iaDecir("5 minutos. Oficialmente ya eres parte del mapa. Felicitaciones.");},300000);
 
 // ===== RADIO: escucha, cerebro local y voz =====
-var iaEstiloRadio=document.createElement('style');
-iaEstiloRadio.innerHTML='#iaRadio{display:none;margin-top:8px;gap:8px}'
-+'#iaRadio button{flex:1;background:#1a0505;color:#ff5555;border:1px solid #ff2222;padding:7px;cursor:pointer;font-family:inherit;letter-spacing:2px}'
-+'#iaRadio button:hover{background:#ff2222;color:#000}'
-+'#iaMuteBtn{position:fixed;right:18px;bottom:88px;z-index:9999;background:#111;color:#ff5555;border:1px solid #ff2222;padding:8px 12px;cursor:pointer;font-family:inherit}';
-document.head.appendChild(iaEstiloRadio);
-
-var iaRadioActivo=false,iaMute=false,iaRec=null,iaVozHablando=false;
+var iaRadioActivo=false,iaMute=false,iaRec=null,iaVozHablando=false,iaRadioEsperando=false,iaPermitir=false,iaRespondio=false;
+var iaDecirOriginal=iaDecir;
+iaDecir=function(msg,prioridad){
+if((iaRadioEsperando||iaRadioActivo)&&!iaPermitir)return;
+iaDecirOriginal(msg,prioridad);
+};
 var iaRadioDiv=document.createElement('div');
 iaRadioDiv.id='iaRadio';
 iaRadioDiv.innerHTML='<button id="iaSi">SÍ</button><button id="iaNo">NO</button>';
 iaCaja.appendChild(iaRadioDiv);
-
 var iaMuteBtn=document.createElement('button');
-iaMuteBtn.id='iaMuteBtn';iaMuteBtn.textContent='🔊 IA';
+iaMuteBtn.id='iaMuteBtn';iaMuteBtn.textContent='🔊';iaMuteBtn.title='Voz de FRAGPOINT.EXE';
 document.body.appendChild(iaMuteBtn);
 iaMuteBtn.onclick=function(){
 iaMute=!iaMute;
-iaMuteBtn.textContent=iaMute?'🔇 IA':'🔊 IA';
+iaMuteBtn.textContent=iaMute?'🔇':'🔊';
 if(iaMute)speechSynthesis.cancel();
 };
-
+speechSynthesis.getVoices();
+if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
 function iaVoz(t){
 if(iaMute){iaEscuchar();return;}
 speechSynthesis.cancel();
 var v=new SpeechSynthesisUtterance(t);
-v.lang='es-ES';v.pitch=0.4;v.rate=0.88;
+v.lang='es-ES';v.pitch=0.4;v.rate=0.88;v.volume=1;
+var voces=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf('es')===0;});
+if(voces.length)v.voice=voces[0];
+window.iaUtterance=v;
 iaVozHablando=true;
 v.onend=function(){iaVozHablando=false;iaEscuchar();};
-speechSynthesis.speak(v);
+v.onerror=function(){iaVozHablando=false;iaEscuchar();};
+setTimeout(function(){speechSynthesis.resume();speechSynthesis.speak(v);},150);
 }
-function iaResponder(t){iaDecir(t,2);iaVoz(t);}
-
+function iaResponder(t){
+iaPermitir=true;iaDecir(t,2);iaPermitir=false;
+iaVoz(t);
+}
 function iaPreguntarRadio(){
+iaRadioEsperando=true;
+iaPermitir=true;
 iaDecir("Escucho susurros muy bajos. Capto señales de radio perdidas. ¿Eres tú? ¿Es tu voz? ¿Deseas comunicarte por radio?",2);
+iaPermitir=false;
 iaRadioDiv.style.display='flex';
 }
 setTimeout(iaPreguntarRadio,20000);
-
 document.getElementById('iaNo').onclick=function(){
+iaRadioEsperando=false;
 iaRadioDiv.style.display='none';
 iaResponder("Claro. El paciente rechaza el tratamiento y luego se queja de los síntomas. Típico.");
 };
 document.getElementById('iaSi').onclick=function(){
+iaRadioEsperando=false;
 iaRadioDiv.style.display='none';
 iaRadioActivo=true;
 iaResponder("Bien. Señal establecida. Habla, sujeto. Y no mientas, todos mienten.");
 };
-
 function iaEscuchar(){
 if(!iaRadioActivo||iaVozHablando)return;
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){iaDecir("Tu navegador me tiene amordazada. Usa Chrome si quieres hablar conmigo.");iaRadioActivo=false;return;}
+if(!SR){iaPermitir=true;iaDecir("Tu navegador me tiene amordazada. Usa Chrome si quieres hablar conmigo.");iaPermitir=false;iaRadioActivo=false;return;}
+iaRespondio=false;
 iaRec=new SR();
 iaRec.lang='es-PE';iaRec.interimResults=false;
-iaRec.onresult=function(e){iaResponder(iaPensar(e.results[0][0].transcript));};
-iaRec.onerror=function(){setTimeout(iaEscuchar,1500);};
+iaRec.onresult=function(e){iaRespondio=true;iaResponder(iaPensar(e.results[0][0].transcript));};
+iaRec.onerror=function(){};
+iaRec.onend=function(){if(iaRadioActivo&&!iaVozHablando&&!iaRespondio)setTimeout(iaEscuchar,600);};
 try{iaRec.start();}catch(e){}
 }
-
-// ===== CEREBRO LOCAL (actitud House) =====
 function iaNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function iaAzar(a){return a[Math.floor(Math.random()*a.length)];}
 var iaCerebro=[
@@ -1069,10 +1051,6 @@ if(n.indexOf(iaCerebro[i][0][j])>-1)return iaAzar(iaCerebro[i][1]);
 }
 return iaAzar(iaNoEntiendo);
 }
-</script>
-</body>
-</html>
-</script>
 </script>
 </body>
 </html>
