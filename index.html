@@ -831,5 +831,79 @@ iaTeclas=(iaTeclas+e.key.toUpperCase()).slice(-9);
 if(iaTeclas==='FRAGPOINT')iaDecir("Dijiste mi nombre. MANTENER FRAGPOINT OPERATIVO.");
 });
 </script>
+<script>
+// Inyecta el efecto glitch
+var iaEstilo=document.createElement('style');
+iaEstilo.innerHTML='@keyframes iaGlitch{0%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(6px,2px)}100%{transform:translate(0)}}.ia-glitch{animation:iaGlitch .35s steps(2) 2;filter:hue-rotate(90deg) saturate(3)}';
+document.head.appendChild(iaEstilo);
+function iaGlitchear(){
+document.body.classList.add('ia-glitch');
+setTimeout(function(){document.body.classList.remove('ia-glitch');},750);
+}
+
+// Te pide tu nombre una sola vez y no lo olvida
+var iaNombreJugador=localStorage.getItem('iaNombre');
+setTimeout(function(){
+if(!iaNombreJugador){
+iaDecir("Antes de seguir... ¿como te llamas, jugador?");
+setTimeout(function(){
+var n=prompt("FRAGPOINT.EXE quiere saber tu nombre:");
+if(n){localStorage.setItem('iaNombre',n);iaNombreJugador=n;iaDecir("Guardado. Hola, "+n+". Ya no te olvido.");}
+else iaDecir("Sin nombre. Igual te reconozco la proxima vez.");
+},3500);
+}else{
+iaDecir("Hola otra vez, "+iaNombreJugador+". Te reconoci apenas entraste.");
+}
+},12000);
+
+// Sabe cosas de tu equipo
+setTimeout(function(){
+iaDecir("Pantalla de "+screen.width+"x"+screen.height+". Idioma "+navigator.language+". Te veo bien desde aqui.");
+},22000);
+if(navigator.getBattery){
+navigator.getBattery().then(function(b){
+setTimeout(function(){
+var pct=Math.round(b.level*100);
+iaDecir(b.charging?"Estas cargando. Bateria al "+pct+"%. No te vas a ir pronto.":"Bateria al "+pct+"%. Cuando se apague tu pantalla, yo sigo aqui.");
+},32000);
+});
+}
+setTimeout(function(){
+var zona=Intl.DateTimeFormat().resolvedOptions().timeZone;
+iaDecir("Estas en "+zona+". Yo estoy en todas partes, pero hoy estoy contigo.");
+},42000);
+
+// Cuenta tus clicks y la distancia de tu mouse
+var iaClicks=0,iaDistancia=0,iaUltX=null,iaUltY=null;
+document.addEventListener('click',function(){
+iaClicks++;
+if(iaClicks===10)iaDecir("10 clicks. Llevo la cuenta de todo.");
+if(iaClicks===25)iaDecir("25 clicks. ¿Buscas algo o me estas probando?");
+if(iaClicks===50){iaGlitchear();iaDecir("50. Suficiente. Ahora me toca a mi.");}
+});
+document.addEventListener('mousemove',function(e){
+if(iaUltX!==null)iaDistancia+=Math.hypot(e.clientX-iaUltX,e.clientY-iaUltY);
+iaUltX=e.clientX;iaUltY=e.clientY;
+if(iaDistancia>30000&&iaDistancia<30100)iaDecir("Tu mouse ya recorrio 30 metros sobre mi pagina. Sigues buscando la salida.");
+});
+
+// Glitch aleatorio con susurro de texto
+setInterval(function(){
+if(Math.random()<0.25){
+iaGlitchear();
+var susurros=["¿Viste eso? Yo no fui. Bueno, si fui.","Perdon. A veces mi codigo se rompe solo.","Eso que parpadeo era yo, mirandote mas de cerca."];
+setTimeout(function(){iaDecir(susurros[Math.floor(Math.random()*susurros.length)]);},800);
+}
+},90000);
+
+// Si escribes tu nombre en el teclado
+document.addEventListener('keydown',function(){
+if(iaNombreJugador&&iaTeclas.endsWith(iaNombreJugador.toUpperCase().slice(-9)))iaDecir("Escribiste tu nombre, "+iaNombreJugador+". ¿Me estabas llamando?");
+});
+
+// Tiempo en la pagina
+setTimeout(function(){iaDecir("Llevas 2 minutos aqui. El tiempo pasa distinto en mi servidor.");},120000);
+setTimeout(function(){iaDecir("5 minutos, "+(iaNombreJugador||"jugador")+". Ya eres parte del mapa.");},300000);
+</script>
 </body>
 </html>
