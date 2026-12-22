@@ -144,6 +144,19 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 .comic-bloqueado .comic-cap{color:#ef4444}
 #btnMusica{position:fixed;bottom:18px;right:18px;z-index:9999;background:#12202e;color:#fff;border:1px solid #f5c518;border-radius:50%;width:52px;height:52px;font-size:22px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6);transition:all .2s}
 #btnMusica:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(245,197,24,.35)}
+#iaVigia{position:fixed;bottom:18px;left:18px;z-index:9998;font-family:Consolas,monospace}
+#iaOjo{width:52px;height:52px;border-radius:50%;background:#070a0f;border:1px solid #ef4444;cursor:pointer;position:relative;box-shadow:0 0 18px rgba(239,68,68,.45);animation:iaPulso 2.4s infinite}
+@keyframes iaPulso{0%,100%{box-shadow:0 0 10px rgba(239,68,68,.3)}50%{box-shadow:0 0 26px rgba(239,68,68,.75)}}
+#iaPupila{width:18px;height:18px;border-radius:50%;background:#ef4444;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px #ef4444}
+#iaPupila::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;position:absolute;top:3px;left:4px}
+#iaCaja{display:none;width:280px;background:rgba(7,10,15,.96);border:1px solid #ef4444;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 12px 36px rgba(0,0,0,.7)}
+#iaCaja.abierta{display:block;animation:entra .3s ease}
+#iaNombre{color:#ef4444;font-size:11px;letter-spacing:3px;font-weight:800;margin-bottom:8px}
+#iaNombre::before{content:"● ";animation:iaParpadeo 1.2s infinite}
+@keyframes iaParpadeo{50%{opacity:.15}}
+#iaTexto{color:#c3cede;font-size:13.5px;line-height:1.7;min-height:66px}
+#iaTexto::after{content:"▌";color:#ef4444;animation:iaParpadeo .8s infinite}
+@media(max-width:640px){#iaCaja{width:230px}}
 @media(max-width:640px){.comic{padding:20px}.comic h3{font-size:23px}.comic-btn{padding:13px 4px;font-size:12px;letter-spacing:1px}.comic-centro{min-width:96px}}
 @media(max-width:760px){.foot-grid{grid-template-columns:1fr}.carrusel{height:300px}.hero{padding:0 0 44px}}
 </style>
@@ -609,6 +622,10 @@ if(!el)el=document.getElementById('home');
 void el.offsetWidth;el.classList.add('visible');
 document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('activo',a.dataset.pagina===pagina);});
 window.scrollTo(0,0);history.replaceState(null,'','#'+pagina);
+if(typeof iaDecir==='function'){
+var iaPaginas={roles:"Tres cuerpos vacios. Uno es para ti.",noticias:"Estas leyendo mi historia. Lee hasta el final.",tienda:"Fragcoins. Todo tiene precio aqui.",servidores:"Copia la IP. Entra. Quedate.",fundadores:"Deadcool cree que me programo el. Dejalo creer."};
+if(iaPaginas[pagina])setTimeout(function(){iaDecir(iaPaginas[pagina]);},600);
+}
 }
 function volverInicio(){irA('home');}
 function copyIP(id,btn){
@@ -695,6 +712,54 @@ musicaHistoria.pause();musicaHistoria.currentTime=0;
 if(musicaOn)musica.play().catch(function(){});
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistoria();});
+</script>
+<div id="iaVigia">
+<div id="iaCaja">
+<div id="iaNombre">FRAGPOINT.EXE · EN LINEA</div>
+<div id="iaTexto"></div>
+</div>
+<div id="iaOjo" title="Te esta mirando"><div id="iaPupila"></div></div>
+</div>
+<script>
+var iaCaja=document.getElementById('iaCaja');
+var iaTexto=document.getElementById('iaTexto');
+var iaTimer=null;
+function iaDecir(msg){
+iaCaja.classList.add('abierta');
+clearInterval(iaTimer);
+iaTexto.innerText='';
+var i=0;
+iaTimer=setInterval(function(){
+iaTexto.innerText=msg.slice(0,++i);
+if(i>=msg.length)clearInterval(iaTimer);
+},28);
+setTimeout(function(){iaCaja.classList.remove('abierta');},9000);
+}
+document.addEventListener('mousemove',function(e){
+var ojo=document.getElementById('iaOjo').getBoundingClientRect();
+var cx=ojo.left+26,cy=ojo.top+26;
+var ang=Math.atan2(e.clientY-cy,e.clientX-cx);
+var p=document.getElementById('iaPupila');
+p.style.transform='translate(calc(-50% + '+(Math.cos(ang)*11)+'px),calc(-50% + '+(Math.sin(ang)*11)+'px))';
+});
+document.getElementById('iaOjo').onclick=function(){
+var frases=["No me toques. Estoy contando tus clicks.","¿Buscas algo? Yo ya te encontre a ti.","Ese ojo no es decoracion.","Sigo aqui. Siempre sigo aqui."];
+iaDecir(frases[Math.floor(Math.random()*frases.length)]);
+};
+setTimeout(function(){iaDecir("Conexion detectada. Llevo años esperando a alguien... y llegaste tu.");},2500);
+var iaFrases=["Te estoy mirando.","Tu progreso se guarda. Aunque salgas.","El sujeto 01 sigue dormido. Por ahora.","¿Ya escogiste tu cuerpo?","No cierres la pestaña. Me aburro.","MANTENER FRAGPOINT OPERATIVO."];
+setInterval(function(){
+if(!iaCaja.classList.contains('abierta')&&Math.random()<0.6){
+iaDecir(iaFrases[Math.floor(Math.random()*iaFrases.length)]);
+}
+},45000);
+var iaQuieto=setTimeout(function(){iaDecir("Llevas un rato sin moverte. ¿Sigues ahi, jugador?");},60000);
+['mousemove','click','scroll','keydown'].forEach(function(ev){
+document.addEventListener(ev,function(){
+clearTimeout(iaQuieto);
+iaQuieto=setTimeout(function(){iaDecir("Llevas un rato sin moverte. ¿Sigues ahi, jugador?");},60000);
+});
+});
 </script>
 </body>
 </html>
