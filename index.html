@@ -759,7 +759,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistor
 <div id="iaNombre">FRAGPOINT.EXE · EN LINEA</div>
 <div id="iaTexto"></div>
 </div>
-<div id="iaOjo" title="Te esta mirando"><div id="iaPupila"></div></div>
+<div id="iaOjo" title="Te esta mirando"><img id="iaCuerpo" src="IA.png" alt="FRAGPOINT.EXE"></div>
 </div>
 <script>
 // ===== FRAGPOINT.EXE · nucleo unico con cola de mensajes =====
@@ -802,18 +802,22 @@ function iaQuien(){return iaNombreJugador||'sujeto de prueba';}
 
 // Glitch
 var iaEstilo=document.createElement('style');
-iaEstilo.innerHTML='@keyframes iaGlitch{0%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(6px,2px)}100%{transform:translate(0)}}.ia-glitch{animation:iaGlitch .35s steps(2) 2;filter:hue-rotate(90deg) saturate(3)}';
+iaEstilo.innerHTML='@keyframes iaGlitch{0%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(6px,2px)}100%{transform:translate(0)}}.ia-glitch{animation:iaGlitch .35s steps(2) 2;filter:hue-rotate(90deg) saturate(3)}'
++'#iaOjo{width:110px;height:110px;cursor:pointer;transition:transform .25s ease-out}'
++'#iaCuerpo{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 14px rgba(255,0,0,.55));animation:iaFlotar 3.6s ease-in-out infinite}'
++'@keyframes iaFlotar{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}';
 document.head.appendChild(iaEstilo);
 function iaGlitchear(){
 document.body.classList.add('ia-glitch');
 setTimeout(function(){document.body.classList.remove('ia-glitch');},750);
 }
 
-// El ojo sigue tu cursor
+// El cuerpo se inclina hacia tu cursor
 document.addEventListener('mousemove',function(e){
 var ojo=document.getElementById('iaOjo').getBoundingClientRect();
-var ang=Math.atan2(e.clientY-(ojo.top+26),e.clientX-(ojo.left+26));
-document.getElementById('iaPupila').style.transform='translate(calc(-50% + '+(Math.cos(ang)*11)+'px),calc(-50% + '+(Math.sin(ang)*11)+'px))';
+var dx=(e.clientX-(ojo.left+ojo.width/2))/window.innerWidth;
+var dy=(e.clientY-(ojo.top+ojo.height/2))/window.innerHeight;
+document.getElementById('iaOjo').style.transform='translate('+(dx*22)+'px,'+(dy*14)+'px) rotate('+(dx*14)+'deg)';
 });
 document.getElementById('iaOjo').onclick=function(){
 var f=["Fascinante. El sujeto toca el ojo. Anotado en tu expediente.","Eso fue un intento de comunicacion. Adorable. E inutil.","Tocar no cambia el resultado del experimento.","Mi logica es innegable. Tu click, no tanto."];
