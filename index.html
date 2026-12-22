@@ -785,7 +785,7 @@ iaCola.push({msg:msg,pri:prioridad});
 if(!iaHablando)iaSiguiente();
 }
 function iaSiguiente(){
-if(!iaCola.length){iaHablando=false;iaPrioridadActual=0;iaCaja.classList.remove('abierta');return;}
+if(!iaCola.length){iaHablando=false;iaPrioridadActual=0;if(!iaRadioEsperando&&!iaRadioActivo)iaCaja.classList.remove('abierta');return;}
 iaHablando=true;
 var item=iaCola.shift();
 iaPrioridadActual=item.pri;
@@ -979,6 +979,8 @@ iaPermitir=true;iaDecir(t,2);iaPermitir=false;
 iaVoz(t);
 }
 function iaPreguntarRadio(){
+if(iaHablando||iaCola.length){setTimeout(iaPreguntarRadio,3000);return;}
+iaCola=[];clearInterval(iaTimer);clearTimeout(iaEspera);iaHablando=false;
 iaRadioEsperando=true;
 iaPermitir=true;
 iaDecir("Escucho susurros muy bajos. Capto señales de radio perdidas. ¿Eres tú? ¿Es tu voz? ¿Deseas comunicarte por radio?",2);
