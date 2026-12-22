@@ -806,10 +806,10 @@ function iaNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 function iaAzar(a){return a[Math.floor(Math.random()*a.length)];}
 // ===== STAFF: verificacion, impostores y juicio =====
 var iaStaff={
-deadcool:{rango:'fundador',clave:'CAMBIA-ESTA-CLAVE-1',saludo:'Deadcool. El que cree que me programó. Bienvenido a tu casa, fundador.'},
-bigote:{rango:'cofundador',clave:'CAMBIA-ESTA-CLAVE-2',saludo:'Bigote. Lealtad desde 2016. La casa te reconoce, co-fundador.'},
-smash:{rango:'regente',clave:'CAMBIA-ESTA-CLAVE-3',saludo:'Smash, el Regente. Gobierna si quieres. Yo observo.'},
-zero:{rango:'admin',clave:'CAMBIA-ESTA-CLAVE-4',saludo:'Zero. Administrador verificado. Mantén el orden, yo mantengo el experimento.'}
+deadcool:{rango:'fundador',clave:'fragpoint',saludo:'Deadcool. El que cree que me programó. Bienvenido a tu casa, fundador.'},
+bigote:{rango:'cofundador',clave:'14789',saludo:'Bigote. Lealtad desde 2016. La casa te reconoce, co-fundador.'},
+smash:{rango:'regente',clave:'lealtad',saludo:'Smash, el Regente. Gobierna si quieres. Yo observo.'},
+zero:{rango:'admin',clave:'identidad',saludo:'Zero. Administrador verificado. Mantén el orden, yo mantengo el experimento.'}
 };
 var iaRango=localStorage.getItem('iaRangoVerificado');
 function iaLlaveStaff(nombre){return nombre?iaNorm(nombre).replace(/[^a-z0-9]/g,''):'';}
