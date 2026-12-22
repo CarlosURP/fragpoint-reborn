@@ -211,6 +211,7 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 <p>La leyenda regresa. El servidor cooperativo que marcó a una generación vuelve renovado: roles estilo RPG, niveles, prestigios, legados con maestrías, dominio de arma de clase con skin exclusiva por rol, misiones temáticas cada día, Fragcoins, tienda, top histórico con ratio, voces de muerte por rol y votación de mapas. Elige tu rol, farmea tu legado.</p>
 <p><span class="tema" id="temaHoy">HOY: CARGANDO...</span></p>
+<p><span class="tema" id="estadoServidor" style="border-color:#4ade80;color:#4ade80">● CARGANDO SERVIDOR...</span></p>
 <a class="btn" onclick="irA('servidores')">JUGAR AHORA</a>
 <a class="btn dark" href="https://www.facebook.com/groups/2652017161966721" target="_blank">FACEBOOK</a>
 <a class="btn dark" href="https://discord.gg/YpxqBA54uv" target="_blank">DISCORD</a>
@@ -239,7 +240,7 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
 <table>
 <tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th></th></tr>
-<tr><td><b>(PERU) Fragpoint REBORN #1 | RPG Roles + Misiones Diarias + Tienda</b><br>Roles, dominio y skin de arma, misiones temáticas, Fragcoins, tienda y legados</td><td id="ip1">181.66.159.93:27017</td><td>Cooperativo RPG</td><td class="online">● EN LINEA</td><td><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td></tr>
+<tr><td><b>(PERU) Fragpoint REBORN #1 | RPG Roles + Misiones Diarias + Tienda</b><br>Roles, dominio y skin de arma, misiones temáticas, Fragcoins, tienda y legados</td><td id="ip1">181.66.159.93:27017</td><td>Cooperativo RPG</td><td class="online" id="estadoTabla">● CARGANDO...</td><td><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td></tr>
 <tr><td><b>FRAGPOINT REBORN #2</b><br>Eventos y Torneos</td><td id="ip2">MUY PRONTO:27016</td><td>Cooperativo</td><td class="online">● EN LINEA</td><td><button class="copy" onclick="copyIP('ip2',this)">COPIAR IP</button></td></tr>
 </table>
 <div class="grid">
@@ -1269,6 +1270,31 @@ localStorage.setItem('iaDesconocidas',JSON.stringify(desconocidas));
 if(desconocidas[llave]>=3)return "Es la tercera vez que me dices eso y sigo sin tenerlo en mi base de datos. O es muy profundo o es muy tonto. Aún no decido.";
 return iaAzar(iaNoEntiendo);
 }
+</script>
+<script>
+async function cargarEstado(){
+  try{
+    var r=await fetch('estado.json?t='+Date.now());
+    var e=await r.json();
+    var caja=document.getElementById('estadoServidor');
+    var tabla=document.getElementById('estadoTabla');
+    if(e.online){
+      var texto='● ONLINE · '+e.mapa+' · '+e.jugadores+'/'+e.maximo+' JUGADORES';
+      if(e.nombres && e.nombres.length) texto+=' · '+e.nombres.join(', ');
+      caja.textContent=texto;
+      caja.style.borderColor='#4ade80'; caja.style.color='#4ade80';
+      tabla.textContent='● EN LINEA · '+e.mapa+' · '+e.jugadores+'/'+e.maximo;
+      tabla.style.color='#4ade80';
+    }else{
+      caja.textContent='● SERVIDOR OFFLINE';
+      caja.style.borderColor='#ef4444'; caja.style.color='#ef4444';
+      tabla.textContent='● OFFLINE';
+      tabla.style.color='#ef4444';
+    }
+  }catch(err){}
+}
+cargarEstado();
+setInterval(cargarEstado,60000);
 </script>
 </body>
 </html>
