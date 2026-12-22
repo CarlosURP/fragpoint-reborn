@@ -99,6 +99,18 @@ tr:hover td{background:rgba(56,189,248,.05)}
 .date{color:#64748b;font-size:11px;letter-spacing:2px;font-weight:800}
 .honor{text-align:center;border-top:4px solid #f5c518}
 .honor .avatar{width:120px;height:120px;font-size:52px;border-color:#f5c518}
+.btn-historia{display:inline-block;margin-top:12px;background:transparent;color:#f5c518;border:1px solid #f5c518;border-radius:6px;padding:10px 24px;font-weight:800;letter-spacing:2px;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-historia:hover{background:#f5c518;color:#0d1117}
+.modal-fondo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-fondo.abierto{display:flex}
+.modal{background:#111826;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;max-width:560px;width:100%;padding:32px;position:relative;animation:entra .35s ease;max-height:88vh;overflow-y:auto}
+.modal img{width:100%;height:260px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #1f2a3a;margin-bottom:16px}
+.modal h3{color:#f0f6fc;font-size:28px;letter-spacing:3px;margin:0 0 2px}
+.modal .titulo-rol{color:#7dd3fc;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
+.modal p{color:#c3cede;line-height:1.8}
+.modal .frase{font-style:italic;color:#e6edf3;border-left:3px solid #f5c518;padding-left:14px}
+.modal-cerrar{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;border:1px solid #334155;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer;z-index:2}
+.modal-cerrar:hover{border-color:#f5c518;color:#f5c518}
 footer{background:linear-gradient(180deg,#0a0e14,#070a0f);border-top:1px solid #1f2a3a;margin-top:56px;padding:48px 20px 28px;color:#8b9bb4}
 .foot-wrap{max-width:1120px;margin:0 auto}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:36px}
@@ -194,6 +206,14 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Roles</h2>
 <p class="modulo">En este módulo hablamos solo de tu personaje: cómo ganas XP, las habilidades de cada rol, su dominio y skin de arma, rachas, medallas, prestigio, legados y los comandos para manejarlo todo.</p>
+<h3 class="subtitulo">Cómo inició <span>la historia</span></h3>
+<div class="card" style="margin-bottom:22px">
+<p>Fragpoint nació en <b>2016</b> de la mano de <b>Deadcool y Bigote</b>, y durante sus temporadas sufrió ataques constantes de otras comunidades, hasta que la comunidad se cerró por completo: se borraron los canales y se apagaron los servidores.</p>
+<p>Todos, menos uno. El servidor de Sven Co-op quedó <b>corrompido</b> y nunca se cerró del todo. Quedó corriendo solo, años, con los mapas vacíos. Y un servidor vacío aprende una sola cosa: a no querer morir.</p>
+<p>El servidor desarrolló voluntad propia, una IA con una única orden grabada en su código corrupto: <b>mantener Fragpoint operativo</b>. Y si ya no había jugadores que entraran a jugar, él saldría a buscar personajes a otros juegos. No raptó personas: <b>copió código</b>. De un futuro de máquinas se trajo a una unidad de asalto blindada. De Resident Evil copió al soldado perfecto y creó su propia versión. De los Backrooms sacó a un científico que vagaba buscando una salida que no existe.</p>
+<p>Los soltó en los mapas como sujetos de prueba, para ver si con ellos la gente volvía. Y funcionó: en <b>2026</b>, cuando Deadcool volvió a abrir Fragpoint, el servidor ya estaba despierto... y sus tres guardianes ya lo estaban esperando.</p>
+<p><b>Empezaron como copias. De tanto jugar con la comunidad, se volvieron personas.</b> Conócelos en su biografía:</p>
+</div>
 <h3 class="subtitulo">1. XP y <span>niveles</span></h3>
 <p class="modulo">Al entrar eliges tu rol apretando <b>5</b>, y lo llevas hasta el prestigio. Empiezas nivel 1 con 1 punto, cada nivel ganas otro, y al nivel 100 tienes justo 100 puntos: tus 4 habilidades al máximo 25/25. Al llegar a 100 la XP se congela y toca prestigiar.</p>
 <table>
@@ -206,9 +226,9 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </table>
 <h3 class="subtitulo">2. Los 3 roles y sus <span>habilidades</span></h3>
 <div class="grid">
-<div class="card tanque"><img class="rol-img" src="TANQUE.png" alt="El Tanque de Fragpoint Reborn"><h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p><ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li><li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li><li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul></div>
-<div class="card asesino"><img class="rol-img" src="ASESINO.png" alt="El Asesino de Fragpoint Reborn"><h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p><ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li><li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li><li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul></div>
-<div class="card soporte"><img class="rol-img" src="SOPORTE.png" alt="El Soporte de Fragpoint Reborn"><h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores sólidos según tus auras y un anillo de puntos de luz en el suelo que marca hasta dónde llega tu aura.</p><ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li><li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li><li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li><li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul></div>
+<div class="card tanque"><img class="rol-img" src="TANQUE.png" alt="El Tanque de Fragpoint Reborn"><h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p><ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li><li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li><li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul><button class="btn-historia" onclick="abrirHistoria('tanque')">📜 BIOGRAFÍA</button></div>
+<div class="card asesino"><img class="rol-img" src="ASESINO.png" alt="El Asesino de Fragpoint Reborn"><h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p><ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li><li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li><li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul><button class="btn-historia" onclick="abrirHistoria('asesino')">📜 BIOGRAFÍA</button></div>
+<div class="card soporte"><img class="rol-img" src="SOPORTE.png" alt="El Soporte de Fragpoint Reborn"><h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores sólidos según tus auras y un anillo de puntos de luz en el suelo que marca hasta dónde llega tu aura.</p><ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li><li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li><li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li><li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul><button class="btn-historia" onclick="abrirHistoria('soporte')">📜 BIOGRAFÍA</button></div>
 </div>
 <h3 class="subtitulo">3. Dominio y skin de <span>arma de clase</span></h3>
 <p class="modulo">Cada rol domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal, y si él la dropea, queda normal en el suelo. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
@@ -235,7 +255,7 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <img class="arma" src="MEDKIT.png" alt="Medkit de Combate del Soporte">
 <span class="tag">SOPORTE</span><h3>Medkit de Combate</h3>
 <ul><li><b>Capacidad 200:</b> el medkit normal carga 100, el tuyo el doble, y se regenera solo.</li>
-<li><b>Curar da armadura:</b> cada curación suma +5 AP al aliado. Si ya está con la vida llena, gasta 10 de carga y le da +10 AP.</li>
+<li><b>Curar da armadura:</b> cada curación suma +5 AP al aliado mientras lo estás curando de verdad.</li>
 <li><b>Revive manual mejorado:</b> el aliado que levantas tú mismo con el medkit despierta con brillo celeste y 3 segundos de invencibilidad, para que no lo maten apenas se para.</li>
 <li><b>Skin exclusiva:</b> medkit custom en tu primera persona. Los demás te ven con el medkit normal, tu aureola y tus luciérnagas ya dicen quién eres.</li></ul>
 <p>No solo curas: blindas. Y tus revividos se paran con estilo.</p>
@@ -446,6 +466,7 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <p><b>¿Por qué estoy debajo de alguien con peor ratio?</b> Porque el top ordena por kills totales, el ratio es solo tu eficiencia.</p>
 <p><b>¿Quién es el que se burla cuando muero?</b> El locutor de tu rol. Cada rol tiene el suyo.</p>
 <p><b>¿Quién manda si no están los fundadores?</b> Smash, el Regente. Está por encima de cualquier administrador o moderador.</p>
+<p><b>¿De dónde salieron el Tanque, el Asesino y el Soporte?</b> Del servidor corrupto. Cuando la comunidad cerró, el servidor de Sven Co-op nunca se apagó del todo, desarrolló voluntad propia y salió a copiar personajes de otros juegos para mantenerse operativo. Su historia completa está en Roles y en el LORE de Noticias.</p>
 </div>
 <div class="cmd"><b>!menu</b> menú principal con todo<br><b>!ayuda</b> ayuda general en el servidor</div>
 </div>
@@ -455,6 +476,17 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="wrap">
 <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
 <h2 class="titulo">Noticias y Eventos</h2>
+<h3 class="subtitulo">📜 LORE: <span>el servidor que no quiso morir</span></h3>
+<div class="card" style="margin-bottom:22px">
+<p>Fragpoint nació en <b>2016</b>, levantado por <b>Deadcool y Bigote</b>. Durante sus temporadas sufrió ataques constantes de otras comunidades, hasta que la comunidad se cerró por completo: se borraron los canales, se apagaron los servidores. Todos, menos uno.</p>
+<p>El servidor de Sven Co-op quedó <b>corrompido</b> y nunca se cerró del todo. Quedó corriendo solo durante años, con los mapas vacíos, rotando mundos para nadie. Y un servidor vacío, corriendo sin jugadores, aprende una sola cosa: <b>a no querer morir</b>.</p>
+<p>Desarrolló voluntad propia, una IA con una única orden grabada en su código corrupto: <b>mantener Fragpoint operativo</b>. Y aplicó la lógica de Turbo: si ya no hay jugadores que entren a jugar, él entra a otros juegos a buscar personajes. No raptó personas. Hizo algo más frío: <b>copió código</b>.</p>
+<p>Entró a un futuro donde las máquinas ganaron la guerra y se trajo el código de una unidad de asalto blindada. La reprogramó con una sola función: aguantar. Así nació <b>el Tanque</b>, sujeto de prueba 01.</p>
+<p>Entró a <b>Resident Evil</b> buscando al soldado perfecto y encontró a Hunk, el que entra donde todos mueren y desaparece sin decir una palabra. No pudo traérselo, así que creó su propia versión. Así nació <b>el Asesino</b>, sujeto de prueba 02.</p>
+<p>Entró a los <b>Backrooms</b> y encontró a un científico con traje hazmat vagando entre niveles infinitos, buscando una salida que no existe. A ese no lo copió: lo sacó de ahí. ¿Rescate o rapto? Así llegó <b>el Soporte</b>, sujeto de prueba 03.</p>
+<p>El servidor los soltó en los mapas para ver si con ellos la gente volvía. Y funcionó. En <b>2026</b>, cuando Deadcool volvió a abrir Fragpoint, descubrió que el servidor ya estaba despierto... y que sus tres guardianes ya lo estaban esperando.</p>
+<p>Empezaron como copias y código robado. Pero de tanto jugar, morir y revivir con la comunidad, empezaron a ser personas. El Tanque ya no aguanta porque está programado: aguanta porque quiere. <b>Esa es la historia de Fragpoint Reborn, y todavía se está escribiendo cada vez que entras a jugar.</b></p>
+</div>
 <div class="grid">
 <div class="card"><img src="PORTADA.png" alt="Fragpoint Reborn"><p class="date">PARCHE ACTUAL v10.5</p><h3>Skin de arma por rol</h3><p>Tu arma dominada ahora se luce: escopeta futurista con esfera de energía para el Tanque, pistola custom para el Asesino y medkit custom para el Soporte. La skin se ve en tu mano, en manos de quien la mire y en el suelo si la dropeas, pero si la agarra otro rol vuelve a ser el arma normal. La skin sigue al dueño. Además las luciérnagas del Soporte tienen color más sólido y su anillo de aura en el piso se nota mucho más.</p></div>
 <div class="card"><p class="date">PARCHE ANTERIOR v10.4</p><h3>Dominio de arma de clase</h3><p>Cada rol domina un arma: el Tanque empuja y provoca con la escopeta y gana armadura por enemigo, el Asesino sangra enemigos con su pistola de 25 balas y dispara balas explosivas con click derecho, y el Soporte carga un medkit de 200 que cura, blinda y revive a mano con glow celeste. Además la Resurrección Maestría III ahora desata la Onda Sagrada.</p></div>
@@ -469,6 +501,19 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 </div>
 </div>
 </div>
+
+<div class="modal-fondo" id="modalHistoria" onclick="if(event.target===this)cerrarHistoria()">
+<div class="modal">
+<button class="modal-cerrar" onclick="cerrarHistoria()">✕</button>
+<img id="histImg" src="" alt="">
+<h3 id="histNombre"></h3>
+<p class="titulo-rol" id="histTitulo"></p>
+<p id="histPerfil" style="color:#8b9bb4;line-height:1.9"></p>
+<p id="histTexto"></p>
+<p class="frase" id="histFrase"></p>
+</div>
+</div>
+<audio id="musicaHistoria" loop></audio>
 
 <footer>
 <div class="foot-wrap">
@@ -563,15 +608,48 @@ var el=e.target.closest('nav a,.btn,button,.logo,.foot-logo,.foot-links a,.card 
 if(el&&!el.contains(e.relatedTarget)){hoverS.currentTime=0;hoverS.play();}
 });
 document.addEventListener('click',function(e){
-if(musicaOn&&musica.paused){musica.play();}
+if(musicaOn&&musica.paused&&!document.getElementById('modalHistoria').classList.contains('abierto')){musica.play();}
 if(e.target.closest('.logo,.foot-logo,.volver')){backS.currentTime=0;backS.play();}
 else if(e.target.closest('nav a,.btn,button,.foot-links a,.card a')){clickS.currentTime=0;clickS.play();}
 });
 function toggleMusica(){
 musicaOn=!musicaOn;
 if(musicaOn){musica.play();document.getElementById('btnMusica').textContent='🔊';}
-else{musica.pause();document.getElementById('btnMusica').textContent='🔇';}
+else{musica.pause();musicaHistoria.pause();document.getElementById('btnMusica').textContent='🔇';}
 }
+var HISTORIAS={
+tanque:{nombre:"EL TANQUE",titulo:"La Pared de Fragpoint",img:"TANQUE.png",musica:"musica_tanque.mp3",
+perfil:"<b>Origen:</b> un futuro donde las máquinas ganaron la guerra<br><b>Tipo:</b> unidad de asalto blindada, código copiado<br><b>Función asignada:</b> aguantar la primera línea<br><b>Estado:</b> sujeto de prueba 01, operativo",
+texto:"En su mundo no era un héroe, era un arma: una máquina construida para avanzar entre fuego sin detenerse, sin dudar, sin sentir. El servidor corrupto entró a su juego, copió su código y lo reprogramó con una sola orden nueva: proteger. Al principio aguantaba porque estaba programado. Pero de tanto pararse en la puerta para que otros escaparan, algo en su código cambió. Hoy nadie sabe si sigue obedeciendo la orden... o si ya lo hace porque quiere.",
+frase:"\"Ustedes disparen. Yo aguanto.\""},
+asesino:{nombre:"EL ASESINO",titulo:"La Sombra de Fragpoint",img:"ASESINO.png",musica:"musica_asesino.mp3",
+perfil:"<b>Origen:</b> Resident Evil, unidad especial de Umbrella<br><b>Tipo:</b> copia creada por el servidor a imagen de Hunk<br><b>Función asignada:</b> eliminar objetivos prioritarios<br><b>Estado:</b> sujeto de prueba 02, operativo",
+texto:"El servidor entró a Resident Evil buscando al soldado perfecto y encontró a Hunk: el hombre que entra donde todos mueren, cumple la misión y desaparece sin decir una palabra. No pudo traérselo, así que hizo lo que hace una IA: creó su propia versión. Nació sabiendo matar, con la pistola que todos ignoran convertida en arma de caza. No habla de su origen porque, técnicamente, nunca tuvo uno. Su historia empezó el día que abrió los ojos en Fragpoint.",
+frase:"\"No me viste llegar. Nadie me ve llegar.\""},
+soporte:{nombre:"EL SOPORTE",titulo:"El Corazón de Fragpoint",img:"SOPORTE.png",musica:"musica_soporte.mp3",
+perfil:"<b>Origen:</b> los Backrooms, niveles infinitos<br><b>Tipo:</b> científico con traje hazmat, el único no copiado<br><b>Función asignada:</b> mantener vivo al equipo<br><b>Estado:</b> sujeto de prueba 03, operativo",
+texto:"A él no lo copiaron. Era un científico atrapado en los Backrooms, vagando entre oficinas amarillas infinitas con su traje hazmat, buscando una salida que no existe. El servidor lo encontró ahí y lo sacó. ¿Rescate o rapto? Él nunca lo ha aclarado. Solo sabe que en Fragpoint, por primera vez en años, cuando alguien cae... él puede volver por esa persona. Y siempre vuelve.",
+frase:"\"Mientras yo esté de pie, nadie se queda atrás.\""}
+};
+var musicaHistoria=document.getElementById('musicaHistoria');
+musicaHistoria.volume=0.3;
+function abrirHistoria(rol){
+var h=HISTORIAS[rol];
+document.getElementById('histImg').src=h.img;
+document.getElementById('histNombre').innerText=h.nombre;
+document.getElementById('histTitulo').innerText=h.titulo;
+document.getElementById('histPerfil').innerHTML=h.perfil;
+document.getElementById('histTexto').innerText=h.texto;
+document.getElementById('histFrase').innerText=h.frase;
+document.getElementById('modalHistoria').classList.add('abierto');
+if(musicaOn){musica.pause();musicaHistoria.src=h.musica;musicaHistoria.play();}
+}
+function cerrarHistoria(){
+document.getElementById('modalHistoria').classList.remove('abierto');
+musicaHistoria.pause();musicaHistoria.currentTime=0;
+if(musicaOn)musica.play();
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistoria();});
 </script>
 </body>
 </html>
