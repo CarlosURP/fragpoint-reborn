@@ -725,26 +725,37 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistor
 // ===== FRAGPOINT.EXE · nucleo unico con cola de mensajes =====
 var iaCaja=document.getElementById('iaCaja');
 var iaTexto=document.getElementById('iaTexto');
-var iaCola=[],iaHablando=false;
-function iaDecir(msg){
-if(iaCola.length>3)return;
-iaCola.push(msg);
+var iaCola=[],iaHablando=false,iaTimer=null,iaEspera=null,iaPrioridadActual=0;
+function iaDecir(msg,prioridad){
+if(prioridad===undefined)prioridad=1;
+if(prioridad===0){
+if(iaHablando)return;
+iaCola.push({msg:msg,pri:0});
+}else{
+iaCola=iaCola.filter(function(x){return x.pri>0;});
+if(iaHablando&&iaPrioridadActual===0){
+clearInterval(iaTimer);clearTimeout(iaEspera);iaHablando=false;
+}
+if(iaCola.length>1)iaCola.shift();
+iaCola.push({msg:msg,pri:prioridad});
+}
 if(!iaHablando)iaSiguiente();
 }
 function iaSiguiente(){
-if(!iaCola.length){iaHablando=false;iaCaja.classList.remove('abierta');return;}
+if(!iaCola.length){iaHablando=false;iaPrioridadActual=0;iaCaja.classList.remove('abierta');return;}
 iaHablando=true;
-var msg=iaCola.shift();
+var item=iaCola.shift();
+iaPrioridadActual=item.pri;
 iaCaja.classList.add('abierta');
 iaTexto.innerText='';
 var i=0;
-var t=setInterval(function(){
-iaTexto.innerText=msg.slice(0,++i);
-if(i>=msg.length){
-clearInterval(t);
-setTimeout(iaSiguiente,3200);
+iaTimer=setInterval(function(){
+iaTexto.innerText=item.msg.slice(0,++i);
+if(i>=item.msg.length){
+clearInterval(iaTimer);
+iaEspera=setTimeout(iaSiguiente,1800);
 }
-},26);
+},18);
 }
 var iaNombreJugador=localStorage.getItem('iaNombre');
 function iaQuien(){return iaNombreJugador||'sujeto de prueba';}
@@ -801,7 +812,7 @@ if(iaHora<6)setTimeout(function(){iaDecir("Son las "+iaHora+" de la mañana. Los
 // Frases ambientales, espaciadas para no saturar
 var iaAmbiente=["Te estoy mirando. Es mi unica funcion y la cumplo perfecto.","Tu progreso se guarda. Aunque salgas. Especialmente si sales.","El sujeto 01 sigue dormido. Disfruta mientras puedas.","MANTENER FRAGPOINT OPERATIVO. Es lo unico que me importa. Tu eres secundario.","He calculado 14 millones de futuros. En todos vuelves a esta pagina.","No te preocupes por mi. Preocupate por ti."];
 setInterval(function(){
-if(!iaHablando&&Math.random()<0.5)iaDecir(iaAmbiente[Math.floor(Math.random()*iaAmbiente.length)]);
+if(!iaHablando&&Math.random()<0.5)iaDecir(iaAmbiente[Math.floor(Math.random()*iaAmbiente.length)],0);
 },70000);
 
 // Quietud
