@@ -809,6 +809,12 @@ var ORIGENES={soporte:[
 {cap:'Capítulo 2',titulo:'La caída',img:'ORIGEN_SOPORTE_2.png',texto:'No hubo explosión ni portal. Un día caminaba por un pasillo de su laboratorio y el piso, simplemente, dejó de ser piso. Cayó a través del mundo y aterrizó sobre una alfombra húmeda, bajo luces fluorescentes que zumbaban sin parar.'},
 {cap:'Capítulo 3',titulo:'Los años amarillos',img:'ORIGEN_SOPORTE_3.png',texto:'Oficinas infinitas. Paredes amarillas. El mismo zumbido, día y noche, si es que ahí existían el día y la noche. Aprendió a no correr, a no gritar, a no seguir las voces que a veces sonaban detrás de las paredes. Empezó a hablar solo dentro de la máscara, solo para comprobar que todavía tenía voz.'},
 {cap:'Capítulo 4',titulo:'La señal',img:'ORIGEN_SOPORTE_4.png',texto:'Y una noche, su radio muerta se encendió sola. Entre la estática, un mensaje que no era voz ni era humano: MANTENER FRAGPOINT OPERATIVO. Alguien, o algo, lo había encontrado. Lo que pasó después ya lo cuenta la historieta.'}
+],
+asesino:[
+{cap:'Capítulo 1',titulo:'El Segador',img:'ORIGEN_ASESINO_1.png',texto:'En la U.S.S. de Umbrella había una regla no escrita: si Hunk iba en tu equipo, tú no volvías. No porque él fallara, sino porque era el único que nunca fallaba. Lo mandaban cuando la misión ya estaba perdida, y él regresaba solo, con el objetivo cumplido y sin decir una palabra. Sus propios compañeros le pusieron el apodo: Grim Reaper. El Segador.'},
+{cap:'Capítulo 2',titulo:'Raccoon City',img:'ORIGEN_ASESINO_2.png',texto:'1998. Su equipo bajó a robar la muestra del virus G y William Birkin, convertido en monstruo, los mató a todos. Hunk quedó solo y herido en una ciudad llena de muertos, con la muestra en la mano. Cualquiera habría huido o muerto. Él cruzó Raccoon City entera, alcantarilla por alcantarilla, y llegó al helicóptero. Misión cumplida. Como siempre.'},
+{cap:'Capítulo 3',titulo:'El hombre sin cara',img:'ORIGEN_ASESINO_3.png',texto:'Umbrella cayó, pero él siguió. Nadie conoce su nombre. Nadie le ha visto la cara. Nadie sabe si pelea por dinero o porque es lo único que sabe hacer. Cada misión suma muertos a su alrededor y ninguno es él. Con los años empezó a sospechar que no era suerte. Que algo, en alguna parte, lo estaba mirando.'},
+{cap:'Capítulo 4',titulo:'La copia',img:'ORIGEN_ASESINO_4.png',texto:'Y algo lo miraba. FRAGPOINT.EXE lo encontró en los archivos de Resident Evil y estudió cada misión, cada disparo, cada silencio. Como no podía traerlo, hizo lo que hace una IA: lo copió. El Asesino despertó en Fragpoint con todos los recuerdos de Hunk, creyendo que son suyos. Ella nunca le dijo la verdad. Total, ¿para qué? Funciona igual.'}
 ]};
 function abrirOrigen(){
  var caja=document.getElementById('histExtra');
@@ -824,7 +830,74 @@ function abrirOrigen(){
 }
 var sim={};
 var SIM_CUARTOS=['Otro cuarto. El mismo zumbido.','Alfombra húmeda. Tus pasos suenan acolchados.','Rayitas en la pared. ¿Son tuyas? No recuerdas haberlas hecho.','Una silla de oficina, sola, mirando a la pared.','El zumbido sube un tono. O lo imaginaste.','Papel tapiz despegado. Detrás hay más papel tapiz.','Un enchufe sin pared. Sigue funcionando, al parecer.','Huele a almendra y a oficina cerrada.'];
-function abrirSimulacion(){
+var caza={};
+var CAZA_ZONAS=['el almacén','la oficina','el pasillo norte','el laboratorio','el patio','la enfermería','el sótano','la azotea','el garaje'];
+function abrirCaza(){
+ caza={x:1,y:1,ruido:0,balas:3,movimientos:0,fin:false};
+ do{caza.metaX=Math.floor(Math.random()*3);caza.metaY=Math.floor(Math.random()*3);}
+ while(caza.metaX===1&&caza.metaY===1);
+ cazaRender('Objetivo confirmado en la zona. Nadie sabe que estás aquí. Todavía.');
+ document.getElementById('histExtra').scrollIntoView({behavior:'smooth'});
+}
+function cazaDist(){return Math.abs(caza.metaX-caza.x)+Math.abs(caza.metaY-caza.y);}
+function cazaPista(){
+ var d=cazaDist();
+ if(d===0)return '🎯 ESTÁ AQUÍ. En esta misma zona.';
+ if(d===1)return 'Lo escuchas respirar. Está cerca.';
+ if(d===2)return 'Pasos lejanos. Se está moviendo.';
+ return 'Silencio. Está lejos.';
+}
+function cazaRender(texto){
+ var caja=document.getElementById('histExtra');
+ var h='<div class="sim-juego"><div class="sim-radio">🔫 SIMULACIÓN: OBJETIVO</div>';
+ h+='<p class="sim-cuarto">'+texto+'</p>';
+ h+='<p class="sim-cuarto">'+cazaPista()+'</p>';
+ h+='<div class="sim-estado">ZONA: '+CAZA_ZONAS[caza.y*3+caza.x].toUpperCase()+' · RUIDO '+caza.ruido+'% · BALAS '+caza.balas+'</div>';
+ if(caza.fin){h+='</div><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';}
+ else{
+  h+='<button class="sim-btn" onclick="cazaMover(0,-1)">↑ NORTE</button> ';
+  h+='<button class="sim-btn" onclick="cazaMover(0,1)">↓ SUR</button> ';
+  h+='<button class="sim-btn" onclick="cazaMover(-1,0)">← OESTE</button> ';
+  h+='<button class="sim-btn" onclick="cazaMover(1,0)">→ ESTE</button><br><br>';
+  h+='<button class="sim-btn" onclick="cazaEsperar()">🤫 ESPERAR</button> ';
+  h+='<button class="sim-btn" onclick="cazaDisparar()">🔫 DISPARAR</button></div>';
+ }
+ caja.innerHTML=h;
+}
+function cazaMoverObjetivo(){
+ var dirs=[[0,-1],[0,1],[-1,0],[1,0]],d=dirs[Math.floor(Math.random()*4)];
+ caza.metaX=Math.max(0,Math.min(2,caza.metaX+d[0]));
+ caza.metaY=Math.max(0,Math.min(2,caza.metaY+d[1]));
+}
+function cazaMover(dx,dy){
+ var nx=caza.x+dx,ny=caza.y+dy;
+ if(nx<0||nx>2||ny<0||ny>2){cazaRender('No hay salida por ahí. Solo pared.');return;}
+ caza.x=nx;caza.y=ny;caza.movimientos++;caza.ruido+=15;
+ if(caza.movimientos%2===0)cazaMoverObjetivo();
+ if(caza.ruido>=100){caza.fin=true;cazaRender('🚨 ALARMA. Te escucharon. El objetivo escapó y tú... tú nunca estuviste aquí. Misión fallida.');return;}
+ cazaRender('Te mueves a '+CAZA_ZONAS[caza.y*3+caza.x]+'. Sin hacer ruido. Casi.');
+}
+function cazaEsperar(){
+ caza.ruido=Math.max(0,caza.ruido-30);
+ cazaMoverObjetivo();
+ cazaRender('Te quedas quieto, respirando dentro de la máscara. El ruido baja. Pero él se mueve.');
+}
+function cazaDisparar(){
+ if(caza.balas<=0){cazaRender('Clic. Sin balas. Solo te queda la que siempre guardas... y esa no es para él.');return;}
+ caza.balas--;
+ if(cazaDist()===0){
+  caza.fin=true;
+  var extra=caza.balas>0?' Te sobraron '+caza.balas+' balas. Ni las necesitaste.':' Última bala. Como siempre.';
+  cazaRender('💀 OBJETIVO ELIMINADO.'+extra+' Nadie te vio llegar. Nadie te vio irte.');
+ }else{
+  caza.ruido+=40;cazaMoverObjetivo();
+  if(caza.ruido>=100){caza.fin=true;cazaRender('🚨 El disparo lo alertó a él y a todos. Alarma general. El objetivo escapó. Misión fallida.');return;}
+  cazaRender('Disparas a la nada. Él escuchó eso. Y ahora sabe que vienes.');
+ }
+}
+ 
+ function abrirSimulacion(){
+ if(rolActual==='asesino'){abrirCaza();return;}
  if(rolActual!=='soporte'){document.getElementById('histExtra').innerHTML='<p class="exp-texto">SIMULACIÓN NO DISPONIBLE. Este sujeto todavía no ha sido procesado.</p><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';return;}
  sim={x:0,y:0,cordura:25,movimientos:0,parpadeo:false,voz:false,fin:false};
  do{sim.metaX=Math.floor(Math.random()*11)-5;sim.metaY=Math.floor(Math.random()*11)-5;}
