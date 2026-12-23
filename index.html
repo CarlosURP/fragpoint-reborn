@@ -752,10 +752,12 @@ hoverS.volume=0.4;
 backS.volume=0.6;
 var musicaOn=true;
 document.addEventListener('mouseover',function(e){
+if(e.target.closest && e.target.closest('.sim-juego'))return;
 var el=e.target.closest('nav a,.btn,button,.logo,.foot-logo,.foot-links a,.card a');
 if(el&&!el.contains(e.relatedTarget)){hoverS.currentTime=0;hoverS.play().catch(function(){});}
 });
 document.addEventListener('click',function(e){
+if(e.target.closest && e.target.closest('.sim-juego'))return;
 if(musicaOn&&musica.paused&&!document.getElementById('modalHistoria').classList.contains('abierto')){musica.play().catch(function(){});}
 if(e.target.closest('.logo,.foot-logo,.volver')){backS.currentTime=0;backS.play().catch(function(){});}
 else if(e.target.closest('nav a,.btn,button,.foot-links a,.card a')){clickS.currentTime=0;clickS.play().catch(function(){});}
@@ -782,6 +784,8 @@ frase:"\"Mientras yo esté de pie, nadie se queda atrás.\""}
 var musicaHistoria=document.getElementById('musicaHistoria');
 musicaHistoria.volume=0.3;
 function abrirHistoria(rol){
+rolActual=rol;
+document.getElementById('histExtra').innerHTML='';
 var h=HISTORIAS[rol];
 document.getElementById('histImg').src=h.img;
 document.getElementById('histNombre').innerText=h.nombre;
@@ -793,6 +797,7 @@ document.getElementById('modalHistoria').classList.add('abierto');
 if(musicaOn){musica.pause();musicaHistoria.src=h.musica;musicaHistoria.play().catch(function(){});}
 }
 function cerrarHistoria(){
+simAudioParar();
 document.getElementById('modalHistoria').classList.remove('abierto');
 musicaHistoria.pause();musicaHistoria.currentTime=0;
 if(musicaOn)musica.play().catch(function(){});
@@ -824,6 +829,7 @@ function abrirSimulacion(){
  sim={x:0,y:0,cordura:25,movimientos:0,parpadeo:false,voz:false,fin:false};
  do{sim.metaX=Math.floor(Math.random()*11)-5;sim.metaY=Math.floor(Math.random()*11)-5;}
  while(Math.abs(sim.metaX)+Math.abs(sim.metaY)<4||Math.abs(sim.metaX)+Math.abs(sim.metaY)>7);
+ simAudioIniciar();
  simRender('Despiertas de pie. No recuerdas haberte dormido. Tu radio, muerta hace años, hace un ruido.');
 }
 function simDist(){return Math.abs(sim.metaX-sim.x)+Math.abs(sim.metaY-sim.y);}
@@ -833,6 +839,7 @@ function simSenal(){
  return s;
 }
 function simRender(texto){
+ simAudioSenal();
  var caja=document.getElementById('histExtra');
  var h='<div class="sim-juego"><div class="sim-radio">📻 RADIO · SEÑAL</div><div class="sim-senal">'+simSenal()+'</div>';
  h+='<p class="sim-cuarto">'+texto+'</p>';
@@ -856,13 +863,13 @@ function simRender(texto){
  caja.scrollIntoView({behavior:'smooth'});
 }
 function simMover(dx,dy){
+ simPaso();
  sim.x+=dx;sim.y+=dy;sim.movimientos++;sim.cordura--;
  if(simDist()===0){simPuerta();return;}
  if(sim.cordura<=0){simRendirse();return;}
  var r=Math.random();
- if(r<0.18){sim.parpadeo=true;simRender('Entras a otro cuarto y las luces empiezan a parpadear. Algo se mueve en el borde de tu visión.');}
- else if(r<0.33){sim.voz=true;simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);}
- else{simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);}
+ if(r<0.18){sim.parpadeo=true;simParpadeoSonido();simRender('Entras a otro cuarto y las luces empiezan a parpadear. Algo se mueve en el borde de tu visión.');}
+ else if(r<0.33){sim.voz=true;simSusurro();simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);}
 }
 function simEsperar(){sim.parpadeo=false;simRender('Te quedas quieto, conteniendo la respiración dentro de la máscara. El parpadeo pasa. Sigues vivo.');}
 function simVoz(seguir){
@@ -878,6 +885,8 @@ function simRendirse(){
 }
 function simPuerta(){
  sim.fin=true;
+ simAudioSenal();
+ simRadioBeep();
  var caja=document.getElementById('histExtra');
  caja.innerHTML='<div class="sim-juego"><div class="sim-radio">📻 RADIO · SEÑAL MÁXIMA</div><div class="sim-senal">▆▆▆▆▆</div>'
  +'<p class="sim-cuarto">La señal es ensordecedora. Y ahí, en una pared que jurarías que antes era lisa, hay una puerta.<br><br>La radio habla. No es una voz. Es un mensaje:<br><b style="color:#ff5555">"TE ENCONTRÉ. ¿QUIERES SALIR?"</b></p>'
@@ -885,6 +894,7 @@ function simPuerta(){
  caja.scrollIntoView({behavior:'smooth'});
 }
 function simFinal(acepto){
+ simAudioParar();
  var caja=document.getElementById('histExtra');
  var texto=acepto
  ?'Abres la puerta y la luz te ciega. Cuando vuelves a ver, estás en un mapa vacío, junto a una máquina de dos metros y un soldado de negro que no parpadea.<br><br>Te rescataron. ¿Cierto?'
@@ -897,7 +907,92 @@ function simFinal(acepto){
  +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
  caja.scrollIntoView({behavior:'smooth'});
 }
-function cerrarExtra(){document.getElementById('histExtra').innerHTML='';}
+var simAC=null,simNodos={};
+function simAudioIniciar(){
+ simAudioParar();
+ musicaHistoria.pause();
+ simAC=new (window.AudioContext||window.webkitAudioContext)();
+ var master=simAC.createGain();master.gain.value=0.9;master.connect(simAC.destination);
+ simNodos.master=master;
+ var hum=simAC.createOscillator();hum.type='sawtooth';hum.frequency.value=120;
+ var humFiltro=simAC.createBiquadFilter();humFiltro.type='lowpass';humFiltro.frequency.value=420;
+ var humGain=simAC.createGain();humGain.gain.value=0.014;
+ hum.connect(humFiltro);humFiltro.connect(humGain);humGain.connect(master);hum.start();
+ var hum2=simAC.createOscillator();hum2.type='sine';hum2.frequency.value=240;
+ var hum2Gain=simAC.createGain();hum2Gain.gain.value=0.006;
+ hum2.connect(hum2Gain);hum2Gain.connect(master);hum2.start();
+ var buffer=simAC.createBuffer(1,simAC.sampleRate*2,simAC.sampleRate);
+ var datos=buffer.getChannelData(0);
+ for(var i=0;i<datos.length;i++)datos[i]=Math.random()*2-1;
+ simNodos.buffer=buffer;
+ var estatica=simAC.createBufferSource();estatica.buffer=buffer;estatica.loop=true;
+ var estFiltro=simAC.createBiquadFilter();estFiltro.type='bandpass';estFiltro.frequency.value=1800;estFiltro.Q.value=0.6;
+ var estGain=simAC.createGain();estGain.gain.value=0.004;
+ estatica.connect(estFiltro);estFiltro.connect(estGain);estGain.connect(master);estatica.start();
+ simNodos.estaticaGain=estGain;
+ var droneGain=simAC.createGain();droneGain.gain.value=0.0;
+ droneGain.gain.linearRampToValueAtTime(0.022,simAC.currentTime+4);
+ var droneFiltro=simAC.createBiquadFilter();droneFiltro.type='lowpass';droneFiltro.frequency.value=300;
+ droneFiltro.connect(droneGain);droneGain.connect(master);
+ [73.42,110,146.83,174.61].forEach(function(f){
+  var o=simAC.createOscillator();o.type='sine';o.frequency.value=f;
+  o.detune.value=Math.random()*8-4;o.connect(droneFiltro);o.start();
+ });
+ var lfo=simAC.createOscillator();lfo.frequency.value=0.07;
+ var lfoGain=simAC.createGain();lfoGain.gain.value=120;
+ lfo.connect(lfoGain);lfoGain.connect(droneFiltro.frequency);lfo.start();
+}
+function simAudioSenal(){
+ if(!simAC||!simNodos.estaticaGain)return;
+ var d=simDist();
+ var vol=d===0?0.05:d===1?0.034:d===2?0.022:d<=4?0.012:0.004;
+ simNodos.estaticaGain.gain.linearRampToValueAtTime(vol,simAC.currentTime+0.4);
+}
+function simPaso(){
+ if(!simAC)return;
+ var fuente=simAC.createBufferSource();fuente.buffer=simNodos.buffer;
+ var filtro=simAC.createBiquadFilter();filtro.type='lowpass';filtro.frequency.value=280;
+ var g=simAC.createGain();var t=simAC.currentTime;
+ g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.22);
+ fuente.connect(filtro);filtro.connect(g);g.connect(simNodos.master);
+ fuente.start(t,Math.random());fuente.stop(t+0.25);
+}
+function simParpadeoSonido(){
+ if(!simAC)return;
+ for(var i=0;i<5;i++){
+  var o=simAC.createOscillator();o.type='square';o.frequency.value=58;
+  var g=simAC.createGain();var t=simAC.currentTime+i*0.16;
+  g.gain.setValueAtTime(0.03,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.09);
+  o.connect(g);g.connect(simNodos.master);o.start(t);o.stop(t+0.1);
+ }
+}
+function simSusurro(){
+ if(!simAC)return;
+ var fuente=simAC.createBufferSource();fuente.buffer=simNodos.buffer;fuente.loop=true;
+ var filtro=simAC.createBiquadFilter();filtro.type='bandpass';filtro.Q.value=6;
+ var t=simAC.currentTime;
+ filtro.frequency.setValueAtTime(500,t);
+ filtro.frequency.linearRampToValueAtTime(950,t+0.7);
+ filtro.frequency.linearRampToValueAtTime(420,t+1.5);
+ var g=simAC.createGain();
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.05,t+0.4);
+ g.gain.linearRampToValueAtTime(0.015,t+0.9);g.gain.linearRampToValueAtTime(0,t+1.6);
+ fuente.connect(filtro);filtro.connect(g);g.connect(simNodos.master);
+ fuente.start(t);fuente.stop(t+1.7);
+}
+function simRadioBeep(){
+ if(!simAC)return;
+ [0,0.35].forEach(function(espera){
+  var o=simAC.createOscillator();o.type='sine';o.frequency.value=880;
+  var g=simAC.createGain();var t=simAC.currentTime+espera;
+  g.gain.setValueAtTime(0.05,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);
+  o.connect(g);g.connect(simNodos.master);o.start(t);o.stop(t+0.2);
+ });
+}
+function simAudioParar(){
+ if(simAC){simAC.close();simAC=null;simNodos={};}
+}
+function cerrarExtra(){simAudioParar();document.getElementById('histExtra').innerHTML='';}
 </script>
 <div id="iaVigia">
 <div id="iaCaja">
