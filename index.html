@@ -641,6 +641,7 @@ footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:upperca
 <div class="hist-botones">
 <button class="btn-expediente" onclick="abrirOrigen()">📂 EXPEDIENTE: ORIGEN</button>
 <button class="btn-simulacion" onclick="abrirSimulacion()">▶ ENTRAR A LA SIMULACIÓN</button>
+<button class="exp-btn" onclick="abrirVideoRol()">▶ REGISTRO EN VIDEO</button>
 </div>
 <div id="histExtra"></div>
 </div>
@@ -963,7 +964,28 @@ function cazaDisparar(){
  }
 }
  
- function abrirSimulacion(){
+var VIDEOS_ROL={
+ soporte:'L-YkJL5hx2E',
+ asesino:''
+};
+function abrirVideoRol(){
+ var id=VIDEOS_ROL[rolActual];
+ var caja=document.getElementById('histExtra');
+ if(!id){
+  caja.innerHTML='<p class="exp-texto">SIN REGISTRO EN VIDEO. Este sujeto todavía no ha sido grabado.</p><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+  return;
+ }
+ musicaHistoria.pause();
+ caja.innerHTML='<div class="sim-juego"><div class="sim-radio">▶ REGISTRO EN VIDEO</div>'
+ +'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" style="width:100%;aspect-ratio:16/9;border:1px solid #333;background:#000;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+ +'</div><button class="exp-volver" onclick="cerrarVideo()">← Volver a la biografía</button>';
+ caja.scrollIntoView({behavior:'smooth'});
+}
+function cerrarVideo(){
+ cerrarExtra();
+ if(musicaOn)musicaHistoria.play().catch(function(){});
+}
+function abrirSimulacion(){
  if(rolActual==='asesino'){abrirCaza();return;}
  if(rolActual!=='soporte'){document.getElementById('histExtra').innerHTML='<p class="exp-texto">SIMULACIÓN NO DISPONIBLE. Este sujeto todavía no ha sido procesado.</p><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';return;}
  sim={x:0,y:0,cordura:25,movimientos:0,parpadeo:false,voz:false,fin:false};
