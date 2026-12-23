@@ -797,7 +797,8 @@ document.getElementById('modalHistoria').classList.add('abierto');
 if(musicaOn){musica.pause();musicaHistoria.src=h.musica;musicaHistoria.play().catch(function(){});}
 }
 function cerrarHistoria(){
-simAudioParar();
+ simAudioParar();
+ cazaAudioParar();
 document.getElementById('modalHistoria').classList.remove('abierto');
 musicaHistoria.pause();musicaHistoria.currentTime=0;
 if(musicaOn)musica.play().catch(function(){});
@@ -832,10 +833,70 @@ var sim={};
 var SIM_CUARTOS=['Otro cuarto. El mismo zumbido.','Alfombra húmeda. Tus pasos suenan acolchados.','Rayitas en la pared. ¿Son tuyas? No recuerdas haberlas hecho.','Una silla de oficina, sola, mirando a la pared.','El zumbido sube un tono. O lo imaginaste.','Papel tapiz despegado. Detrás hay más papel tapiz.','Un enchufe sin pared. Sigue funcionando, al parecer.','Huele a almendra y a oficina cerrada.'];
 var caza={};
 var CAZA_ZONAS=['el almacén','la oficina','el pasillo norte','el laboratorio','el patio','la enfermería','el sótano','la azotea','el garaje'];
+var cazaAC=null,cazaNodos={};
+function cazaAudioIniciar(){
+ cazaAudioParar();
+ try{
+  cazaAC=new (window.AudioContext||window.webkitAudioContext)();
+  var drone=cazaAC.createOscillator();drone.type='sine';drone.frequency.value=52;
+  var droneGain=cazaAC.createGain();droneGain.gain.value=0;
+  droneGain.gain.linearRampToValueAtTime(0.035,cazaAC.currentTime+3);
+  drone.connect(droneGain);droneGain.connect(cazaAC.destination);drone.start();
+  var buffer=cazaAC.createBuffer(1,cazaAC.sampleRate*2,cazaAC.sampleRate);
+  var data=buffer.getChannelData(0);
+  for(var i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  var viento=cazaAC.createBufferSource();viento.buffer=buffer;viento.loop=true;
+  var filtro=cazaAC.createBiquadFilter();filtro.type='lowpass';filtro.frequency.value=320;
+  var vientoGain=cazaAC.createGain();vientoGain.gain.value=0.018;
+  viento.connect(filtro);filtro.connect(vientoGain);vientoGain.connect(cazaAC.destination);viento.start();
+  cazaNodos={buffer:buffer};
+ }catch(e){}
+}
+function cazaAudioParar(){
+ if(cazaAC){cazaAC.close();cazaAC=null;cazaNodos={};}
+}
+function cazaSonido(tipo){
+ if(!cazaAC)return;
+ var t=cazaAC.currentTime;
+ if(tipo==='paso'||tipo==='disparo'||tipo==='respiro'){
+  var src=cazaAC.createBufferSource();src.buffer=cazaNodos.buffer;
+  var f=cazaAC.createBiquadFilter();f.type='lowpass';
+  f.frequency.value=tipo==='disparo'?2600:tipo==='paso'?420:900;
+  var g=cazaAC.createGain();
+  var vol=tipo==='disparo'?0.5:tipo==='paso'?0.12:0.05;
+  var dur=tipo==='disparo'?0.35:tipo==='paso'?0.14:0.7;
+  g.gain.setValueAtTime(vol,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  src.connect(f);f.connect(g);g.connect(cazaAC.destination);
+  src.start(t);src.stop(t+dur);
+ }
+ if(tipo==='alarma'){
+  for(var i=0;i<3;i++){
+   var o=cazaAC.createOscillator();o.type='square';o.frequency.value=880;
+   var og=cazaAC.createGain();og.gain.value=0.06;
+   o.connect(og);og.connect(cazaAC.destination);
+   o.start(t+i*0.35);o.stop(t+i*0.35+0.22);
+  }
+ }
+ if(tipo==='latido'){
+  var o2=cazaAC.createOscillator();o2.type='sine';o2.frequency.value=58;
+  var og2=cazaAC.createGain();
+  og2.gain.setValueAtTime(0.22,t);
+  og2.gain.exponentialRampToValueAtTime(0.001,t+0.18);
+  o2.connect(og2);og2.connect(cazaAC.destination);
+  o2.start(t);o2.stop(t+0.2);
+ }
+}
+function cazaSalir(){
+ cazaAudioParar();
+ if(musicaOn)musicaHistoria.play().catch(function(){});
+}
 function abrirCaza(){
  caza={x:1,y:1,ruido:0,balas:3,movimientos:0,fin:false};
  do{caza.metaX=Math.floor(Math.random()*3);caza.metaY=Math.floor(Math.random()*3);}
  while(caza.metaX===1&&caza.metaY===1);
+ musicaHistoria.pause();
+ cazaAudioIniciar();
  cazaRender('Objetivo confirmado en la zona. Nadie sabe que estás aquí. Todavía.');
  document.getElementById('histExtra').scrollIntoView({behavior:'smooth'});
 }
@@ -853,7 +914,7 @@ function cazaRender(texto){
  h+='<p class="sim-cuarto">'+texto+'</p>';
  h+='<p class="sim-cuarto">'+cazaPista()+'</p>';
  h+='<div class="sim-estado">ZONA: '+CAZA_ZONAS[caza.y*3+caza.x].toUpperCase()+' · RUIDO '+caza.ruido+'% · BALAS '+caza.balas+'</div>';
- if(caza.fin){h+='</div><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';}
+ if(caza.fin){h+='</div><button class="exp-volver" onclick="cazaSalir();cerrarExtra()">← Volver a la biografía</button>';}
  else{
   h+='<button class="sim-btn" onclick="cazaMover(0,-1)">↑ NORTE</button> ';
   h+='<button class="sim-btn" onclick="cazaMover(0,1)">↓ SUR</button> ';
@@ -873,25 +934,29 @@ function cazaMover(dx,dy){
  var nx=caza.x+dx,ny=caza.y+dy;
  if(nx<0||nx>2||ny<0||ny>2){cazaRender('No hay salida por ahí. Solo pared.');return;}
  caza.x=nx;caza.y=ny;caza.movimientos++;caza.ruido+=15;
+ cazaSonido('paso');
+ if(cazaDist()<=1)setTimeout(function(){cazaSonido('latido');},250);
  if(caza.movimientos%2===0)cazaMoverObjetivo();
  if(caza.ruido>=100){caza.fin=true;cazaRender('🚨 ALARMA. Te escucharon. El objetivo escapó y tú... tú nunca estuviste aquí. Misión fallida.');return;}
  cazaRender('Te mueves a '+CAZA_ZONAS[caza.y*3+caza.x]+'. Sin hacer ruido. Casi.');
 }
 function cazaEsperar(){
  caza.ruido=Math.max(0,caza.ruido-30);
+ cazaSonido('respiro');
  cazaMoverObjetivo();
- cazaRender('Te quedas quieto, respirando dentro de la máscara. El ruido baja. Pero él se mueve.');
+ cazaRender('Te quedas quieto, respirando dentro de la máscara. El ruido baja. Pero él se mueve.');f
 }
 function cazaDisparar(){
  if(caza.balas<=0){cazaRender('Clic. Sin balas. Solo te queda la que siempre guardas... y esa no es para él.');return;}
  caza.balas--;
+ cazaSonido('disparo');
  if(cazaDist()===0){
   caza.fin=true;
   var extra=caza.balas>0?' Te sobraron '+caza.balas+' balas. Ni las necesitaste.':' Última bala. Como siempre.';
   cazaRender('💀 OBJETIVO ELIMINADO.'+extra+' Nadie te vio llegar. Nadie te vio irte.');
  }else{
   caza.ruido+=40;cazaMoverObjetivo();
-  if(caza.ruido>=100){caza.fin=true;cazaRender('🚨 El disparo lo alertó a él y a todos. Alarma general. El objetivo escapó. Misión fallida.');return;}
+  if(caza.ruido>=100){caza.fin=true;cazaSonido('alarma');cazaRender('🚨 El disparo lo alertó a él y a todos. Alarma general. El objetivo escapó. Misión fallida.');return;}
   cazaRender('Disparas a la nada. Él escuchó eso. Y ahora sabe que vienes.');
  }
 }
