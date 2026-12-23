@@ -1460,25 +1460,23 @@ if(iaMute)speechSynthesis.cancel();
 speechSynthesis.getVoices();
 if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
 function iaElegirVoz(){
-var voces=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf('es')===0;});
+var voces=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf('en-GB')===0;});
+if(!voces.length)voces=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf('en')===0;});
 if(!voces.length)return null;
-var femeninas=['Dalia','Elvira','Sabina','Helena','Laura','Paulina','Monica','Mónica','Luciana','Camila','Sofia','Sofía','Paloma','Conchita','Ximena','Renata','Valentina'];
+var jarvis=['Ryan','George','Thomas','Arthur','Daniel','Brian'];
 var i,j;
-for(i=0;i<femeninas.length;i++){
+for(i=0;i<jarvis.length;i++){
 for(j=0;j<voces.length;j++){
-if(voces[j].name.indexOf(femeninas[i])>-1&&/natural|online/i.test(voces[j].name))return voces[j];
+if(voces[j].name.indexOf(jarvis[i])>-1&&/natural|online/i.test(voces[j].name))return voces[j];
 }
 }
+for(i=0;i<jarvis.length;i++){
 for(j=0;j<voces.length;j++){
-if(/natural|online/i.test(voces[j].name))return voces[j];
-}
-for(i=0;i<femeninas.length;i++){
-for(j=0;j<voces.length;j++){
-if(voces[j].name.indexOf(femeninas[i])>-1)return voces[j];
+if(voces[j].name.indexOf(jarvis[i])>-1)return voces[j];
 }
 }
 for(j=0;j<voces.length;j++){
-if(voces[j].name.indexOf('Google')>-1)return voces[j];
+if(/male/i.test(voces[j].name))return voces[j];
 }
 return voces[0];
 }
@@ -1492,9 +1490,9 @@ var idx=0;
 function decirFrase(){
 if(idx>=frases.length){iaVozHablando=false;iaEscuchar();return;}
 var v=new SpeechSynthesisUtterance(frases[idx++].trim());
-v.lang='es-ES';
-v.pitch=0.85+Math.random()*0.05;
-v.rate=0.95;
+v.lang='en-GB';
+v.pitch=0.7;
+v.rate=0.92;
 v.volume=1;
 if(voz)v.voice=voz;
 window.iaUtterance=v;
