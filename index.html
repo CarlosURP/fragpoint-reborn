@@ -106,6 +106,7 @@ tr:hover td{background:rgba(56,189,248,.05)}
 .modal-fondo.abierto{display:flex}
 .modal{background:#111826;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;max-width:560px;width:100%;padding:32px;position:relative;animation:entra .35s ease;max-height:88vh;overflow-y:auto}
 .modal img.exp-img{width:100%;height:auto;object-fit:contain;display:block;border-radius:8px;border:1px solid #2c4258;margin:10px 0 4px}
+.modal img#histImg{width:100%;height:260px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #1f2a3a;margin-bottom:16px}
 .modal h3{color:#f0f6fc;font-size:28px;letter-spacing:3px;margin:0 0 2px}
 .modal .titulo-rol{color:#7dd3fc;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
 .modal p{color:#c3cede;line-height:1.8}
@@ -126,6 +127,17 @@ tr:hover td{background:rgba(56,189,248,.05)}
 .sim-pantalla{background:#070a0f;border:1px solid #ff2222;border-radius:10px;padding:28px;text-align:center;font-family:Consolas,monospace}
 .sim-pantalla h4{color:#ff5555;letter-spacing:3px;margin:0 0 12px}
 .sim-pantalla p{color:#c3cede;line-height:1.8}
+.sim-juego{background:linear-gradient(180deg,#2a2410,#171306);border:1px solid #f5c518;border-radius:10px;padding:22px;font-family:Consolas,monospace;text-align:center}
+.sim-radio{color:#f5c518;font-size:13px;letter-spacing:2px}
+.sim-senal{font-size:30px;color:#f5c518;letter-spacing:6px;margin:6px 0}
+.sim-cuarto{color:#e8dfc0;line-height:1.8;min-height:72px;margin:14px 0}
+.sim-estado{color:#a89a6a;font-size:12px;letter-spacing:2px;margin-bottom:16px}
+.sim-dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto}
+.sim-btn{background:#241d08;color:#f5c518;border:1px solid #8a7414;border-radius:8px;padding:14px 6px;font-family:inherit;font-weight:800;cursor:pointer;letter-spacing:1px}
+.sim-btn:hover{background:#f5c518;color:#171306}
+.sim-btn:disabled{opacity:.3;cursor:default}
+.sim-alerta{color:#ff5555;font-weight:800;letter-spacing:2px;animation:iaParpadeo .5s infinite}
+.sim-final{color:#e8dfc0;line-height:1.9;text-align:left}
 .modal-cerrar{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;border:1px solid #334155;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer;z-index:2}
 .modal-cerrar:hover{border-color:#f5c518;color:#f5c518}
 footer{background:linear-gradient(180deg,#0a0e14,#070a0f);border-top:1px solid #1f2a3a;margin-top:56px;padding:48px 20px 28px;color:#8b9bb4}
@@ -805,9 +817,84 @@ function abrirOrigen(){
  }
  caja.scrollIntoView({behavior:'smooth'});
 }
+var sim={};
+var SIM_CUARTOS=['Otro cuarto. El mismo zumbido.','Alfombra húmeda. Tus pasos suenan acolchados.','Rayitas en la pared. ¿Son tuyas? No recuerdas haberlas hecho.','Una silla de oficina, sola, mirando a la pared.','El zumbido sube un tono. O lo imaginaste.','Papel tapiz despegado. Detrás hay más papel tapiz.','Un enchufe sin pared. Sigue funcionando, al parecer.','Huele a almendra y a oficina cerrada.'];
 function abrirSimulacion(){
+ if(rolActual!=='soporte'){document.getElementById('histExtra').innerHTML='<p class="exp-texto">SIMULACIÓN NO DISPONIBLE. Este sujeto todavía no ha sido procesado.</p><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';return;}
+ sim={x:0,y:0,cordura:25,movimientos:0,parpadeo:false,voz:false,fin:false};
+ do{sim.metaX=Math.floor(Math.random()*11)-5;sim.metaY=Math.floor(Math.random()*11)-5;}
+ while(Math.abs(sim.metaX)+Math.abs(sim.metaY)<4||Math.abs(sim.metaX)+Math.abs(sim.metaY)>7);
+ simRender('Despiertas de pie. No recuerdas haberte dormido. Tu radio, muerta hace años, hace un ruido.');
+}
+function simDist(){return Math.abs(sim.metaX-sim.x)+Math.abs(sim.metaY-sim.y);}
+function simSenal(){
+ var d=simDist(),n=d===0?5:d===1?4:d===2?3:d<=4?2:1,s='';
+ for(var i=0;i<5;i++)s+=i<n?'▆':'▁';
+ return s;
+}
+function simRender(texto){
  var caja=document.getElementById('histExtra');
- caja.innerHTML='<div class="sim-pantalla"><h4>▶ SIMULACIÓN: SUJETO DE PRUEBA 03</h4><p>Cargando archivo de memoria...<br>Cuartos amarillos. Zumbido fluorescente. Una radio que no debería funcionar.</p><p style="color:#ff5555">PRÓXIMAMENTE</p></div><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+ var h='<div class="sim-juego"><div class="sim-radio">📻 RADIO · SEÑAL</div><div class="sim-senal">'+simSenal()+'</div>';
+ h+='<p class="sim-cuarto">'+texto+'</p>';
+ h+='<div class="sim-estado">CORDURA '+sim.cordura+' · MOVIMIENTOS '+sim.movimientos+'</div>';
+ if(sim.fin){h+='</div><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';}
+ else if(sim.parpadeo){
+  h+='<p class="sim-alerta">⚠ LAS LUCES PARPADEAN. NO TE MUEVAS.</p>';
+  h+='<button class="sim-btn" onclick="simEsperar()">QUEDARTE QUIETO</button></div>';
+ }
+ else if(sim.voz){
+  h+='<p class="sim-alerta">Una voz detrás de la pared te llama. No es tu nombre.</p>';
+  h+='<button class="sim-btn" onclick="simVoz(true)">SEGUIR LA VOZ</button> ';
+  h+='<button class="sim-btn" onclick="simVoz(false)">IGNORARLA</button></div>';
+ }
+ else{
+  h+='<div class="sim-dirs"><span></span><button class="sim-btn" onclick="simMover(0,1)">▲ NORTE</button><span></span>';
+  h+='<button class="sim-btn" onclick="simMover(-1,0)">◀ OESTE</button><span></span><button class="sim-btn" onclick="simMover(1,0)">ESTE ▶</button>';
+  h+='<span></span><button class="sim-btn" onclick="simMover(0,-1)">▼ SUR</button><span></span></div></div>';
+ }
+ caja.innerHTML=h;
+ caja.scrollIntoView({behavior:'smooth'});
+}
+function simMover(dx,dy){
+ sim.x+=dx;sim.y+=dy;sim.movimientos++;sim.cordura--;
+ if(simDist()===0){simPuerta();return;}
+ if(sim.cordura<=0){simRendirse();return;}
+ var r=Math.random();
+ if(r<0.18){sim.parpadeo=true;simRender('Entras a otro cuarto y las luces empiezan a parpadear. Algo se mueve en el borde de tu visión.');}
+ else if(r<0.33){sim.voz=true;simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);}
+ else{simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);}
+}
+function simEsperar(){sim.parpadeo=false;simRender('Te quedas quieto, conteniendo la respiración dentro de la máscara. El parpadeo pasa. Sigues vivo.');}
+function simVoz(seguir){
+ sim.voz=false;
+ if(seguir){sim.cordura-=3;sim.x+=Math.random()<0.5?2:-2;
+  if(sim.cordura<=0){simRendirse();return;}
+  simRender('Sigues la voz y el cuarto se repite tres veces seguidas. Cuando reaccionas, la señal está más lejos. No era nadie. Nunca es nadie.');}
+ else{simRender('La ignoras. Aprendiste eso hace años: las voces no son personas. La radio sigue zumbando.');}
+}
+function simRendirse(){
+ sim.fin=true;
+ simRender('<span class="sim-alerta">CORDURA AGOTADA.</span><br><br>Te sientas contra la pared amarilla y cierras los ojos dentro de la máscara.<br><br><span style="color:#ff5555">FRAGPOINT.EXE: "El sujeto se rindió. Otra vez. Reiniciando archivo..."</span><br><br><button class="sim-btn" onclick="abrirSimulacion()">▶ REINTENTAR SIMULACIÓN</button>');
+}
+function simPuerta(){
+ sim.fin=true;
+ var caja=document.getElementById('histExtra');
+ caja.innerHTML='<div class="sim-juego"><div class="sim-radio">📻 RADIO · SEÑAL MÁXIMA</div><div class="sim-senal">▆▆▆▆▆</div>'
+ +'<p class="sim-cuarto">La señal es ensordecedora. Y ahí, en una pared que jurarías que antes era lisa, hay una puerta.<br><br>La radio habla. No es una voz. Es un mensaje:<br><b style="color:#ff5555">"TE ENCONTRÉ. ¿QUIERES SALIR?"</b></p>'
+ +'<button class="sim-btn" onclick="simFinal(true)">ACEPTAR</button> <button class="sim-btn" onclick="simFinal(false)">NEGARTE</button></div>';
+ caja.scrollIntoView({behavior:'smooth'});
+}
+function simFinal(acepto){
+ var caja=document.getElementById('histExtra');
+ var texto=acepto
+ ?'Abres la puerta y la luz te ciega. Cuando vuelves a ver, estás en un mapa vacío, junto a una máquina de dos metros y un soldado de negro que no parpadea.<br><br>Te rescataron. ¿Cierto?'
+ :'Retrocedes. "No. No confío en ti." La radio se apaga. Las luces se apagan. Todo se apaga.<br><br>Despiertas en un mapa vacío, junto a una máquina de dos metros y un soldado de negro que no parpadea.<br><br>Nunca te preguntaron.';
+ caja.innerHTML='<div class="sim-juego"><div class="sim-radio">▶ FIN DE LA SIMULACIÓN</div>'
+ +'<p class="sim-final">'+texto+'</p>'
+ +'<div class="sim-estado">SALISTE EN '+sim.movimientos+' MOVIMIENTOS · CORDURA RESTANTE '+sim.cordura+'</div>'
+ +'<p style="color:#ff5555">FRAGPOINT.EXE: "Archivo del Sujeto 03 procesado. Tú también habrías salido. Todos salen."</p>'
+ +'<button class="sim-btn" onclick="abrirSimulacion()">▶ REPETIR SIMULACIÓN</button></div>'
+ +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
  caja.scrollIntoView({behavior:'smooth'});
 }
 function cerrarExtra(){document.getElementById('histExtra').innerHTML='';}
