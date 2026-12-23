@@ -831,6 +831,7 @@ function abrirSimulacion(){
  while(Math.abs(sim.metaX)+Math.abs(sim.metaY)<4||Math.abs(sim.metaX)+Math.abs(sim.metaY)>7);
  simAudioIniciar();
  simRender('Despiertas de pie. No recuerdas haberte dormido. Tu radio, muerta hace años, hace un ruido.');
+ document.getElementById('histExtra').scrollIntoView({behavior:'smooth'});
 }
 function simDist(){return Math.abs(sim.metaX-sim.x)+Math.abs(sim.metaY-sim.y);}
 function simSenal(){
@@ -860,7 +861,6 @@ function simRender(texto){
   h+='<span></span><button class="sim-btn" onclick="simMover(0,-1)">▼ SUR</button><span></span></div></div>';
  }
  caja.innerHTML=h;
- caja.scrollIntoView({behavior:'smooth'});
 }
 function simMover(dx,dy){
  simPaso();
@@ -870,6 +870,7 @@ function simMover(dx,dy){
  var r=Math.random();
  if(r<0.18){sim.parpadeo=true;simParpadeoSonido();simRender('Entras a otro cuarto y las luces empiezan a parpadear. Algo se mueve en el borde de tu visión.');}
  else if(r<0.33){sim.voz=true;simSusurro();simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);}
+ else{simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);}
 }
 function simEsperar(){sim.parpadeo=false;simRender('Te quedas quieto, conteniendo la respiración dentro de la máscara. El parpadeo pasa. Sigues vivo.');}
 function simVoz(seguir){
