@@ -31,7 +31,7 @@ nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
 #fpPerfil button{background:transparent;border:1px solid #334155;color:#9fb0c3;border-radius:6px;padding:6px 10px;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:1px}
 #fpPerfil button:hover{color:#fff;border-color:#ef4444}
 
-/* ===== PAGINAS ===== */
+/* ===== PAGINAS Y COMPONENTES ===== */
 .pagina{display:none}
 .pagina.visible{display:block;animation:entra .35s ease}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -83,6 +83,50 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 .estado-nombres{margin-top:5px;font-size:12px;color:#9ca3af}
 .rol-img{width:100%;height:240px;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid #1f2a3a}
 
+/* ===== LOGIN ===== */
+#fpLogin{position:fixed;inset:0;z-index:10000;background:rgba(5,8,13,.94);display:flex;align-items:center;justify-content:center;padding:18px}
+#fpLogin.oculto{display:none}
+.fp-caja{width:100%;max-width:400px;background:#0d1420;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.fp-caja h2{margin:0;color:#f5c518;letter-spacing:3px;font-size:22px;text-align:center}
+.fp-caja h2 span{color:#e6edf3;font-weight:300}
+.fp-sub{text-align:center;color:#8b9bb4;font-size:13px;margin:8px 0 22px;line-height:1.6}
+.fp-caja label{display:block;color:#9fb0c3;font-size:11px;letter-spacing:2px;font-weight:700;margin:14px 0 6px}
+.fp-caja input{width:100%;background:#0a0f18;border:1px solid #2c4258;border-radius:8px;color:#e6edf3;padding:13px;font-size:15px;font-family:inherit}
+.fp-caja input:focus{outline:none;border-color:#f5c518}
+.fp-btn{width:100%;margin-top:22px;background:#f5c518;color:#0d1117;border:none;border-radius:8px;padding:15px;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit;font-size:14px}
+.fp-btn:hover{background:#ffd83d}
+.fp-alt{width:100%;margin-top:10px;background:transparent;color:#9fb0c3;border:1px solid #334155;border-radius:8px;padding:13px;font-weight:700;letter-spacing:1px;cursor:pointer;font-family:inherit}
+.fp-alt:hover{color:#fff;border-color:#38bdf8}
+.fp-error{color:#ff6b6b;font-size:13px;text-align:center;min-height:18px;margin-top:12px}
+.fp-tabs{display:flex;gap:8px;margin-bottom:6px}
+.fp-tabs button{flex:1;background:#0a0f18;color:#8b9bb4;border:1px solid #2c4258;border-radius:8px;padding:11px;font-weight:800;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.fp-tabs button.activo{color:#38bdf8;border-color:#38bdf8;background:#12202e}
+
+/* ===== COLECCION ===== */
+.col-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.col-tabs button{flex:1;min-width:110px;background:#0d1420;color:#9fb0c3;border:1px solid #2c4258;border-radius:8px;padding:14px;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.col-tabs button.activo{color:#0d1117;background:#f5c518;border-color:#f5c518}
+.col-progreso{color:#8b9bb4;letter-spacing:1px;font-size:13px;margin-bottom:16px;line-height:1.7}
+.col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.cromo{background:#101826;border:2px solid #2b4a6b;border-radius:8px;padding:8px;transition:transform .2s}
+.cromo:hover{transform:translateY(-4px)}
+.cromo .c-nombre{color:#dbe7f5;font-weight:700;font-size:14px;padding:2px 2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cromo .c-arte{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#0a0f18}
+.cromo .c-arte img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.cromo .c-pie{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 2px;color:#7d8ea3;font-size:11px;letter-spacing:1px}
+.cromo .c-pista{color:#64748b;font-size:11.5px;line-height:1.5;padding:6px 2px 2px;min-height:34px}
+.cromo.bloqueada{border-style:dashed;border-color:#334155}
+.cromo.bloqueada .c-arte img{filter:grayscale(1) brightness(.28) contrast(1.1)}
+.cromo.bloqueada .c-nombre{color:#5b6b80}
+.cromo.plateada{border-color:#c7d2e0;box-shadow:0 0 14px rgba(199,210,224,.35)}
+.cromo.dorada{border-color:#f5c518;box-shadow:0 0 18px rgba(245,197,24,.45)}
+.cromo.plateada .c-rareza{color:#dbe7f5;font-weight:900}
+.cromo.dorada .c-rareza{color:#f5c518;font-weight:900}
+.cromo:not(.bloqueada) .c-arte::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s}
+.cromo:not(.bloqueada):hover .c-arte::after{transform:translateX(120%)}
+#fpToast{position:fixed;right:18px;bottom:24px;z-index:10001;background:#0d1420;border:1px solid #f5c518;border-radius:10px;padding:16px 20px;color:#e6edf3;box-shadow:0 18px 44px rgba(0,0,0,.7);display:none;max-width:320px}
+#fpToast b{color:#f5c518;letter-spacing:2px;display:block;margin-bottom:4px;font-size:12px}
+
 /* ===== FOOTER ===== */
 footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 .foot-wrap{max-width:1100px;margin:0 auto;padding:44px 20px 26px}
@@ -106,6 +150,8 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
  .titulo{font-size:27px}
  .foot-grid{grid-template-columns:1fr}
  .wrap{padding:20px 14px 50px}
+ .col-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+ #fpToast{left:12px;right:12px;max-width:none}
 }
 </style>
 </head>
@@ -127,6 +173,31 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
  <span id="fpPerfil"></span>
 </nav>
 
+<!-- ===== LOGIN ===== -->
+<div id="fpLogin" class="oculto">
+ <div class="fp-caja">
+  <h2>FRAGPOINT <span>REBORN</span></h2>
+  <p class="fp-sub">FRAGPOINT.EXE necesita saber quién eres.<br>Con cuenta guarda tu nombre y tu colección.</p>
+  <div class="fp-tabs">
+   <button id="fpTabEntrar" class="activo" onclick="fpModo('entrar')">ENTRAR</button>
+   <button id="fpTabCrear" onclick="fpModo('crear')">CREAR CUENTA</button>
+  </div>
+  <label>USUARIO</label>
+  <input id="fpUsuario" autocomplete="username" maxlength="24">
+  <div id="fpNombreWrap" style="display:none">
+   <label>NOMBRE (así te verán en el portal)</label>
+   <input id="fpNombre" maxlength="24">
+  </div>
+  <label>CONTRASEÑA</label>
+  <input id="fpClave" type="password" autocomplete="current-password"
+   onkeydown="if(event.key==='Enter')fpEnviar()">
+  <button class="fp-btn" id="fpBtnPrincipal" onclick="fpEnviar()">ENTRAR</button>
+  <button class="fp-alt" onclick="fpInvitado()">Entrar como invitado</button>
+  <div class="fp-error" id="fpError"></div>
+ </div>
+</div>
+<div id="fpToast"><b>ESTAMPITA DESBLOQUEADA</b><span id="fpToastTxt"></span></div>
+
 <!-- ===== HOME ===== -->
 <div class="pagina" id="home">
  <header class="hero">
@@ -144,7 +215,6 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
   <button class="btn" onclick="irA('servidores')">ENTRAR AL SERVIDOR</button>
   <button class="btn btn-sec" onclick="irA('roles')">ELIGE TU ROL</button>
  </header>
-
  <div class="wrap">
   <h3 class="subtitulo">Tres cuerpos <span>vacíos</span>. Uno es para ti.</h3>
   <p class="modulo">Al entrar eliges tu cuerpo apretando <b>5</b>, y lo habitas hasta el prestigio.
@@ -164,17 +234,33 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
  </div>
 </div>
 
-<!-- ===== PAGINAS (se llenan en los siguientes bloques) ===== -->
-<div class="pagina" id="servidores"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Servidores</h2><p class="modulo">Bloque 2 en camino.</p></div></div>
-<div class="pagina" id="roles"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Roles</h2><p class="modulo">Bloque 2 en camino.</p></div></div>
-<div class="pagina" id="misiones"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Misiones</h2><p class="modulo">Bloque 3 en camino.</p></div></div>
-<div class="pagina" id="tienda"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Tienda</h2><p class="modulo">Bloque 3 en camino.</p></div></div>
-<div class="pagina" id="competencia"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Competencia</h2><p class="modulo">Bloque 3 en camino.</p></div></div>
-<div class="pagina" id="coleccion"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Colección</h2><p class="modulo">Bloque 6 en camino.</p></div></div>
-<div class="pagina" id="fundadores"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Fundadores</h2><p class="modulo">Bloque 4 en camino.</p></div></div>
-<div class="pagina" id="staff"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Staff</h2><p class="modulo">Bloque 4 en camino.</p></div></div>
-<div class="pagina" id="comunidad"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Comunidad</h2><p class="modulo">Bloque 4 en camino.</p></div></div>
-<div class="pagina" id="noticias"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Noticias</h2><p class="modulo">Bloque 4 en camino.</p></div></div>
+<!-- ===== COLECCION ===== -->
+<div class="pagina" id="coleccion">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Colección</h2>
+  <p class="modulo">El álbum de Fragpoint. Normales, plateadas y doradas.
+  Las bloqueadas se ven en sombra: sabes lo que te falta, no sabes cuándo cae.</p>
+  <div class="col-tabs">
+   <button data-rol="tanque" onclick="fpAlbum('tanque')">TANQUE</button>
+   <button data-rol="asesino" onclick="fpAlbum('asesino')">ASESINO</button>
+   <button data-rol="soporte" onclick="fpAlbum('soporte')">SOPORTE</button>
+  </div>
+  <div class="col-progreso" id="colProgreso"></div>
+  <div class="col-grid" id="colGrid"></div>
+ </div>
+</div>
+
+<!-- ===== PAGINAS PENDIENTES ===== -->
+<div class="pagina" id="servidores"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Servidores</h2><p class="modulo">En construcción.</p></div></div>
+<div class="pagina" id="roles"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Roles</h2><p class="modulo">En construcción.</p></div></div>
+<div class="pagina" id="misiones"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Misiones</h2><p class="modulo">En construcción.</p></div></div>
+<div class="pagina" id="tienda"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Tienda</h2><p class="modulo">En construcción.</p></div></div>
+<div class="pagina" id="competencia"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Competencia</h2><p class="modulo">En construcción.</p></div></div>
+<div class="pagina" id="fundadores"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Fundadores</h2><p class="modulo">En construcción.</p></div></div>
+<div class="pagina" id="staff"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Staff</h2><p class="modulo">En construcción.</p></div></div>
+<div class="pagina" id="comunidad"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Comunidad</h2><p class="modulo">En construcción.</p></div></div>
+<div class="pagina" id="noticias"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Noticias</h2><p class="modulo">En construcción.</p></div></div>
 
 <footer>
  <div class="foot-wrap">
@@ -210,16 +296,162 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 </footer>
 
 <script>
-// ===== Navegacion entre paginas =====
+// ============================================================
+// DATOS LOCALES (temporal, luego Firebase)
+// ============================================================
+function fpLeer(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function fpGuardar(k,v){localStorage.setItem(k,JSON.stringify(v))}
+var fpCuentas=fpLeer('fpCuentas',{});
+var fpSesion=localStorage.getItem('fpSesion')||'';
+var fpEsInvitado=sessionStorage.getItem('fpInvitado')==='1';
+var fpProgresoInv=fpLeer('fpProgresoInvitado',{visitas:0,cartas:[],flags:{}});
+function fpProg(){return (fpSesion&&fpCuentas[fpSesion])?fpCuentas[fpSesion]:fpProgresoInv}
+function fpProgGuardar(){
+ if(fpSesion&&fpCuentas[fpSesion])fpGuardar('fpCuentas',fpCuentas);
+ else fpGuardar('fpProgresoInvitado',fpProgresoInv);
+}
+function fpNombreActual(){
+ return (fpSesion&&fpCuentas[fpSesion])?fpCuentas[fpSesion].nombre:'Invitado';
+}
+
+// ============================================================
+// COLECCION: catalogo de estampitas
+// ============================================================
+var FP_CARTAS=[
+ {id:'t1',rol:'tanque',n:'Sujeto de Prueba 01',img:'TANQUE.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
+ {id:'t2',rol:'tanque',n:'La Pared',img:'TANQUE.png',r:'normal',pista:'Lee la biografía del Tanque',ok:function(p){return p.flags.hist_tanque}},
+ {id:'t3',rol:'tanque',n:'Escopeta de Asedio',img:'ESCOPETA.png',r:'normal',pista:'Visita la sección Roles',ok:function(p){return p.flags.pag_roles}},
+ {id:'t4',rol:'tanque',n:'Primera Línea',img:'PORTADA.png',r:'normal',pista:'Copia la IP del servidor',ok:function(p){return p.flags.copio_ip}},
+ {id:'t5',rol:'tanque',n:'Aguanta',img:'TANQUE.png',r:'normal',pista:'Llega a 3 visitas',ok:function(p){return p.visitas>=3}},
+ {id:'t6',rol:'tanque',n:'Bloqueo Perfecto',img:'ALIENTO.png',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
+ {id:'t7',rol:'tanque',n:'Último Aliento',img:'ALIENTO.png',r:'plateada',pista:'Llega a 10 visitas',ok:function(p){return p.visitas>=10}},
+ {id:'t8',rol:'tanque',n:'Ustedes Disparen',img:'ESCOPETA.png',r:'plateada',pista:'Lee las 3 biografías',ok:function(p){return p.flags.hist_tanque&&p.flags.hist_asesino&&p.flags.hist_soporte}},
+ {id:'t9',rol:'tanque',n:'EL TANQUE ETERNO',img:'TANQUE.png',r:'dorada',pista:'Completa las otras 8 del Tanque',ok:function(p){return FP_CARTAS.filter(function(c){return c.rol==='tanque'&&c.id!=='t9'}).every(function(c){return p.cartas.indexOf(c.id)>-1})}},
+ {id:'a1',rol:'asesino',n:'Sujeto de Prueba 02',img:'ASESINO.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
+ {id:'a2',rol:'asesino',n:'La Sombra',img:'ASESINO.png',r:'normal',pista:'Lee la biografía del Asesino',ok:function(p){return p.flags.hist_asesino}},
+ {id:'a3',rol:'asesino',n:'Pistola de Caza',img:'PISTOLA.PNG',r:'normal',pista:'Visita la Tienda',ok:function(p){return p.flags.pag_tienda}},
+ {id:'a4',rol:'asesino',n:'Sin Ruido',img:'ASESINO.png',r:'normal',pista:'Llega a 5 visitas',ok:function(p){return p.visitas>=5}},
+ {id:'a5',rol:'asesino',n:'Crítico',img:'GRACIA.png',r:'normal',pista:'Visita Competencia',ok:function(p){return p.flags.pag_competencia}},
+ {id:'a6',rol:'asesino',n:'Sangrado',img:'PISTOLA.PNG',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
+ {id:'a7',rol:'asesino',n:'Golpe de Gracia',img:'GRACIA.png',r:'plateada',pista:'Llega a 20 visitas',ok:function(p){return p.visitas>=20}},
+ {id:'a8',rol:'asesino',n:'Nadie Me Vio Llegar',img:'ASESINO.png',r:'plateada',pista:'Lee las 3 biografías',ok:function(p){return p.flags.hist_tanque&&p.flags.hist_asesino&&p.flags.hist_soporte}},
+ {id:'a9',rol:'asesino',n:'EL ASESINO PERFECTO',img:'ASESINO.png',r:'dorada',pista:'Completa las otras 8 del Asesino',ok:function(p){return FP_CARTAS.filter(function(c){return c.rol==='asesino'&&c.id!=='a9'}).every(function(c){return p.cartas.indexOf(c.id)>-1})}},
+ {id:'s1',rol:'soporte',n:'Sujeto de Prueba 03',img:'SOPORTE.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
+ {id:'s2',rol:'soporte',n:'El Corazón',img:'SOPORTE.png',r:'normal',pista:'Lee la biografía del Soporte',ok:function(p){return p.flags.hist_soporte}},
+ {id:'s3',rol:'soporte',n:'El Científico',img:'ORIGEN_SOPORTE_1.png',r:'normal',pista:'Visita Noticias',ok:function(p){return p.flags.pag_noticias}},
+ {id:'s4',rol:'soporte',n:'Aura de Curación',img:'SOPORTE.png',r:'normal',pista:'Visita la Comunidad',ok:function(p){return p.flags.pag_comunidad}},
+ {id:'s5',rol:'soporte',n:'Nadie Se Queda Atrás',img:'RESURECCION.png',r:'normal',pista:'Llega a 3 visitas',ok:function(p){return p.visitas>=3}},
+ {id:'s6',rol:'soporte',n:'Registro en Video',img:'SOPORTE.png',r:'plateada',pista:'Mira el video del Soporte',ok:function(p){return p.flags.video_soporte}},
+ {id:'s7',rol:'soporte',n:'Resurrección',img:'RESURECCION.png',r:'plateada',pista:'Llega a 10 visitas',ok:function(p){return p.visitas>=10}},
+ {id:'s8',rol:'soporte',n:'El Que Volvió',img:'ORIGEN_SOPORTE_1.png',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
+ {id:'s9',rol:'soporte',n:'EL SOPORTE ETERNO',img:'SOPORTE.png',r:'dorada',pista:'Llega a 30 visitas',ok:function(p){return p.visitas>=30}}
+];
+function fpRevisarCartas(silencioso){
+ var p=fpProg(),nuevas=[];
+ FP_CARTAS.forEach(function(c){
+  if(p.cartas.indexOf(c.id)===-1&&c.ok(p)){p.cartas.push(c.id);nuevas.push(c);}
+ });
+ if(nuevas.length){
+  fpProgGuardar();fpPintarColeccion();
+  if(!silencioso){
+   var c=nuevas[nuevas.length-1];
+   document.getElementById('fpToastTxt').textContent=c.n+' ('+c.r+') · Serie '+c.rol.toUpperCase();
+   var t=document.getElementById('fpToast');t.style.display='block';
+   setTimeout(function(){t.style.display='none'},4500);
+   if(typeof iaDecir==='function')iaDecir('Estampita desbloqueada: '+c.n+'. Tu expediente se está llenando, '+fpNombreActual()+'.',2);
+  }
+ }
+}
+function fpFlag(nombre){
+ var p=fpProg();
+ if(!p.flags[nombre]){p.flags[nombre]=1;fpProgGuardar();fpRevisarCartas(false);}
+}
+var fpRolAlbum='tanque';
+function fpAlbum(rol){fpRolAlbum=rol;fpPintarColeccion();}
+function fpPintarColeccion(){
+ document.querySelectorAll('.col-tabs button').forEach(function(b){
+  b.classList.toggle('activo',b.dataset.rol===fpRolAlbum);
+ });
+ var p=fpProg();
+ var deRol=FP_CARTAS.filter(function(c){return c.rol===fpRolAlbum});
+ var tengo=deRol.filter(function(c){return p.cartas.indexOf(c.id)>-1}).length;
+ document.getElementById('colProgreso').textContent=
+  (fpSesion?'':'Modo invitado: el progreso se guarda solo en este navegador. Con cuenta queda guardado en tu perfil. · ')
+  +'Serie '+fpRolAlbum.toUpperCase()+': '+tengo+' de 9 · Total: '+p.cartas.length+' de 27 · Visitas: '+p.visitas;
+ document.getElementById('colGrid').innerHTML=deRol.map(function(c,i){
+  var tiene=p.cartas.indexOf(c.id)>-1;
+  return '<div class="cromo '+c.r+(tiene?'':' bloqueada')+'">'
+   +'<div class="c-nombre">'+c.n+'</div>'
+   +'<div class="c-arte"><img src="'+c.img+'" alt="'+c.n+'"></div>'
+   +'<div class="c-pie"><span>FRAGPOINT</span><span class="c-rareza">'+c.r.toUpperCase()+'</span></div>'
+   +'<div class="c-pie"><span>'+(i+1)+' de 9</span><span>Serie '+c.rol+'</span></div>'
+   +'<div class="c-pista">'+(tiene?'Desbloqueada.':c.pista)+'</div></div>';
+ }).join('');
+}
+
+// ============================================================
+// LOGIN
+// ============================================================
+var fpModoActual='entrar';
+function fpModo(m){
+ fpModoActual=m;
+ document.getElementById('fpTabEntrar').classList.toggle('activo',m==='entrar');
+ document.getElementById('fpTabCrear').classList.toggle('activo',m==='crear');
+ document.getElementById('fpNombreWrap').style.display=m==='crear'?'block':'none';
+ document.getElementById('fpBtnPrincipal').textContent=m==='crear'?'CREAR CUENTA':'ENTRAR';
+ document.getElementById('fpError').textContent='';
+}
+function fpError(t){document.getElementById('fpError').textContent=t;}
+function fpEnviar(){
+ var u=document.getElementById('fpUsuario').value.trim().toLowerCase();
+ var clave=document.getElementById('fpClave').value;
+ var nombre=document.getElementById('fpNombre').value.trim();
+ if(u.length<3)return fpError('El usuario necesita al menos 3 caracteres.');
+ if(clave.length<4)return fpError('La contraseña necesita al menos 4 caracteres.');
+ if(fpModoActual==='crear'){
+  if(!nombre)return fpError('Falta tu Nombre, así te verá la IA.');
+  if(fpCuentas[u])return fpError('Ese usuario ya existe. Entra con tu contraseña.');
+  fpCuentas[u]={clave:clave,nombre:nombre,
+   visitas:fpProgresoInv.visitas,cartas:fpProgresoInv.cartas,flags:fpProgresoInv.flags};
+  fpGuardar('fpCuentas',fpCuentas);
+ }else{
+  if(!fpCuentas[u])return fpError('Ese usuario no existe. Crea tu cuenta primero.');
+  if(fpCuentas[u].clave!==clave)return fpError('Contraseña incorrecta. FRAGPOINT.EXE lo anotó.');
+ }
+ fpSesion=u;fpEsInvitado=false;
+ localStorage.setItem('fpSesion',u);sessionStorage.removeItem('fpInvitado');
+ fpEntrar();
+}
+function fpInvitado(){
+ fpEsInvitado=true;sessionStorage.setItem('fpInvitado','1');
+ fpEntrar();
+}
+function fpSalir(){
+ localStorage.removeItem('fpSesion');sessionStorage.removeItem('fpInvitado');
+ location.reload();
+}
+function fpEntrar(){
+ document.getElementById('fpLogin').classList.add('oculto');
+ document.getElementById('fpPerfil').innerHTML=
+  '👤 '+fpNombreActual()+' <button onclick="fpSalir()">SALIR</button>';
+ fpRevisarCartas(true);
+ fpPintarColeccion();
+}
+
+// ============================================================
+// NAVEGACION
+// ============================================================
 function irA(pagina){
  if(pagina==='clases'||pagina==='legados')pagina='roles';
  document.querySelectorAll('.pagina').forEach(function(p){p.classList.remove('visible')});
  var el=document.getElementById(pagina)||document.getElementById('home');
  void el.offsetWidth;el.classList.add('visible');
- document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('activo',a.dataset.pagina===pagina)});
+ document.querySelectorAll('nav a').forEach(function(a){
+  a.classList.toggle('activo',a.dataset.pagina===pagina);
+ });
  window.scrollTo(0,0);
  history.replaceState(null,'','#'+pagina);
- if(typeof fpFlag==='function')fpFlag('pag_'+pagina);
+ fpFlag('pag_'+pagina);
  if(typeof iaAlCambiarPagina==='function')iaAlCambiarPagina(pagina);
 }
 function volverInicio(){irA('home');}
@@ -228,10 +460,12 @@ function copyIP(id,btn){
  navigator.clipboard.writeText('connect '+ip);
  btn.innerText='¡COPIADO!';
  setTimeout(function(){btn.innerText='COPIAR IP'},2000);
- if(typeof fpFlag==='function')fpFlag('copio_ip');
+ fpFlag('copio_ip');
 }
 
-// ===== Carrusel del Home =====
+// ============================================================
+// HOME: carrusel y tema del dia
+// ============================================================
 var slides=document.querySelectorAll('#carrusel .slide');
 var puntosBox=document.getElementById('puntos');
 var slideActual=0;
@@ -249,17 +483,17 @@ function irSlide(n){
  puntosBox.children[slideActual].classList.add('activo');
 }
 setInterval(function(){if(slides.length>1)irSlide(slideActual+1)},5000);
-
-// ===== Tema del dia =====
 var TEMAS=['DOMINGO: EL CAOS','LUNES: MASACRE','MARTES: EL SANADOR','MIÉRCOLES: EL EXPLORADOR','JUEVES: EL ARSENAL','VIERNES: EL ESCUADRÓN','SÁBADO: LA CACERÍA'];
 document.getElementById('temaHoy').innerText='HOY ES '+TEMAS[new Date().getDay()];
 
-// ===== Pagina inicial segun el hash =====
-var inicial=location.hash.replace('#','');
-irA(inicial||'home');
+// ============================================================
+// ARRANQUE
+// ============================================================
+(function(){var p=fpProg();p.visitas=(p.visitas||0)+1;fpProgGuardar();})();
+if((fpSesion&&fpCuentas[fpSesion])||fpEsInvitado)fpEntrar();
+else document.getElementById('fpLogin').classList.remove('oculto');
+fpPintarColeccion();
+irA(location.hash.replace('#','')||'home');
 </script>
-
-<!-- ===== AQUI VAN LOS SIGUIENTES BLOQUES, uno por uno, antes de </body> ===== -->
-
 </body>
 </html>
