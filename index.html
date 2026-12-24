@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FRAGPOINT REBORN - Portal Oficial</title>
 <style>
+/* ============================================================
+   BASE
+   ============================================================ */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:#0d1117;color:#d6deeb;font-family:'Segoe UI',Verdana,Arial,sans-serif;margin:0;overflow-x:hidden;
@@ -17,7 +20,9 @@ a{color:#38bdf8;text-decoration:none}
 ::-webkit-scrollbar-thumb:hover{background:#f5c518}
 img,iframe,video{max-width:100%}
 
-/* ===== MENU ===== */
+/* ============================================================
+   MENU
+   ============================================================ */
 nav{position:sticky;top:0;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);
  border-bottom:1px solid #1f2a3a;box-shadow:0 4px 20px rgba(0,0,0,.5);
  padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;z-index:50}
@@ -31,7 +36,9 @@ nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
 #fpPerfil button{background:transparent;border:1px solid #334155;color:#9fb0c3;border-radius:6px;padding:6px 10px;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:1px}
 #fpPerfil button:hover{color:#fff;border-color:#ef4444}
 
-/* ===== PAGINAS Y COMPONENTES ===== */
+/* ============================================================
+   PAGINAS Y COMPONENTES
+   ============================================================ */
 .pagina{display:none}
 .pagina.visible{display:block;animation:entra .35s ease}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -49,6 +56,7 @@ nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
 .card h3{color:#f0f6fc;letter-spacing:2px;margin:12px 0 8px}
 .card p,.card li{color:#9fb0c3;line-height:1.75;font-size:14.5px}
 .card ul{padding-left:18px;margin:8px 0}
+.card img{width:100%;border-radius:8px}
 .btn{display:inline-block;background:#f5c518;color:#0d1117;border:none;border-radius:8px;padding:13px 26px;
  font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit;font-size:13px;transition:all .2s}
 .btn:hover{background:#ffd83d}
@@ -59,8 +67,11 @@ nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
 th{background:#12202e;color:#38bdf8;letter-spacing:1px;text-align:left;padding:12px}
 td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
+.tabla-wrap{overflow-x:auto}
 
-/* ===== HOME / HERO ===== */
+/* ============================================================
+   HOME / HERO
+   ============================================================ */
 .hero{text-align:center;padding:0 0 50px}
 .carrusel{position:relative;height:440px;overflow:hidden;border-bottom:1px solid #1f2a3a;background:#0a0e14}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
@@ -83,7 +94,9 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 .estado-nombres{margin-top:5px;font-size:12px;color:#9ca3af}
 .rol-img{width:100%;height:240px;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid #1f2a3a}
 
-/* ===== LOGIN ===== */
+/* ============================================================
+   LOGIN
+   ============================================================ */
 #fpLogin{position:fixed;inset:0;z-index:10000;background:rgba(5,8,13,.94);display:flex;align-items:center;justify-content:center;padding:18px}
 #fpLogin.oculto{display:none}
 .fp-caja{width:100%;max-width:400px;background:#0d1420;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
@@ -102,13 +115,15 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 .fp-tabs button{flex:1;background:#0a0f18;color:#8b9bb4;border:1px solid #2c4258;border-radius:8px;padding:11px;font-weight:800;letter-spacing:2px;cursor:pointer;font-family:inherit}
 .fp-tabs button.activo{color:#38bdf8;border-color:#38bdf8;background:#12202e}
 
-/* ===== COLECCION ===== */
+/* ============================================================
+   COLECCION: album y estampitas
+   ============================================================ */
 .col-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .col-tabs button{flex:1;min-width:110px;background:#0d1420;color:#9fb0c3;border:1px solid #2c4258;border-radius:8px;padding:14px;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit}
 .col-tabs button.activo{color:#0d1117;background:#f5c518;border-color:#f5c518}
 .col-progreso{color:#8b9bb4;letter-spacing:1px;font-size:13px;margin-bottom:16px;line-height:1.7}
 .col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.cromo{border:3px solid transparent;border-radius:10px;padding:8px;transition:transform .2s;
+.cromo{border:3px solid transparent;border-radius:10px;padding:8px;transition:transform .2s;cursor:zoom-in;
  background:linear-gradient(#101826,#101826) padding-box,
  linear-gradient(160deg,#3d6ea5,#16283d 45%,#2b4a6b 70%,#101c2c) border-box}
 .cromo:hover{transform:translateY(-4px)}
@@ -121,7 +136,7 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 .cromo .c-pista{color:#64748b;font-size:11.5px;line-height:1.5;padding:6px 2px 2px;min-height:34px}
 .cromo.bloqueada .c-arte img{filter:grayscale(1) brightness(.28) contrast(1.1)}
 .cromo.bloqueada .c-nombre{color:#5b6b80}
-/* PLATEADA: marco de plata */
+/* --- Marco PLATEADO --- */
 .cromo.plateada{
  background:linear-gradient(#141a24,#10151f) padding-box,
  linear-gradient(160deg,#f4f7fb,#8fa3ba 30%,#e8eef6 50%,#6e8299 72%,#d7e1ec) border-box;
@@ -132,7 +147,7 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
  background:linear-gradient(#10141c,#0d1119) padding-box,
  linear-gradient(160deg,#7c8b9e,#3d4a5c 35%,#67788d 55%,#2e3a49 75%,#55687e) border-box;
  box-shadow:none}
-/* DORADA: marco de oro */
+/* --- Marco DORADO --- */
 .cromo.dorada{
  background:linear-gradient(#1a1608,#141106) padding-box,
  linear-gradient(160deg,#fff3b0,#f5c518 28%,#b8860b 48%,#ffe27a 66%,#8a6508 85%,#f5c518) border-box;
@@ -143,10 +158,16 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
  background:linear-gradient(#141106,#100d04) padding-box,
  linear-gradient(160deg,#8a742a,#54450f 32%,#77621f 52%,#3d320a 74%,#66551a) border-box;
  box-shadow:none}
-/* Brillo holografico al pasar el mouse, solo desbloqueadas */
-.cromo:not(.bloqueada) .c-arte::after{content:"";position:absolute;inset:0;
-/* Escarcha plateada y dorada al pasar el mouse */
-.cromo{cursor:zoom-in}
+/* --- Barra brillosa al pasar el mouse (solo desbloqueadas) --- */
+.cromo:not(.bloqueada) .c-arte::after{content:"";position:absolute;inset:0;z-index:3;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 48%,transparent 62%);
+ transform:translateX(-120%);transition:transform .7s}
+.cromo:not(.bloqueada):hover .c-arte::after{transform:translateX(120%)}
+.cromo.plateada:not(.bloqueada) .c-arte::after{
+ background:linear-gradient(115deg,transparent 28%,rgba(232,238,246,.45) 48%,transparent 64%)}
+.cromo.dorada:not(.bloqueada) .c-arte::after{
+ background:linear-gradient(115deg,transparent 28%,rgba(255,226,122,.5) 48%,transparent 64%)}
+/* --- Escarcha plateada y dorada al pasar el mouse --- */
 .cromo.plateada:not(.bloqueada) .c-arte::before,
 .cromo.dorada:not(.bloqueada) .c-arte::before{
  content:"";position:absolute;inset:-40%;z-index:2;pointer-events:none;opacity:0;
@@ -170,12 +191,7 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
  0%{transform:translateY(0) rotate(0deg);filter:brightness(1)}
  50%{filter:brightness(1.9)}
  100%{transform:translateY(46px) rotate(2deg);filter:brightness(1)}}
-/* La barra brillosa toma el color de la rareza */
-.cromo.plateada:not(.bloqueada) .c-arte::after{
- background:linear-gradient(115deg,transparent 28%,rgba(232,238,246,.45) 48%,transparent 64%)}
-.cromo.dorada:not(.bloqueada) .c-arte::after{
- background:linear-gradient(115deg,transparent 28%,rgba(255,226,122,.5) 48%,transparent 64%)}
-/* Zoom de estampita */
+/* --- Zoom de estampita al hacer clic --- */
 #cromoZoom{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);
  align-items:center;justify-content:center;padding:20px}
 #cromoZoom.abierto{display:flex}
@@ -185,25 +201,24 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 #cromoZoom .c-pie{font-size:13px}
 #cromoZoom .c-pista{font-size:13px;min-height:0}
 @keyframes zoomEntra{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
- background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 48%,transparent 62%);
- transform:translateX(-120%);transition:transform .7s}
-.cromo:not(.bloqueada):hover .c-arte::after{transform:translateX(120%)}
+/* --- Aviso de estampita desbloqueada --- */
 #fpToast{position:fixed;right:18px;bottom:24px;z-index:10001;background:#0d1420;border:1px solid #f5c518;border-radius:10px;padding:16px 20px;color:#e6edf3;box-shadow:0 18px 44px rgba(0,0,0,.7);display:none;max-width:320px}
 #fpToast b{color:#f5c518;letter-spacing:2px;display:block;margin-bottom:4px;font-size:12px}
 
-/* ===== SERVIDORES Y ROLES ===== */
+/* ============================================================
+   SERVIDORES Y ROLES
+   ============================================================ */
 .copy{background:#12202e;color:#38bdf8;border:1px solid #1e3a4f;border-radius:6px;padding:7px 14px;
  font-weight:800;letter-spacing:1px;cursor:pointer;font-family:inherit;font-size:12px;margin-top:6px}
 .copy:hover{background:#1e3a4f;color:#fff}
-.tabla-wrap{overflow-x:auto}
 .cmd{background:#0a0f18;border:1px solid #1f2a3a;border-left:4px solid #f5c518;border-radius:8px;
  padding:18px 22px;color:#c3cede;line-height:2;font-size:14.5px;margin:16px 0}
 .cmd b{color:#f5c518;font-family:Consolas,monospace}
 .card .arma,.card .legado-img{width:100%;height:200px;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #1f2a3a;margin-bottom:12px}
-.card img{width:100%;border-radius:8px}
 .btn-historia{display:inline-block;margin-top:12px;background:transparent;color:#f5c518;border:1px solid #f5c518;
  border-radius:6px;padding:10px 24px;font-weight:800;letter-spacing:2px;cursor:pointer;transition:all .2s;font-family:inherit}
 .btn-historia:hover{background:#f5c518;color:#0d1117}
+/* --- Modal de biografias --- */
 .modal-fondo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;align-items:center;justify-content:center;padding:20px}
 .modal-fondo.abierto{display:flex}
 .modal{background:#111826;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;
@@ -225,7 +240,9 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 .exp-volver{background:transparent;color:#8b9bb4;border:1px solid #334155;border-radius:6px;padding:9px 18px;cursor:pointer;font-family:inherit;font-weight:700;margin-top:24px}
 .exp-volver:hover{color:#fff;border-color:#f5c518}
 
-/* ===== FOOTER ===== */
+/* ============================================================
+   FOOTER
+   ============================================================ */
 footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 .foot-wrap{max-width:1100px;margin:0 auto;padding:44px 20px 26px}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:34px}
@@ -238,7 +255,9 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #1f2a3a;
  margin-top:30px;padding-top:20px;color:#64748b;font-size:13px}
 
-/* ===== RESPONSIVE ===== */
+/* ============================================================
+   RESPONSIVE (celular)
+   ============================================================ */
 @media(max-width:760px){
  nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 12px}
  nav .logo{font-size:16px;margin-right:8px}
@@ -255,6 +274,9 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 </head>
 <body>
 
+<!-- ============================================================
+     MENU
+     ============================================================ -->
 <nav>
  <span class="logo" onclick="volverInicio()">FRAGPOINT <span>REBORN</span></span>
  <a data-pagina="home" onclick="irA('home')">Home</a>
@@ -271,7 +293,9 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
  <span id="fpPerfil"></span>
 </nav>
 
-<!-- ===== LOGIN ===== -->
+<!-- ============================================================
+     LOGIN
+     ============================================================ -->
 <div id="fpLogin" class="oculto">
  <div class="fp-caja">
   <h2>FRAGPOINT <span>REBORN</span></h2>
@@ -296,7 +320,9 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 </div>
 <div id="fpToast"><b>ESTAMPITA DESBLOQUEADA</b><span id="fpToastTxt"></span></div>
 
-<!-- ===== HOME ===== -->
+<!-- ============================================================
+     HOME
+     ============================================================ -->
 <div class="pagina" id="home">
  <header class="hero">
   <div class="carrusel" id="carrusel">
@@ -332,7 +358,132 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
  </div>
 </div>
 
-<!-- ===== COLECCION ===== -->
+<!-- ============================================================
+     SERVIDORES
+     ============================================================ -->
+<div class="pagina" id="servidores">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Servidores</h2>
+  <p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
+  <div class="tabla-wrap"><table>
+   <tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th>Jugadores</th><th>Mapa</th></tr>
+   <tr>
+    <td><b>(PERU) Fragpoint REBORN #1 | RPG Roles + Misiones Diarias + Tienda</b></td>
+    <td><span id="ip1">181.66.159.216:27017</span><br><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td>
+    <td>Cooperativo RPG</td>
+    <td id="estadoTabla">● CARGANDO...</td>
+    <td id="jugadoresTabla">-</td>
+    <td id="mapaTabla">-</td>
+   </tr>
+   <tr>
+    <td><b>FRAGPOINT REBORN #2</b></td>
+    <td><span id="ip2">MUY PRONTO:27016</span><br><button class="copy" onclick="copyIP('ip2',this)">COPIAR IP</button></td>
+    <td>Cooperativo</td>
+    <td>● EN LINEA</td><td>-</td><td>-</td>
+   </tr>
+  </table></div>
+  <div class="grid">
+   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op">
+    <h3>Descarga Sven Co-op</h3><p>Es gratis en Steam. Instálalo, abre la consola y conéctate.</p>
+    <a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Ir a Steam →</a></div>
+   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" alt="Sven Co-op">
+    <h3>Tu progreso se guarda</h3><p>Nivel, rol, habilidades, medallas, legados, misiones, Fragcoins y tu puesto en el top quedan guardados en el servidor aunque salgas.</p></div>
+   <div class="card"><h3>Descarga automática</h3><p>Los modelos de rol y las skins de arma se descargan solos al entrar, son menos de 4 MB. No necesitas instalar nada de tu lado.</p></div>
+   <div class="card"><h3>Todo con !menu</h3><p>Escribe !menu en el chat y tienes tu XP, el top 10, la votación de mapas y la web en un solo menú.</p></div>
+  </div>
+  <h3 class="subtitulo">Mapas: <span>rotación y votación</span></h3>
+  <p class="modulo">El siguiente mapa se sortea entre 59 mapas, sin repetir los últimos 15 ni la misma serie. Si el mapa no convence, se vota el cambio.</p>
+  <div class="cmd">
+   <b>!nextmap</b> ver el siguiente mapa<br>
+   <b>!rtv</b> pedir votación de cambio, si el 60% lo pide sale la elección<br>
+   <b>!nominar &lt;mapa&gt;</b> proponer un mapa para la votación
+  </div>
+ </div>
+</div>
+
+<!-- ============================================================
+     ROLES
+     ============================================================ -->
+<div class="pagina" id="roles">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Roles</h2>
+  <p class="modulo"><b>Escoge tu rol con cuidado: vas a vivir en él.</b> Conoce los cuerpos que te están esperando:</p>
+  <h3 class="subtitulo">1. Los 3 cuerpos y sus <span>habilidades</span></h3>
+  <p class="modulo">Al entrar eliges tu cuerpo apretando <b>5</b>, y lo habitas hasta el prestigio. Cada uno trae 4 habilidades que vas subiendo con tus puntos.</p>
+  <div class="grid">
+   <div class="card"><img class="rol-img" src="TANQUE.png" alt="El Tanque">
+    <h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p>
+    <ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li>
+    <li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li>
+    <li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul>
+    <button class="btn-historia" onclick="abrirHistoria('tanque')">📜 BIOGRAFÍA</button></div>
+   <div class="card"><img class="rol-img" src="ASESINO.png" alt="El Asesino">
+    <h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p>
+    <ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li>
+    <li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li>
+    <li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul>
+    <button class="btn-historia" onclick="abrirHistoria('asesino')">📜 BIOGRAFÍA</button></div>
+   <div class="card"><img class="rol-img" src="SOPORTE.png" alt="El Soporte">
+    <h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores sólidos según tus auras y un anillo de puntos de luz en el suelo que marca hasta dónde llega tu aura.</p>
+    <ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li>
+    <li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li>
+    <li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li>
+    <li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul>
+    <button class="btn-historia" onclick="abrirHistoria('soporte')">📜 BIOGRAFÍA</button></div>
+  </div>
+  <h3 class="subtitulo">2. Dominio y skin de <span>arma de clase</span></h3>
+  <p class="modulo">Cada cuerpo domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
+  <div class="grid">
+   <div class="card"><img class="arma" src="ESCOPETA.png" alt="Escopeta de Asedio">
+    <span class="tag">TANQUE</span><h3>Escopeta de Asedio</h3>
+    <ul><li><b>Empuje:</b> cada perdigón que conecta empuja al enemigo hacia atrás y hacia arriba. Los bosses no se mueven, son bosses.</li>
+    <li><b>Provocación:</b> el enemigo que golpeas se olvida de tus aliados y viene por ti.</li>
+    <li><b>Armadura por enemigo:</b> +2 AP por cada enemigo distinto que conectes, máximo +6 por disparo.</li>
+    <li><b>Skin exclusiva:</b> escopeta futurista con esfera de energía. Solo un Tanque la puede lucir.</li></ul>
+    <p>Entras, disparas, la manada sale volando y encima te recargas la armadura. Eso es ser tanque.</p></div>
+   <div class="card"><img class="arma" src="PISTOLA.PNG" alt="Pistola de Caza">
+    <span class="tag">ASESINO</span><h3>Pistola de Caza</h3>
+    <ul><li><b>Cargador de 25:</b> la pistola normal carga 17, la tuya 25. Y naces con 250 balas de 9mm.</li>
+    <li><b>Sangrado:</b> cada bala deja al enemigo sangrando 3 de daño por segundo durante 4 segundos.</li>
+    <li><b>Bala explosiva:</b> con click derecho, gasta 3 balas por disparo.</li>
+    <li><b>Skin exclusiva:</b> pistola custom que solo un Asesino puede lucir.</li></ul>
+    <p>La pistola que todos ignoran, convertida en arma de caza.</p></div>
+   <div class="card"><img class="arma" src="SOPORTE.png" alt="Medkit del Soporte">
+    <span class="tag">SOPORTE</span><h3>Medkit de Combate</h3>
+    <ul><li><b>Carga de 200:</b> cura y blinda a tus aliados a mano.</li>
+    <li><b>Revivir a mano:</b> levantas al caído con glow celeste e invencibilidad corta.</li>
+    <li><b>Skin exclusiva:</b> medkit custom que solo un Soporte puede lucir.</li></ul>
+    <p>Mientras yo esté de pie, nadie se queda atrás.</p></div>
+  </div>
+  <h3 class="subtitulo">3. Prestigio y <span>legados</span></h3>
+  <p class="modulo">Llega a nivel 100 y escribe <b>!prestigio</b>. El servidor te deja salir de tu cuerpo: vuelves a nivel 1, eliges cuerpo de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
+  <div class="tabla-wrap"><table>
+   <tr><th>Prestigio</th><th>Cap de habilidades</th><th>Bonus XP</th></tr>
+   <tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
+   <tr><td>P1</td><td>30</td><td>+10%</td></tr>
+   <tr><td>P2</td><td>35</td><td>+20%</td></tr>
+   <tr><td>P3 en adelante</td><td>40</td><td>+10% por prestigio</td></tr>
+  </table></div>
+  <div class="grid">
+   <div class="card"><img class="legado-img" src="ALIENTO.png" alt="Último Aliento">
+    <h3>Último Aliento</h3><p><b>Legado Tanque.</b> El golpe mortal te deja en 1 HP y eres invencible unos segundos con brillo rojo. Un orbe rojo con estela orbita a tu alrededor.</p>
+    <ul><li>Maestría I: invencible 5 seg, recarga 60</li><li>Maestría II: invencible 7 seg, recarga 45</li>
+    <li>Maestría III: invencible 10 seg, recarga 30 y te curas 50 HP</li></ul></div>
+   <div class="card"><img class="legado-img" src="GRACIA.png" alt="Golpe de Gracia">
+    <h3>Golpe de Gracia</h3><p><b>Legado Asesino.</b> Tu siguiente golpe mata de una a cualquier enemigo normal. Un orbe morado con estela orbita rápido a tu alrededor.</p>
+    <ul><li>Maestría I: boss x5, recarga 60</li><li>Maestría II: boss x7, recarga 45</li>
+    <li>Maestría III: boss x10, recarga 30</li></ul></div>
+   <div class="card"><img class="legado-img" src="RESURECCION.png" alt="Resurrección">
+    <h3>Resurrección</h3><p><b>Legado Soporte.</b> Automática: el aliado que muere cerca tuyo vuelve a la vida. En Maestría III desata la Onda Sagrada.</p></div>
+  </div>
+ </div>
+</div>
+
+<!-- ============================================================
+     COLECCION
+     ============================================================ -->
 <div class="pagina" id="coleccion">
  <div class="wrap">
   <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
@@ -348,252 +499,11 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
   <div class="col-grid" id="colGrid"></div>
  </div>
 </div>
+<div id="cromoZoom" onclick="fpCerrarZoom()"></div>
 
-<!-- ===== PAGINAS PENDIENTES ===== -->
-<!-- ===== SERVIDORES ===== -->
-<div class="pagina" id="servidores">
- <div class="wrap">
-  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-  <h2 class="titulo">Servidores</h2>
-  <p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
-  <div class="tabla-wrap"><table>
-   <tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th>Jugadores</th><th>Mapa</th></tr>
-   <tr>
-    <td><b>(PERU) Fragpoint REBORN #1 | RPG Roles + Misiones Diarias + Tienda</b></td>
-    <td><span id="ip1">181.66.159.216:27017</span><br><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td>
-    <td>Cooperativo RPG</td>
-    <td id="estadoTabla">● CARGANDO...</td>
-    <td id="jugadoresTabla">-</td>
-    <td id="mapaTabla">-</td>
-   </tr>
-   <tr>
-    <td><b>FRAGPOINT REBORN #2</b></td>
-    <td><span id="ip2">MUY PRONTO:27016</span><br><button class="copy" onclick="copyIP('ip2',this)">COPIAR IP</button></td>
-    <td>Cooperativo</td>
-    <td>● EN LINEA</td><td>-</td><td>-</td>
-   </tr>
-  </table></div>
-  <div class="grid">
-   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op">
-    <h3>Descarga Sven Co-op</h3><p>Es gratis en Steam. Instálalo, abre la consola y conéctate.</p>
-    <a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Ir a Steam →</a></div>
-   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" alt="Sven Co-op">
-    <h3>Tu progreso se guarda</h3><p>Nivel, rol, habilidades, medallas, legados, misiones, Fragcoins y tu puesto en el top quedan guardados en el servidor aunque salgas.</p></div>
-   <div class="card"><h3>Descarga automática</h3><p>Los modelos de rol y las skins de arma se descargan solos al entrar, son menos de 4 MB. No necesitas instalar nada de tu lado.</p></div>
-   <div class="card"><h3>Todo con !menu</h3><p>Escribe !menu en el chat y tienes tu XP, el top 10, la votación de mapas y la web en un solo menú.</p></div>
-  </div>
-  <h3 class="subtitulo">Mapas: <span>rotación y votación</span></h3>
-  <p class="modulo">El siguiente mapa se sortea entre 59 mapas, sin repetir los últimos 15 ni la misma serie. Si el mapa no convence, se vota el cambio.</p>
-  <div class="cmd">
-   <b>!nextmap</b> ver el siguiente mapa<br>
-   <b>!rtv</b> pedir votación de cambio, si el 60% lo pide sale la elección<br>
-   <b>!nominar &lt;mapa&gt;</b> proponer un mapa para la votación
-  </div>
- </div>
-</div>
-
-<!-- ===== ROLES ===== -->
-<div class="pagina" id="roles">
- <div class="wrap">
-  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-  <h2 class="titulo">Roles</h2>
-  <p class="modulo"><b>Escoge tu rol con cuidado: vas a vivir en él.</b> Conoce los cuerpos que te están esperando:</p>
-
-  <h3 class="subtitulo">1. Los 3 cuerpos y sus <span>habilidades</span></h3>
-  <p class="modulo">Al entrar eliges tu cuerpo apretando <b>5</b>, y lo habitas hasta el prestigio. Cada uno trae 4 habilidades que vas subiendo con tus puntos.</p>
-  <div class="grid">
-   <div class="card"><img class="rol-img" src="TANQUE.png" alt="El Tanque">
-    <h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p>
-    <ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li>
-    <li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li>
-    <li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul>
-    <button class="btn-historia" onclick="abrirHistoria('tanque')">📜 BIOGRAFÍA</button></div>
-   <div class="card"><img class="rol-img" src="ASESINO.png" alt="El Asesino">
-    <h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p>
-    <ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li>
-    <li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li>
-    <li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul>
-    <button class="btn-historia" onclick="abrirHistoria('asesino')">📜 BIOGRAFÍA</button></div>
-   <div class="card"><img class="rol-img" src="SOPORTE.png" alt="El Soporte">
-    <h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores sólidos según tus auras y un anillo de puntos de luz en el suelo que marca hasta dónde llega tu aura.</p>
-    <ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li>
-    <li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li>
-    <li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li>
-    <li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul>
-    <button class="btn-historia" onclick="abrirHistoria('soporte')">📜 BIOGRAFÍA</button></div>
-  </div>
-
-  <h3 class="subtitulo">2. Dominio y skin de <span>arma de clase</span></h3>
-  <p class="modulo">Cada cuerpo domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
-  <div class="grid">
-   <div class="card"><img class="arma" src="ESCOPETA.png" alt="Escopeta de Asedio">
-    <span class="tag">TANQUE</span><h3>Escopeta de Asedio</h3>
-    <ul><li><b>Empuje:</b> cada perdigón que conecta empuja al enemigo hacia atrás y hacia arriba. Los bosses no se mueven, son bosses.</li>
-    <li><b>Provocación:</b> el enemigo que golpeas se olvida de tus aliados y viene por ti.</li>
-    <li><b>Armadura por enemigo:</b> +2 AP por cada enemigo distinto que conectes, máximo +6 por disparo.</li>
-    <li><b>Skin exclusiva:</b> escopeta futurista con esfera de energía. Solo un Tanque la puede lucir.</li></ul>
-    <p>Entras, disparas, la manada sale volando y encima te recargas la armadura. Eso es ser tanque.</p></div>
-   <div class="card"><img class="arma" src="PISTOLA.PNG" alt="Pistola de Caza">
-    <span class="tag">ASESINO</span><h3>Pistola de Caza</h3>
-    <ul><li><b>Cargador de 25:</b> la pistola normal carga 17, la tuya 25. Y naces con 250 balas de 9mm.</li>
-    <li><b>Sangrado:</b> cada bala deja al enemigo sangrando 3 de daño por segundo durante 4 segundos.</li>
-    <li><b>Bala explosiva:</b> con click derecho, gasta 3 balas por disparo.</li>
-    <li><b>Skin exclusiva:</b> pistola custom que solo un Asesino puede lucir.</li></ul>
-    <p>La pistola que todos ignoran, convertida en arma de caza.</p></div>
-   <div class="card"><img class="arma" src="SOPORTE.png" alt="Medkit del Soporte">
-    <span class="tag">SOPORTE</span><h3>Medkit de Combate</h3>
-    <ul><li><b>Carga de 200:</b> cura y blinda a tus aliados a mano.</li>
-    <li><b>Revivir a mano:</b> levantas al caído con glow celeste e invencibilidad corta.</li>
-    <li><b>Skin exclusiva:</b> medkit custom que solo un Soporte puede lucir.</li></ul>
-    <p>Mientras yo esté de pie, nadie se queda atrás.</p></div>
-  </div>
-
-  <h3 class="subtitulo">3. Prestigio y <span>legados</span></h3>
-  <p class="modulo">Llega a nivel 100 y escribe <b>!prestigio</b>. El servidor te deja salir de tu cuerpo: vuelves a nivel 1, eliges cuerpo de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
-  <div class="tabla-wrap"><table>
-   <tr><th>Prestigio</th><th>Cap de habilidades</th><th>Bonus XP</th></tr>
-   <tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
-   <tr><td>P1</td><td>30</td><td>+10%</td></tr>
-   <tr><td>P2</td><td>35</td><td>+20%</td></tr>
-   <tr><td>P3 en adelante</td><td>40</td><td>+10% por prestigio</td></tr>
-  </table></div>
-  <div class="grid">
-   <div class="card"><img class="legado-img" src="ALIENTO.png" alt="Último Aliento">
-    <h3>Último Aliento</h3><p><b>Legado Tanque.</b> El golpe mortal te deja en 1 HP y eres invencible unos segundos con brillo rojo. Un orbe rojo con estela orbita a tu alrededor.</p>
-    <ul><li>Maestría I: invencible 5 seg, recarga 60</li><li>Maestría II: invencible 7 seg, recarga 45</li>
-    <li>Maestría III: invencible 10 seg, recarga 30 y te curas 50 HP</li></ul></div>
-   <div class="card"><img class="legado-img" src="GRACIA.png" alt="Golpe de Gracia">
-    <h3>Golpe de Gracia</h3><p><b>Legado Asesino.</b> Tu siguiente golpe mata de una a cualquier enemigo normal. Un orbe morado con estela orbita rápido a tu alrededor.</p>
-    <ul><li>Maestría I: boss x5, recarga 60</li><li>Maestría II: boss x7, recarga 45</li>
-    <li>Maestría III: boss x10, recarga 30</li></ul></div>
-   <div class="card"><img class="legado-img" src="RESURECCION.png" alt="Resurrección">
-    <h3>Resurrección</h3><p><b>Legado Soporte.</b> Automática: el aliado que muere cerca tuyo vuelve a la vida. En Maestría III desata la Onda Sagrada.</p></div>
-  </div>
- </div>
-</div>
-
-<!-- ===== SERVIDORES ===== -->
-<div class="pagina" id="servidores">
- <div class="wrap">
-  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-  <h2 class="titulo">Servidores</h2>
-  <p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
-  <div class="tabla-wrap"><table>
-   <tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th>Jugadores</th><th>Mapa</th></tr>
-   <tr>
-    <td><b>(PERU) Fragpoint REBORN #1 | RPG Roles + Misiones Diarias + Tienda</b></td>
-    <td><span id="ip1">181.66.159.216:27017</span><br><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td>
-    <td>Cooperativo RPG</td>
-    <td id="estadoTabla">● CARGANDO...</td>
-    <td id="jugadoresTabla">-</td>
-    <td id="mapaTabla">-</td>
-   </tr>
-   <tr>
-    <td><b>FRAGPOINT REBORN #2</b></td>
-    <td><span id="ip2">MUY PRONTO:27016</span><br><button class="copy" onclick="copyIP('ip2',this)">COPIAR IP</button></td>
-    <td>Cooperativo</td>
-    <td>● EN LINEA</td><td>-</td><td>-</td>
-   </tr>
-  </table></div>
-  <div class="grid">
-   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op">
-    <h3>Descarga Sven Co-op</h3><p>Es gratis en Steam. Instálalo, abre la consola y conéctate.</p>
-    <a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Ir a Steam →</a></div>
-   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" alt="Sven Co-op">
-    <h3>Tu progreso se guarda</h3><p>Nivel, rol, habilidades, medallas, legados, misiones, Fragcoins y tu puesto en el top quedan guardados en el servidor aunque salgas.</p></div>
-   <div class="card"><h3>Descarga automática</h3><p>Los modelos de rol y las skins de arma se descargan solos al entrar, son menos de 4 MB. No necesitas instalar nada de tu lado.</p></div>
-   <div class="card"><h3>Todo con !menu</h3><p>Escribe !menu en el chat y tienes tu XP, el top 10, la votación de mapas y la web en un solo menú.</p></div>
-  </div>
-  <h3 class="subtitulo">Mapas: <span>rotación y votación</span></h3>
-  <p class="modulo">El siguiente mapa se sortea entre 59 mapas, sin repetir los últimos 15 ni la misma serie. Si el mapa no convence, se vota el cambio.</p>
-  <div class="cmd">
-   <b>!nextmap</b> ver el siguiente mapa<br>
-   <b>!rtv</b> pedir votación de cambio, si el 60% lo pide sale la elección<br>
-   <b>!nominar &lt;mapa&gt;</b> proponer un mapa para la votación
-  </div>
- </div>
-</div>
-
-<!-- ===== ROLES ===== -->
-<div class="pagina" id="roles">
- <div class="wrap">
-  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-  <h2 class="titulo">Roles</h2>
-  <p class="modulo"><b>Escoge tu rol con cuidado: vas a vivir en él.</b> Conoce los cuerpos que te están esperando:</p>
-
-  <h3 class="subtitulo">1. Los 3 cuerpos y sus <span>habilidades</span></h3>
-  <p class="modulo">Al entrar eliges tu cuerpo apretando <b>5</b>, y lo habitas hasta el prestigio. Cada uno trae 4 habilidades que vas subiendo con tus puntos.</p>
-  <div class="grid">
-   <div class="card"><img class="rol-img" src="TANQUE.png" alt="El Tanque">
-    <h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p>
-    <ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li>
-    <li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li>
-    <li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul>
-    <button class="btn-historia" onclick="abrirHistoria('tanque')">📜 BIOGRAFÍA</button></div>
-   <div class="card"><img class="rol-img" src="ASESINO.png" alt="El Asesino">
-    <h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p>
-    <ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li>
-    <li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li>
-    <li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul>
-    <button class="btn-historia" onclick="abrirHistoria('asesino')">📜 BIOGRAFÍA</button></div>
-   <div class="card"><img class="rol-img" src="SOPORTE.png" alt="El Soporte">
-    <h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores sólidos según tus auras y un anillo de puntos de luz en el suelo que marca hasta dónde llega tu aura.</p>
-    <ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li>
-    <li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li>
-    <li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li>
-    <li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul>
-    <button class="btn-historia" onclick="abrirHistoria('soporte')">📜 BIOGRAFÍA</button></div>
-  </div>
-
-  <h3 class="subtitulo">2. Dominio y skin de <span>arma de clase</span></h3>
-  <p class="modulo">Cada cuerpo domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
-  <div class="grid">
-   <div class="card"><img class="arma" src="ESCOPETA.png" alt="Escopeta de Asedio">
-    <span class="tag">TANQUE</span><h3>Escopeta de Asedio</h3>
-    <ul><li><b>Empuje:</b> cada perdigón que conecta empuja al enemigo hacia atrás y hacia arriba. Los bosses no se mueven, son bosses.</li>
-    <li><b>Provocación:</b> el enemigo que golpeas se olvida de tus aliados y viene por ti.</li>
-    <li><b>Armadura por enemigo:</b> +2 AP por cada enemigo distinto que conectes, máximo +6 por disparo.</li>
-    <li><b>Skin exclusiva:</b> escopeta futurista con esfera de energía. Solo un Tanque la puede lucir.</li></ul>
-    <p>Entras, disparas, la manada sale volando y encima te recargas la armadura. Eso es ser tanque.</p></div>
-   <div class="card"><img class="arma" src="PISTOLA.PNG" alt="Pistola de Caza">
-    <span class="tag">ASESINO</span><h3>Pistola de Caza</h3>
-    <ul><li><b>Cargador de 25:</b> la pistola normal carga 17, la tuya 25. Y naces con 250 balas de 9mm.</li>
-    <li><b>Sangrado:</b> cada bala deja al enemigo sangrando 3 de daño por segundo durante 4 segundos.</li>
-    <li><b>Bala explosiva:</b> con click derecho, gasta 3 balas por disparo.</li>
-    <li><b>Skin exclusiva:</b> pistola custom que solo un Asesino puede lucir.</li></ul>
-    <p>La pistola que todos ignoran, convertida en arma de caza.</p></div>
-   <div class="card"><img class="arma" src="SOPORTE.png" alt="Medkit del Soporte">
-    <span class="tag">SOPORTE</span><h3>Medkit de Combate</h3>
-    <ul><li><b>Carga de 200:</b> cura y blinda a tus aliados a mano.</li>
-    <li><b>Revivir a mano:</b> levantas al caído con glow celeste e invencibilidad corta.</li>
-    <li><b>Skin exclusiva:</b> medkit custom que solo un Soporte puede lucir.</li></ul>
-    <p>Mientras yo esté de pie, nadie se queda atrás.</p></div>
-  </div>
-
-  <h3 class="subtitulo">3. Prestigio y <span>legados</span></h3>
-  <p class="modulo">Llega a nivel 100 y escribe <b>!prestigio</b>. El servidor te deja salir de tu cuerpo: vuelves a nivel 1, eliges cuerpo de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
-  <div class="tabla-wrap"><table>
-   <tr><th>Prestigio</th><th>Cap de habilidades</th><th>Bonus XP</th></tr>
-   <tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
-   <tr><td>P1</td><td>30</td><td>+10%</td></tr>
-   <tr><td>P2</td><td>35</td><td>+20%</td></tr>
-   <tr><td>P3 en adelante</td><td>40</td><td>+10% por prestigio</td></tr>
-  </table></div>
-  <div class="grid">
-   <div class="card"><img class="legado-img" src="ALIENTO.png" alt="Último Aliento">
-    <h3>Último Aliento</h3><p><b>Legado Tanque.</b> El golpe mortal te deja en 1 HP y eres invencible unos segundos con brillo rojo. Un orbe rojo con estela orbita a tu alrededor.</p>
-    <ul><li>Maestría I: invencible 5 seg, recarga 60</li><li>Maestría II: invencible 7 seg, recarga 45</li>
-    <li>Maestría III: invencible 10 seg, recarga 30 y te curas 50 HP</li></ul></div>
-   <div class="card"><img class="legado-img" src="GRACIA.png" alt="Golpe de Gracia">
-    <h3>Golpe de Gracia</h3><p><b>Legado Asesino.</b> Tu siguiente golpe mata de una a cualquier enemigo normal. Un orbe morado con estela orbita rápido a tu alrededor.</p>
-    <ul><li>Maestría I: boss x5, recarga 60</li><li>Maestría II: boss x7, recarga 45</li>
-    <li>Maestría III: boss x10, recarga 30</li></ul></div>
-   <div class="card"><img class="legado-img" src="RESURECCION.png" alt="Resurrección">
-    <h3>Resurrección</h3><p><b>Legado Soporte.</b> Automática: el aliado que muere cerca tuyo vuelve a la vida. En Maestría III desata la Onda Sagrada.</p></div>
-  </div>
- </div>
-</div>
-
+<!-- ============================================================
+     PAGINAS PENDIENTES
+     ============================================================ -->
 <div class="pagina" id="misiones"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Misiones</h2><p class="modulo">En construcción.</p></div></div>
 <div class="pagina" id="tienda"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Tienda</h2><p class="modulo">En construcción.</p></div></div>
 <div class="pagina" id="competencia"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Competencia</h2><p class="modulo">En construcción.</p></div></div>
@@ -602,7 +512,9 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 <div class="pagina" id="comunidad"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Comunidad</h2><p class="modulo">En construcción.</p></div></div>
 <div class="pagina" id="noticias"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Noticias</h2><p class="modulo">En construcción.</p></div></div>
 
-<!-- ===== MODAL BIOGRAFIAS ===== -->
+<!-- ============================================================
+     MODAL BIOGRAFIAS
+     ============================================================ -->
 <div class="modal-fondo" id="modalHistoria" onclick="if(event.target===this)cerrarHistoria()">
  <div class="modal">
   <button class="modal-cerrar" onclick="cerrarHistoria()">✕</button>
@@ -618,7 +530,10 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
   <div id="histExtra"></div>
  </div>
 </div>
- 
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
 <footer>
  <div class="foot-wrap">
   <div class="foot-grid">
@@ -723,6 +638,10 @@ function fpFlag(nombre){
  var p=fpProg();
  if(!p.flags[nombre]){p.flags[nombre]=1;fpProgGuardar();fpRevisarCartas(false);}
 }
+
+// ============================================================
+// COLECCION: pintar el album
+// ============================================================
 var fpRolAlbum='tanque';
 function fpAlbum(rol){fpRolAlbum=rol;fpPintarColeccion();}
 function fpPintarColeccion(){
@@ -737,7 +656,7 @@ function fpPintarColeccion(){
   +'Serie '+fpRolAlbum.toUpperCase()+': '+tengo+' de 9 · Total: '+p.cartas.length+' de 27 · Visitas: '+p.visitas;
  document.getElementById('colGrid').innerHTML=deRol.map(function(c,i){
   var tiene=p.cartas.indexOf(c.id)>-1;
-  return '<div class="cromo '+c.r+(tiene?'':' bloqueada')+'">'
+  return '<div class="cromo '+c.r+(tiene?'':' bloqueada')+'" onclick="fpZoom(\''+c.id+'\')">'
    +'<div class="c-nombre">'+c.n+'</div>'
    +'<div class="c-arte"><img src="'+c.img+'" alt="'+c.n+'"></div>'
    +'<div class="c-pie"><span>FRAGPOINT</span><span class="c-rareza">'+c.r.toUpperCase()+'</span></div>'
@@ -745,6 +664,29 @@ function fpPintarColeccion(){
    +'<div class="c-pista">'+(tiene?'Desbloqueada.':c.pista)+'</div></div>';
  }).join('');
 }
+
+// ============================================================
+// COLECCION: zoom al hacer clic
+// ============================================================
+function fpZoom(id){
+ var c=FP_CARTAS.filter(function(x){return x.id===id})[0];
+ if(!c)return;
+ var p=fpProg(),tiene=p.cartas.indexOf(c.id)>-1;
+ var i=FP_CARTAS.filter(function(x){return x.rol===c.rol}).indexOf(c);
+ document.getElementById('cromoZoom').innerHTML=
+  '<div class="cromo '+c.r+(tiene?'':' bloqueada')+'">'
+  +'<div class="c-nombre">'+c.n+'</div>'
+  +'<div class="c-arte"><img src="'+c.img+'" alt="'+c.n+'"></div>'
+  +'<div class="c-pie"><span>FRAGPOINT</span><span class="c-rareza">'+c.r.toUpperCase()+'</span></div>'
+  +'<div class="c-pie"><span>'+(i+1)+' de 9</span><span>Serie '+c.rol+'</span></div>'
+  +'<div class="c-pista">'+(tiene?'Desbloqueada.':c.pista)+'</div></div>';
+ document.getElementById('cromoZoom').classList.add('abierto');
+}
+function fpCerrarZoom(){
+ document.getElementById('cromoZoom').classList.remove('abierto');
+ document.getElementById('cromoZoom').innerHTML='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fpCerrarZoom();});
 
 // ============================================================
 // LOGIN
