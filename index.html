@@ -145,6 +145,46 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
  box-shadow:none}
 /* Brillo holografico al pasar el mouse, solo desbloqueadas */
 .cromo:not(.bloqueada) .c-arte::after{content:"";position:absolute;inset:0;
+/* Escarcha plateada y dorada al pasar el mouse */
+.cromo{cursor:zoom-in}
+.cromo.plateada:not(.bloqueada) .c-arte::before,
+.cromo.dorada:not(.bloqueada) .c-arte::before{
+ content:"";position:absolute;inset:-40%;z-index:2;pointer-events:none;opacity:0;
+ transition:opacity .35s;background-size:90px 90px,130px 130px,70px 70px}
+.cromo.plateada:not(.bloqueada) .c-arte::before{
+ background-image:
+  radial-gradient(circle,#ffffff 1.6px,transparent 2.4px),
+  radial-gradient(circle,#dbe7f5 1.2px,transparent 2px),
+  radial-gradient(circle,#ffffff 1px,transparent 1.8px);
+ background-position:0 0,34px 52px,62px 18px}
+.cromo.dorada:not(.bloqueada) .c-arte::before{
+ background-image:
+  radial-gradient(circle,#ffe27a 1.8px,transparent 2.6px),
+  radial-gradient(circle,#f5c518 1.3px,transparent 2.1px),
+  radial-gradient(circle,#fff3b0 1px,transparent 1.8px);
+ background-position:0 0,34px 52px,62px 18px}
+.cromo.plateada:not(.bloqueada):hover .c-arte::before,
+.cromo.dorada:not(.bloqueada):hover .c-arte::before{
+ opacity:1;animation:escarcha 1.6s linear infinite}
+@keyframes escarcha{
+ 0%{transform:translateY(0) rotate(0deg);filter:brightness(1)}
+ 50%{filter:brightness(1.9)}
+ 100%{transform:translateY(46px) rotate(2deg);filter:brightness(1)}}
+/* La barra brillosa toma el color de la rareza */
+.cromo.plateada:not(.bloqueada) .c-arte::after{
+ background:linear-gradient(115deg,transparent 28%,rgba(232,238,246,.45) 48%,transparent 64%)}
+.cromo.dorada:not(.bloqueada) .c-arte::after{
+ background:linear-gradient(115deg,transparent 28%,rgba(255,226,122,.5) 48%,transparent 64%)}
+/* Zoom de estampita */
+#cromoZoom{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);
+ align-items:center;justify-content:center;padding:20px}
+#cromoZoom.abierto{display:flex}
+#cromoZoom .cromo{width:min(360px,92vw);cursor:zoom-out;animation:zoomEntra .3s ease}
+#cromoZoom .cromo:hover{transform:none}
+#cromoZoom .c-nombre{font-size:19px;padding:9px 12px}
+#cromoZoom .c-pie{font-size:13px}
+#cromoZoom .c-pista{font-size:13px;min-height:0}
+@keyframes zoomEntra{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 48%,transparent 62%);
  transform:translateX(-120%);transition:transform .7s}
 .cromo:not(.bloqueada):hover .c-arte::after{transform:translateX(120%)}
