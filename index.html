@@ -1703,6 +1703,8 @@ setInterval(function(){
 // MUSICA Y SONIDOS
 // ============================================================
 var musica=document.getElementById('musicaFondo');
+var MUSICAS_PORTAL=['musica.mp3','musica2.mp3']; // <-- NUEVO
+musica.src=MUSICAS_PORTAL[Math.floor(Math.random()*MUSICAS_PORTAL.length)]; // <-- NUEVO
 var musicaHistoria=document.getElementById('musicaHistoria');
 var clickS=document.getElementById('sonidoClick');
 var hoverS=document.getElementById('sonidoHover');
