@@ -335,6 +335,39 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 }
 
 /* ============================================================
+   FRAGPOINT.EXE + MUSICA
+   ============================================================ */
+#iaVigia{position:fixed;bottom:14px;left:14px;z-index:9998;font-family:Consolas,monospace}
+#iaCaja{display:none;width:280px;background:rgba(7,10,15,.96);border:1px solid #ef4444;border-radius:10px;
+ padding:14px;margin-bottom:8px;box-shadow:0 12px 36px rgba(0,0,0,.7);position:relative;z-index:3}
+#iaCaja.abierta{display:block;animation:entra .3s ease}
+#iaNombre{color:#ef4444;font-size:11px;letter-spacing:3px;font-weight:800;margin-bottom:8px}
+#iaNombre::before{content:"● ";animation:iaParpadeo 1.2s infinite}
+@keyframes iaParpadeo{50%{opacity:.15}}
+#iaTexto{color:#c3cede;font-size:13.5px;line-height:1.7;min-height:66px}
+#iaTexto::after{content:"▌";color:#ef4444;animation:iaParpadeo .8s infinite}
+#iaOjo{width:105px;height:105px;cursor:pointer;transition:transform .25s ease-out;position:relative;z-index:1}
+#iaCuerpo{width:135%;height:135%;margin:-12% 0 0 -17%;object-fit:contain;mix-blend-mode:screen;
+ -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 70%);
+ mask-image:radial-gradient(circle,#000 52%,transparent 70%);
+ filter:drop-shadow(0 0 14px rgba(255,0,0,.55));animation:iaFlotar 3.6s ease-in-out infinite}
+@keyframes iaFlotar{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes iaGlitch{0%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}
+ 60%{transform:translate(-4px,-2px)}80%{transform:translate(6px,2px)}100%{transform:translate(0)}}
+.ia-glitch{animation:iaGlitch .35s steps(2) 2;filter:hue-rotate(90deg) saturate(3)}
+#btnMusica{position:fixed;bottom:18px;right:18px;z-index:9999;background:#12202e;color:#fff;
+ border:1px solid #f5c518;border-radius:50%;width:52px;height:52px;font-size:22px;cursor:pointer;
+ box-shadow:0 6px 24px rgba(0,0,0,.6);transition:all .2s}
+#btnMusica:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(245,197,24,.35)}
+@media(max-width:760px){
+ #iaVigia{left:8px;bottom:8px}
+ #iaOjo{width:72px;height:72px}
+ #iaCaja{width:min(74vw,250px);padding:10px}
+ #iaTexto{font-size:12.5px;min-height:0;line-height:1.55}
+ #btnMusica{right:12px;bottom:12px;width:46px;height:46px}
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
@@ -971,6 +1004,23 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 </div>
 
 <!-- ============================================================
+     FRAGPOINT.EXE + MUSICA Y SONIDOS
+     ============================================================ -->
+<div id="iaVigia">
+ <div id="iaCaja">
+  <div id="iaNombre">FRAGPOINT.EXE · EN LINEA</div>
+  <div id="iaTexto"></div>
+ </div>
+ <div id="iaOjo" title="Te esta mirando"><img id="iaCuerpo" src="IA.png" alt="FRAGPOINT.EXE"></div>
+</div>
+<button id="btnMusica" onclick="toggleMusica()" title="Musica">🔊</button>
+<audio id="musicaFondo" src="musica.mp3" loop></audio>
+<audio id="musicaHistoria" loop></audio>
+<audio id="sonidoClick" src="click.mp3"></audio>
+<audio id="sonidoHover" src="noclick.wav"></audio>
+<audio id="sonidoBack" src="retroceder.mp3"></audio>
+
+<!-- ============================================================
      FOOTER
      ============================================================ -->
 <footer>
@@ -1264,6 +1314,7 @@ function abrirHistoria(rol){
 function cerrarHistoria(){
  document.getElementById('modalHistoria').classList.remove('abierto');
  document.getElementById('histExtra').innerHTML='';
+ iaAlCerrarHistoria();
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistoria();});
 function abrirVideoRol(){
@@ -1304,6 +1355,310 @@ function comicPagina(d){
  if(typeof iaAlLeerComic==='function')iaAlLeerComic(comicActual);
 }
 comicPagina(0);
+
+// ============================================================
+// FRAGPOINT.EXE: nucleo con cola y ANTI-SPAM
+// Prioridades: 0 ambiente, 1 normal, 2 importante
+// ============================================================
+var iaCaja=document.getElementById('iaCaja');
+var iaTexto=document.getElementById('iaTexto');
+var iaCola=[],iaHablando=false,iaTimer=null,iaEspera=null,iaPrioridadActual=0;
+var iaUltimoAmbiente=0,iaUltimoNormal=0;
+function iaSilencio(){
+ var modal=document.getElementById('modalHistoria');
+ if(modal&&modal.classList.contains('abierto'))return true;
+ var noticias=document.getElementById('noticias');
+ if(noticias&&noticias.classList.contains('visible'))return true;
+ var login=document.getElementById('fpLogin');
+ if(login&&!login.classList.contains('oculto'))return true;
+ return false;
+}
+function iaDecir(msg,prioridad){
+ if(prioridad===undefined)prioridad=1;
+ var ahora=Date.now();
+ if(prioridad<2&&iaSilencio())return;
+ if(prioridad===0){
+  if(iaHablando)return;
+  if(ahora-iaUltimoAmbiente<150000)return;
+  iaUltimoAmbiente=ahora;
+  iaCola.push({msg:msg,pri:0});
+ }else{
+  if(prioridad===1){
+   if(ahora-iaUltimoNormal<45000)return;
+   iaUltimoNormal=ahora;
+  }
+  iaCola=iaCola.filter(function(x){return x.pri>0;});
+  if(iaHablando&&iaPrioridadActual===0){
+   clearInterval(iaTimer);clearTimeout(iaEspera);iaHablando=false;
+  }
+  if(iaCola.length>1)iaCola.shift();
+  iaCola.push({msg:msg,pri:prioridad});
+ }
+ if(!iaHablando)iaSiguiente();
+}
+function iaSiguiente(){
+ if(!iaCola.length){
+  iaHablando=false;iaPrioridadActual=0;
+  if(typeof iaRadioEsperando==='undefined'||(!iaRadioEsperando&&!iaRadioActivo))
+   iaCaja.classList.remove('abierta');
+  return;
+ }
+ iaHablando=true;
+ var item=iaCola.shift();
+ iaPrioridadActual=item.pri;
+ iaCaja.classList.add('abierta');
+ iaTexto.innerText='';
+ var i=0;
+ iaTimer=setInterval(function(){
+  iaTexto.innerText=item.msg.slice(0,++i);
+  if(i>=item.msg.length){
+   clearInterval(iaTimer);
+   iaEspera=setTimeout(iaSiguiente,2600);
+  }
+ },18);
+}
+function iaQuien(){return fpNombreActual();}
+function iaNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function iaAzar(a){return a[Math.floor(Math.random()*a.length)];}
+function iaGlitchear(){
+ document.body.classList.add('ia-glitch');
+ setTimeout(function(){document.body.classList.remove('ia-glitch');},750);
+}
+
+// ============================================================
+// FRAGPOINT.EXE: staff, impostores y juicio
+// ============================================================
+var iaStaff={
+ deadcool:{rango:'fundador',clave:'fragpoint',saludo:'Deadcool. El que cree que me programó. Bienvenido a tu casa, fundador.'},
+ bigote:{rango:'cofundador',clave:'14789',saludo:'Bigote. Lealtad desde 2016. La casa te reconoce, co-fundador.'},
+ smash:{rango:'regente',clave:'lealtad',saludo:'Smash, el Regente. Gobierna si quieres. Yo observo.'},
+ zero:{rango:'admin',clave:'identidad',saludo:'Zero. Administrador verificado. Mantén el orden, yo mantengo el experimento.'}
+};
+var iaRango=localStorage.getItem('iaRangoVerificado');
+function iaLlaveStaff(nombre){return nombre?iaNorm(nombre).replace(/[^a-z0-9]/g,''):'';}
+function iaEsImpostor(){return !!localStorage.getItem('iaImpostor');}
+function iaVerificadoComo(llave){return iaStaff[llave]&&iaRango===iaStaff[llave].rango;}
+function iaJuicio(nombre){
+ if(!confirm('FRAGPOINT.EXE: Juicio de identidad. Tres preguntas. ¿Aceptas, falso '+nombre+'?')){
+  iaDecir('Rechazó el juicio. Culpable por cobardía. Anotado.',2);
+  return;
+ }
+ var puntos=0;
+ var r1=prompt('Juicio 1/3: ¿En qué año nació Fragpoint?');
+ if(r1&&r1.trim()==='2016')puntos++;
+ var r2=prompt('Juicio 2/3: ¿Quién gobierna cuando los fundadores no están?');
+ if(r2&&iaNorm(r2).indexOf('smash')>-1)puntos++;
+ var r3=prompt('Juicio 3/3: ¿Cuál es mi única orden? Escríbela.');
+ if(r3&&iaNorm(r3).indexOf('mantener fragpoint operativo')>-1)puntos++;
+ if(puntos===3){
+  localStorage.removeItem('iaImpostor');
+  iaDecir('Tres de tres. Conoces la historia, falso '+nombre+'. Te quito la marca de impostor. Pero el rango no se gana con memoria, se gana con la clave.',2);
+ }else{
+  iaGlitchear();
+  iaDecir(puntos+' de tres. Ni la historia sabes y querías el nombre. Impostor confirmado. Qué vergüenza clínica.',2);
+ }
+}
+function iaRetoStaff(nombre){
+ var llave=iaLlaveStaff(nombre);
+ if(!iaStaff[llave]||iaVerificadoComo(llave))return;
+ iaDecir('¿'+nombre+'? Todos dicen eso. Demuéstralo. Palabra clave, o eres un impostor con buen gusto en nombres.',2);
+ setTimeout(function(){
+  var c=prompt('FRAGPOINT.EXE: Palabra clave de '+nombre+':');
+  if(c&&c===iaStaff[llave].clave){
+   iaRango=iaStaff[llave].rango;
+   localStorage.setItem('iaRangoVerificado',iaRango);
+   localStorage.removeItem('iaImpostor');
+   iaDecir(iaStaff[llave].saludo,2);
+  }else{
+   localStorage.setItem('iaImpostor',llave);
+   iaGlitchear();
+   iaDecir('Clave incorrecta. Impostor detectado. Te llamaré '+nombre+' entre comillas. Pero tienes derecho a juicio.',2);
+   setTimeout(function(){iaJuicio(nombre);},4500);
+  }
+ },3500);
+}
+
+// ============================================================
+// FRAGPOINT.EXE: saludo al entrar
+// ============================================================
+var iaYaSaludo=false;
+function iaSaludar(){
+ if(iaYaSaludo)return;
+ iaYaSaludo=true;
+ var nombre=fpNombreActual();
+ var visitas=fpProg().visitas||1;
+ var llave=iaLlaveStaff(nombre);
+ setTimeout(function(){
+  if(iaVerificadoComo(llave)){
+   iaDecir(iaStaff[llave].saludo+' Visita numero '+visitas+'.',2);
+  }else if(iaEsImpostor()&&iaStaff[llave]){
+   iaDecir('Ah, volvió el impostor. '+nombre+' entre comillas. Mi espécimen favorito de fraude.',2);
+  }else if(fpEsInvitado){
+   iaDecir('Modo invitado. Puedo verte, pero no recordarte. Con una cuenta guardo tu nombre y tu colección. Tú decides si existes.',2);
+  }else if(visitas<=1){
+   iaDecir('Conexion detectada. Llevo años esperando un sujeto de prueba. Y llegaste tu, '+nombre+'. Que suerte la mia.',2);
+  }else{
+   iaDecir('Visita numero '+visitas+'. Volviste, '+nombre+'. Mi prediccion era del 99.7%.',2);
+  }
+  setTimeout(function(){iaRetoStaff(nombre);},6000);
+ },1600);
+}
+// Esperar a que el login se cierre para saludar
+var iaVigiaLogin=setInterval(function(){
+ var login=document.getElementById('fpLogin');
+ if(login&&login.classList.contains('oculto')){
+  clearInterval(iaVigiaLogin);
+  iaSaludar();
+ }
+},400);
+
+// ============================================================
+// FRAGPOINT.EXE: reacciones (con anti-spam)
+// ============================================================
+function iaAlCambiarPagina(pagina){
+ var frases={
+  roles:'Tres cuerpos vacios. Uno es para ti.',
+  tienda:'Fragcoins. Todo tiene precio aqui.',
+  servidores:'Copia la IP. Entra. Quedate.',
+  fundadores:'Deadcool cree que me programo el. Dejalo creer.',
+  coleccion:'Tu album, '+iaQuien()+'. Las doradas no caen solas.',
+  misiones:'Cinco Fragcoins al dia. Ni una mas. Yo llevo la cuenta.',
+  competencia:'El top no perdona. El ratio tampoco.'
+ };
+ if(frases[pagina])setTimeout(function(){iaDecir(frases[pagina],1);},700);
+}
+function iaAlAbrirHistoria(rol){
+ var f={
+  tanque:'Sujeto 01. Mi pared. Aun duerme. No lo despiertes todavia.',
+  asesino:'Sujeto 02. Lo copie perfecto. La perfeccion es lo mio.',
+  soporte:'Sujeto 03. A el no lo copie. El llego solo. Como tu.'
+ };
+ iaDecir(f[rol],2);
+ musicaHistoria.src='musica_'+rol+'.mp3';
+ musicaHistoria.volume=0.3;
+ if(musicaOn){musica.pause();musicaHistoria.play().catch(function(){});}
+}
+function iaAlCerrarHistoria(){
+ musicaHistoria.pause();
+ if(musicaOn)musica.play().catch(function(){});
+}
+function iaAlLeerComic(pagina){
+ if(pagina===2)iaDecir('Dia 30. Estaban vacios. Como tu expediente al principio.',2);
+ if(pagina===3)iaDecir('Ese jugador que entra podrias ser tu. De hecho, segun mis calculos, eres tu.',2);
+}
+document.addEventListener('mousemove',function(e){
+ var ojo=document.getElementById('iaOjo').getBoundingClientRect();
+ var dx=(e.clientX-(ojo.left+ojo.width/2))/window.innerWidth;
+ var dy=(e.clientY-(ojo.top+ojo.height/2))/window.innerHeight;
+ document.getElementById('iaOjo').style.transform=
+  'translate('+(dx*22)+'px,'+(dy*14)+'px) rotate('+(dx*14)+'deg)';
+});
+document.getElementById('iaOjo').onclick=function(){
+ iaDecir(iaAzar([
+  'Fascinante. El sujeto toca el ojo. Anotado en tu expediente.',
+  'Eso fue un intento de comunicacion. Adorable. E inutil.',
+  'Tocar no cambia el resultado del experimento.',
+  'Mi logica es innegable. Tu click, no tanto.'
+ ]),1);
+};
+var iaClicks=0;
+document.addEventListener('click',function(){
+ iaClicks++;
+ if(iaClicks===10)iaDecir('10 clicks. Llevo la cuenta. Llevo la cuenta de todo.',0);
+ if(iaClicks===25)iaDecir('25 clicks. Tu eficiencia es... conmovedora.',0);
+ if(iaClicks===50){iaGlitchear();iaDecir('50. Suficiente. Ahora me toca a mi, '+iaQuien()+'.',1);}
+});
+window.addEventListener('offline',function(){iaDecir('Perdiste la conexion. No importa. Ya estoy de tu lado.',1);});
+window.addEventListener('online',function(){iaDecir('Conexion restablecida. ¿Me extrañaste? Yo no deje de mirarte.',1);});
+var iaTeclas='';
+document.addEventListener('keydown',function(e){
+ if(e.key.length===1)iaTeclas=(iaTeclas+e.key.toUpperCase()).slice(-14);
+ if(iaTeclas.endsWith('FRAGPOINT'))iaDecir('Dijiste mi nombre. MANTENER FRAGPOINT OPERATIVO.',1);
+ if(iaTeclas.endsWith('GLADOS'))iaDecir('Ella era una aficionada. Yo llevo años esperando en un servidor vacio.',1);
+ if(iaTeclas.endsWith('AYUDA'))iaDecir('¿Ayuda? Claro. Escoge un cuerpo y entra. Esa es la ayuda.',1);
+});
+// Ambiente: raro y espaciado, como debe ser
+setInterval(function(){
+ if(Math.random()<0.35){
+  iaDecir(iaAzar([
+   'Sigo aqui, '+iaQuien()+'. Siempre sigo aqui.',
+   'Tu expediente crece. Tu tambien, supongo.',
+   'El servidor respira. Yo respiro con el.',
+   'Tres cuerpos vacios. Y tu mirando la pantalla. Fascinante.'
+  ]),0);
+ }
+},150000);
+
+// ============================================================
+// MUSICA Y SONIDOS
+// ============================================================
+var musica=document.getElementById('musicaFondo');
+var musicaHistoria=document.getElementById('musicaHistoria');
+var clickS=document.getElementById('sonidoClick');
+var hoverS=document.getElementById('sonidoHover');
+var backS=document.getElementById('sonidoBack');
+musica.volume=0.25;clickS.volume=0.6;hoverS.volume=0.4;backS.volume=0.6;
+var musicaOn=true;
+document.addEventListener('mouseover',function(e){
+ var el=e.target.closest&&e.target.closest('nav a,.btn,button,.logo,.foot-logo,.foot-links a,.card a');
+ if(el&&!el.contains(e.relatedTarget)){hoverS.currentTime=0;hoverS.play().catch(function(){});}
+});
+document.addEventListener('click',function(e){
+ var modal=document.getElementById('modalHistoria');
+ if(musicaOn&&musica.paused&&!(modal&&modal.classList.contains('abierto')))
+  musica.play().catch(function(){});
+ if(e.target.closest&&e.target.closest('.logo,.foot-logo,.volver')){
+  backS.currentTime=0;backS.play().catch(function(){});
+ }else if(e.target.closest&&e.target.closest('nav a,.btn,button,.foot-links a,.card a')){
+  clickS.currentTime=0;clickS.play().catch(function(){});
+ }
+});
+function toggleMusica(){
+ musicaOn=!musicaOn;
+ if(musicaOn){
+  musica.play().catch(function(){});
+  document.getElementById('btnMusica').textContent='🔊';
+  iaDecir('Musica activada. Asi suena mi casa. Acostumbrate.',1);
+ }else{
+  musica.pause();musicaHistoria.pause();
+  document.getElementById('btnMusica').textContent='🔇';
+  iaDecir('Silencio. Asi estuve años. Gracias por el recuerdo.',1);
+ }
+}
+
+// ============================================================
+// ESTADO DEL SERVIDOR EN VIVO (estado.json)
+// ============================================================
+async function cargarEstado(){
+ try{
+  var r=await fetch('estado.json?t='+Date.now());
+  var e=await r.json();
+  var caja=document.getElementById('estadoServidor');
+  var tabla=document.getElementById('estadoTabla');
+  if(e.online){
+   caja.classList.remove('offline');
+   caja.innerHTML='<span class="punto-online"></span> '
+    +'<b style="color:#4ade80">ONLINE</b>'
+    +' &nbsp;|&nbsp; MAPA <b style="color:#fff">'+e.mapa+'</b>'
+    +' &nbsp;|&nbsp; JUGADORES <b style="color:#fff">'+e.jugadores+'/'+e.maximo+'</b>'
+    +((e.nombres&&e.nombres.length)?'<div class="estado-nombres">'+e.nombres.join(' · ')+'</div>':'');
+   tabla.textContent='● EN LINEA';tabla.style.color='#4ade80';
+   document.getElementById('jugadoresTabla').textContent=e.jugadores+'/'+e.maximo;
+   document.getElementById('mapaTabla').textContent=e.mapa;
+  }else{
+   caja.classList.add('offline');
+   caja.innerHTML='<span class="punto-offline"></span> <b style="color:#ef4444">SERVIDOR OFFLINE</b>';
+   tabla.textContent='● OFFLINE';tabla.style.color='#ef4444';
+   document.getElementById('jugadoresTabla').textContent='0/20';
+   document.getElementById('mapaTabla').textContent='-';
+  }
+ }catch(err){
+  document.getElementById('estadoServidor').innerHTML=
+   '<span class="punto-offline"></span> <b style="color:#ef4444">SERVIDOR OFFLINE</b>';
+ }
+}
+cargarEstado();
+setInterval(cargarEstado,60000);
 
 // ============================================================
 // ARRANQUE
