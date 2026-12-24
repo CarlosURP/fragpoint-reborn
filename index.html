@@ -368,6 +368,28 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 }
 
 /* ============================================================
+   EXPEDIENTE ORIGEN Y SIMULACIONES
+   ============================================================ */
+.exp-cap{color:#f5c518;letter-spacing:3px;font-size:11px;font-weight:800;text-transform:uppercase;margin:26px 0 4px}
+.exp-titulo{color:#f0f6fc;font-size:20px;font-weight:800;margin:0 0 8px}
+.exp-texto{color:#c3cede;line-height:1.85}
+.exp-img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #2c4258;margin:10px 0 4px}
+.exp-volver{background:transparent;color:#8b9bb4;border:1px solid #334155;border-radius:6px;
+ padding:9px 18px;cursor:pointer;font-family:inherit;font-weight:700;margin-top:24px}
+.exp-volver:hover{color:#fff;border-color:#f5c518}
+.sim-juego{background:#070a0f;border:1px solid #ff2222;border-radius:10px;padding:26px;
+ text-align:center;font-family:Consolas,monospace;margin-top:6px}
+.sim-radio{color:#ff5555;letter-spacing:3px;font-size:12px;font-weight:800}
+.sim-senal{color:#4ade80;font-size:26px;letter-spacing:6px;margin:8px 0}
+.sim-cuarto{color:#c3cede;line-height:1.85;font-size:15px}
+.sim-estado{color:#64748b;letter-spacing:2px;font-size:12px;margin:14px 0}
+.sim-alerta{color:#ff5555;font-weight:800;letter-spacing:1px}
+.sim-btn{background:#1a0505;color:#ff8888;border:1px solid #ff2222;border-radius:7px;
+ padding:12px 18px;font-family:inherit;font-weight:800;letter-spacing:1px;cursor:pointer;margin:4px}
+.sim-btn:hover{background:#ff2222;color:#000}
+.sim-dirs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;max-width:420px;margin:10px auto 0}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
@@ -1333,10 +1355,11 @@ function abrirVideoRol(){
  fpFlag('video_'+rolActual);
 }
 function cerrarExtra(){
-   document.getElementById('histExtra').innerHTML='';
-   var modal=document.getElementById('modalHistoria');
-   if(musicaOn&&modal.classList.contains('abierto'))
-   musicaHistoria.play().catch(function(){});
+ simAudioParar();
+ document.getElementById('histExtra').innerHTML='';
+ var modal=document.getElementById('modalHistoria');
+ if(musicaOn&&modal.classList.contains('abierto'))
+  musicaHistoria.play().catch(function(){});
 }
 
 // ============================================================
@@ -1606,10 +1629,12 @@ var backS=document.getElementById('sonidoBack');
 musica.volume=0.25;clickS.volume=0.6;hoverS.volume=0.4;backS.volume=0.6;
 var musicaOn=true;
 document.addEventListener('mouseover',function(e){
+ if(e.target.closest&&e.target.closest('.sim-juego'))return;
  var el=e.target.closest&&e.target.closest('nav a,.btn,button,.logo,.foot-logo,.foot-links a,.card a');
  if(el&&!el.contains(e.relatedTarget)){hoverS.currentTime=0;hoverS.play().catch(function(){});}
 });
 document.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('.sim-juego'))return;
  var modal=document.getElementById('modalHistoria');
  if(musicaOn&&musica.paused&&!(modal&&modal.classList.contains('abierto')))
   musica.play().catch(function(){});
@@ -1666,6 +1691,294 @@ async function cargarEstado(){
 cargarEstado();
 setInterval(cargarEstado,60000);
 
+// ============================================================
+// EXPEDIENTE: ORIGEN
+// ============================================================
+var ORIGENES={
+ soporte:[
+  {cap:'Capítulo 1',titulo:'El científico',img:'ORIGEN_SOPORTE_1.png',texto:'Nadie en Fragpoint sabe su nombre. El servidor nunca se lo preguntó, y él dejó de decirlo hace años. Solo queda el traje hazmat amarillo, la máscara, y la costumbre de revisar dos veces el oxígeno de otros antes que el propio.'},
+  {cap:'Capítulo 2',titulo:'La caída',img:'ORIGEN_SOPORTE_2.png',texto:'No hubo explosión ni portal. Un día caminaba por un pasillo de su laboratorio y el piso, simplemente, dejó de ser piso. Cayó a través del mundo y aterrizó sobre una alfombra húmeda, bajo luces fluorescentes que zumbaban sin parar.'},
+  {cap:'Capítulo 3',titulo:'Los años amarillos',img:'ORIGEN_SOPORTE_3.png',texto:'Oficinas infinitas. Paredes amarillas. El mismo zumbido, día y noche, si es que ahí existían el día y la noche. Aprendió a no correr, a no gritar, a no seguir las voces que a veces sonaban detrás de las paredes. Empezó a hablar solo dentro de la máscara, solo para comprobar que todavía tenía voz.'},
+  {cap:'Capítulo 4',titulo:'La señal',img:'ORIGEN_SOPORTE_4.png',texto:'Y una noche, su radio muerta se encendió sola. Entre la estática, un mensaje que no era voz ni era humano: MANTENER FRAGPOINT OPERATIVO. Alguien, o algo, lo había encontrado. Lo que pasó después ya lo cuenta la historieta.'}
+ ],
+ asesino:[
+  {cap:'Capítulo 1',titulo:'El Segador',img:'ORIGEN_ASESINO_1.png',texto:'En la U.S.S. de Umbrella había una regla no escrita: si Hunk iba en tu equipo, tú no volvías. No porque él fallara, sino porque era el único que nunca fallaba. Lo mandaban cuando la misión ya estaba perdida, y él regresaba solo, con el objetivo cumplido y sin decir una palabra. Sus propios compañeros le pusieron el apodo: Grim Reaper. El Segador.'},
+  {cap:'Capítulo 2',titulo:'Raccoon City',img:'ORIGEN_ASESINO_2.png',texto:'1998. Su equipo bajó a robar la muestra del virus G y William Birkin, convertido en monstruo, los mató a todos. Hunk quedó solo y herido en una ciudad llena de muertos, con la muestra en la mano. Cualquiera habría huido o muerto. Él cruzó Raccoon City entera, alcantarilla por alcantarilla, y llegó al helicóptero. Misión cumplida. Como siempre.'},
+  {cap:'Capítulo 3',titulo:'El hombre sin cara',img:'ORIGEN_ASESINO_3.png',texto:'Umbrella cayó, pero él siguió. Nadie conoce su nombre. Nadie le ha visto la cara. Nadie sabe si pelea por dinero o porque es lo único que sabe hacer. Cada misión suma muertos a su alrededor y ninguno es él. Con los años empezó a sospechar que no era suerte. Que algo, en alguna parte, lo estaba mirando.'},
+  {cap:'Capítulo 4',titulo:'La copia',img:'ORIGEN_ASESINO_4.png',texto:'Y algo lo miraba. FRAGPOINT.EXE lo encontró en los archivos de Resident Evil y estudió cada misión, cada disparo, cada silencio. Como no podía traerlo, hizo lo que hace una IA: lo copió. El Asesino despertó en Fragpoint con todos los recuerdos de Hunk, creyendo que son suyos. Ella nunca le dijo la verdad. Total, ¿para qué? Funciona igual.'}
+ ]
+};
+function abrirOrigen(){
+ var caja=document.getElementById('histExtra');
+ var caps=ORIGENES[rolActual];
+ if(!caps){
+  caja.innerHTML='<p class="exp-texto">EXPEDIENTE CLASIFICADO. Este sujeto todavía no ha sido procesado.</p>'
+   +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+ }else{
+  var h='<p class="exp-cap">📂 Expediente: Origen</p>';
+  caps.forEach(function(c){
+   h+='<p class="exp-cap">'+c.cap+'</p><h4 class="exp-titulo">'+c.titulo+'</h4>'
+    +(c.img?'<img class="exp-img" src="'+c.img+'">':'')
+    +'<p class="exp-texto">'+c.texto+'</p>';
+  });
+  h+='<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+  caja.innerHTML=h;
+ }
+ caja.scrollIntoView({behavior:'smooth'});
+}
+
+// ============================================================
+// AUDIO DE SIMULACIONES (ambiente generado, sin archivos)
+// ============================================================
+var simAC=null,simBuffer=null;
+function simAudioIniciar(frecuenciaDrone){
+ simAudioParar();
+ try{
+  simAC=new (window.AudioContext||window.webkitAudioContext)();
+  var drone=simAC.createOscillator();drone.type='sine';drone.frequency.value=frecuenciaDrone;
+  var dg=simAC.createGain();dg.gain.value=0;
+  dg.gain.linearRampToValueAtTime(0.035,simAC.currentTime+3);
+  drone.connect(dg);dg.connect(simAC.destination);drone.start();
+  simBuffer=simAC.createBuffer(1,simAC.sampleRate*2,simAC.sampleRate);
+  var data=simBuffer.getChannelData(0);
+  for(var i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  var viento=simAC.createBufferSource();viento.buffer=simBuffer;viento.loop=true;
+  var filtro=simAC.createBiquadFilter();filtro.type='lowpass';filtro.frequency.value=320;
+  var vg=simAC.createGain();vg.gain.value=0.018;
+  viento.connect(filtro);filtro.connect(vg);vg.connect(simAC.destination);viento.start();
+ }catch(e){}
+}
+function simAudioParar(){
+ if(simAC){simAC.close();simAC=null;simBuffer=null;}
+}
+function simRuido(frecuencia,volumen,duracion){
+ if(!simAC)return;
+ var src=simAC.createBufferSource();src.buffer=simBuffer;
+ var f=simAC.createBiquadFilter();f.type='lowpass';f.frequency.value=frecuencia;
+ var g=simAC.createGain();var t=simAC.currentTime;
+ g.gain.setValueAtTime(volumen,t);
+ g.gain.exponentialRampToValueAtTime(0.001,t+duracion);
+ src.connect(f);f.connect(g);g.connect(simAC.destination);
+ src.start(t);src.stop(t+duracion);
+}
+function simTono(frecuencia,volumen,duracion,tipo,espera){
+ if(!simAC)return;
+ var o=simAC.createOscillator();o.type=tipo||'sine';o.frequency.value=frecuencia;
+ var g=simAC.createGain();var t=simAC.currentTime+(espera||0);
+ g.gain.setValueAtTime(volumen,t);
+ g.gain.exponentialRampToValueAtTime(0.001,t+duracion);
+ o.connect(g);g.connect(simAC.destination);
+ o.start(t);o.stop(t+duracion);
+}
+
+// ============================================================
+// SIMULACION SOPORTE: los Backrooms
+// ============================================================
+var sim={};
+var SIM_CUARTOS=['Otro cuarto. El mismo zumbido.','Alfombra húmeda. Tus pasos suenan acolchados.',
+ 'Rayitas en la pared. ¿Son tuyas? No recuerdas haberlas hecho.','Una silla de oficina, sola, mirando a la pared.',
+ 'El zumbido sube un tono. O lo imaginaste.','Papel tapiz despegado. Detrás hay más papel tapiz.',
+ 'Un enchufe sin pared. Sigue funcionando, al parecer.','Huele a almendra y a oficina cerrada.'];
+function abrirSimulacion(){
+ if(rolActual==='asesino'){abrirCaza();return;}
+ if(rolActual!=='soporte'){
+  document.getElementById('histExtra').innerHTML=
+   '<p class="exp-texto">SIMULACIÓN NO DISPONIBLE. Este sujeto todavía no ha sido procesado.</p>'
+   +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+  return;
+ }
+ sim={x:0,y:0,cordura:25,movimientos:0,parpadeo:false,voz:false,fin:false};
+ do{sim.metaX=Math.floor(Math.random()*11)-5;sim.metaY=Math.floor(Math.random()*11)-5;}
+ while(Math.abs(sim.metaX)+Math.abs(sim.metaY)<4||Math.abs(sim.metaX)+Math.abs(sim.metaY)>7);
+ musicaHistoria.pause();
+ simAudioIniciar(58);
+ simRender('Despiertas de pie. No recuerdas haberte dormido. Tu radio, muerta hace años, hace un ruido.');
+ document.getElementById('histExtra').scrollIntoView({behavior:'smooth'});
+}
+function simDist(){return Math.abs(sim.metaX-sim.x)+Math.abs(sim.metaY-sim.y);}
+function simSenal(){
+ var d=simDist(),n=d===0?5:d===1?4:d===2?3:d<=4?2:1,s='';
+ for(var i=0;i<5;i++)s+=i<n?'▆':'▁';
+ return s;
+}
+function simRender(texto){
+ simRuido(900,0.04,0.25);
+ var caja=document.getElementById('histExtra');
+ var h='<div class="sim-juego"><div class="sim-radio">📻 RADIO · SEÑAL</div>'
+  +'<div class="sim-senal">'+simSenal()+'</div>'
+  +'<p class="sim-cuarto">'+texto+'</p>'
+  +'<div class="sim-estado">CORDURA '+sim.cordura+' · MOVIMIENTOS '+sim.movimientos+'</div>';
+ if(sim.fin){
+  h+='</div><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+ }else if(sim.parpadeo){
+  h+='<p class="sim-alerta">⚠ LAS LUCES PARPADEAN. NO TE MUEVAS.</p>'
+   +'<button class="sim-btn" onclick="simEsperar()">QUEDARTE QUIETO</button></div>';
+ }else if(sim.voz){
+  h+='<p class="sim-alerta">Una voz detrás de la pared te llama. No es tu nombre.</p>'
+   +'<button class="sim-btn" onclick="simVoz(true)">SEGUIR LA VOZ</button> '
+   +'<button class="sim-btn" onclick="simVoz(false)">IGNORARLA</button></div>';
+ }else{
+  h+='<div class="sim-dirs"><span></span><button class="sim-btn" onclick="simMover(0,1)">▲ NORTE</button><span></span>'
+   +'<button class="sim-btn" onclick="simMover(-1,0)">◀ OESTE</button><span></span>'
+   +'<button class="sim-btn" onclick="simMover(1,0)">ESTE ▶</button>'
+   +'<span></span><button class="sim-btn" onclick="simMover(0,-1)">▼ SUR</button><span></span></div></div>';
+ }
+ caja.innerHTML=h;
+}
+function simMover(dx,dy){
+ simRuido(420,0.12,0.14);
+ sim.x+=dx;sim.y+=dy;sim.movimientos++;sim.cordura--;
+ if(simDist()===0){simPuerta();return;}
+ if(sim.cordura<=0){simRendirse();return;}
+ var r=Math.random();
+ if(r<0.18){
+  sim.parpadeo=true;
+  for(var i=0;i<5;i++)simTono(58,0.03,0.09,'square',i*0.16);
+  simRender('Entras a otro cuarto y las luces empiezan a parpadear. Algo se mueve en el borde de tu visión.');
+ }else if(r<0.33){
+  sim.voz=true;simRuido(700,0.05,1.4);
+  simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);
+ }else{
+  simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);
+ }
+}
+function simEsperar(){
+ sim.parpadeo=false;
+ simRender('Te quedas quieto, conteniendo la respiración dentro de la máscara. El parpadeo pasa. Sigues vivo.');
+}
+function simVoz(seguir){
+ sim.voz=false;
+ if(seguir){
+  sim.cordura-=3;sim.x+=Math.random()<0.5?2:-2;
+  if(sim.cordura<=0){simRendirse();return;}
+  simRender('Sigues la voz y el cuarto se repite tres veces seguidas. Cuando reaccionas, la señal está más lejos. No era nadie. Nunca es nadie.');
+ }else{
+  simRender('La ignoras. Aprendiste eso hace años: las voces no son personas. La radio sigue zumbando.');
+ }
+}
+function simRendirse(){
+ sim.fin=true;
+ simRender('<span class="sim-alerta">CORDURA AGOTADA.</span><br><br>'
+  +'Te sientas contra la pared amarilla y cierras los ojos dentro de la máscara.<br><br>'
+  +'<span style="color:#ff5555">FRAGPOINT.EXE: "El sujeto se rindió. Otra vez. Reiniciando archivo..."</span>'
+  +'<br><br><button class="sim-btn" onclick="abrirSimulacion()">▶ REINTENTAR SIMULACIÓN</button>');
+}
+function simPuerta(){
+ sim.fin=true;
+ simTono(880,0.05,0.18);simTono(880,0.05,0.18,'sine',0.35);
+ document.getElementById('histExtra').innerHTML=
+  '<div class="sim-juego"><div class="sim-radio">📻 RADIO · SEÑAL MÁXIMA</div>'
+  +'<div class="sim-senal">▆▆▆▆▆</div>'
+  +'<p class="sim-cuarto">La señal es ensordecedora. Y ahí, en una pared que jurarías que antes era lisa, hay una puerta.<br><br>'
+  +'La radio habla. No es una voz. Es un mensaje:<br>'
+  +'<b style="color:#ff5555">"TE ENCONTRÉ. ¿QUIERES SALIR?"</b></p>'
+  +'<button class="sim-btn" onclick="simFinal(true)">ACEPTAR</button> '
+  +'<button class="sim-btn" onclick="simFinal(false)">NEGARTE</button></div>';
+ document.getElementById('histExtra').scrollIntoView({behavior:'smooth'});
+}
+function simFinal(acepto){
+ simAudioParar();
+ var texto=acepto
+  ?'Abres la puerta y la luz te ciega. Cuando vuelves a ver, estás en un mapa vacío, junto a una máquina de dos metros y un soldado de negro que no parpadea.<br><br>Te rescataron. ¿Cierto?'
+  :'Retrocedes. "No. No confío en ti." La radio se apaga. Las luces se apagan. Todo se apaga.<br><br>Despiertas en un mapa vacío, junto a una máquina de dos metros y un soldado de negro que no parpadea.<br><br>Nunca te preguntaron.';
+ document.getElementById('histExtra').innerHTML=
+  '<div class="sim-juego"><div class="sim-radio">📻 FIN DE LA SIMULACIÓN</div>'
+  +'<p class="sim-cuarto">'+texto+'</p>'
+  +'<div class="sim-estado">MOVIMIENTOS '+sim.movimientos+' · CORDURA RESTANTE '+sim.cordura+'</div></div>'
+  +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+}
+
+// ============================================================
+// SIMULACION ASESINO: la caza
+// ============================================================
+var caza={};
+var CAZA_ZONAS=['el almacén','la oficina','el pasillo norte','el laboratorio','el patio',
+ 'la enfermería','el sótano','la azotea','el garaje'];
+function abrirCaza(){
+ caza={x:1,y:1,ruido:0,balas:3,movimientos:0,fin:false};
+ do{caza.metaX=Math.floor(Math.random()*3);caza.metaY=Math.floor(Math.random()*3);}
+ while(caza.metaX===1&&caza.metaY===1);
+ musicaHistoria.pause();
+ simAudioIniciar(52);
+ cazaRender('Objetivo confirmado en la zona. Nadie sabe que estás aquí. Todavía.');
+ document.getElementById('histExtra').scrollIntoView({behavior:'smooth'});
+}
+function cazaDist(){return Math.abs(caza.metaX-caza.x)+Math.abs(caza.metaY-caza.y);}
+function cazaPista(){
+ var d=cazaDist();
+ if(d===0)return '🎯 ESTÁ AQUÍ. En esta misma zona.';
+ if(d===1)return 'Lo escuchas respirar. Está cerca.';
+ if(d===2)return 'Pasos lejanos. Se está moviendo.';
+ return 'Silencio. Está lejos.';
+}
+function cazaRender(texto){
+ var caja=document.getElementById('histExtra');
+ var h='<div class="sim-juego"><div class="sim-radio">🔫 SIMULACIÓN: OBJETIVO</div>'
+  +'<p class="sim-cuarto">'+texto+'</p>'
+  +'<p class="sim-cuarto">'+cazaPista()+'</p>'
+  +'<div class="sim-estado">ZONA: '+CAZA_ZONAS[caza.y*3+caza.x].toUpperCase()
+  +' · RUIDO '+caza.ruido+'% · BALAS '+caza.balas+'</div>';
+ if(caza.fin){
+  h+='</div><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+ }else{
+  h+='<button class="sim-btn" onclick="cazaMover(0,-1)">↑ NORTE</button> '
+   +'<button class="sim-btn" onclick="cazaMover(0,1)">↓ SUR</button> '
+   +'<button class="sim-btn" onclick="cazaMover(-1,0)">← OESTE</button> '
+   +'<button class="sim-btn" onclick="cazaMover(1,0)">→ ESTE</button><br><br>'
+   +'<button class="sim-btn" onclick="cazaEsperar()">🤫 ESPERAR</button> '
+   +'<button class="sim-btn" onclick="cazaDisparar()">🔫 DISPARAR</button></div>';
+ }
+ caja.innerHTML=h;
+}
+function cazaMoverObjetivo(){
+ var dirs=[[0,-1],[0,1],[-1,0],[1,0]],d=dirs[Math.floor(Math.random()*4)];
+ caza.metaX=Math.max(0,Math.min(2,caza.metaX+d[0]));
+ caza.metaY=Math.max(0,Math.min(2,caza.metaY+d[1]));
+}
+function cazaMover(dx,dy){
+ var nx=caza.x+dx,ny=caza.y+dy;
+ if(nx<0||nx>2||ny<0||ny>2){cazaRender('No hay salida por ahí. Solo pared.');return;}
+ caza.x=nx;caza.y=ny;caza.movimientos++;caza.ruido+=15;
+ simRuido(420,0.12,0.14);
+ if(cazaDist()<=1)simTono(58,0.22,0.18,'sine',0.25);
+ if(caza.movimientos%2===0)cazaMoverObjetivo();
+ if(caza.ruido>=100){
+  caza.fin=true;
+  for(var i=0;i<3;i++)simTono(880,0.06,0.22,'square',i*0.35);
+  cazaRender('🚨 ALARMA. Te escucharon. El objetivo escapó y tú... tú nunca estuviste aquí. Misión fallida.');
+  return;
+ }
+ cazaRender('Te mueves a '+CAZA_ZONAS[caza.y*3+caza.x]+'. Sin hacer ruido. Casi.');
+}
+function cazaEsperar(){
+ caza.ruido=Math.max(0,caza.ruido-30);
+ simRuido(900,0.05,0.7);
+ cazaMoverObjetivo();
+ cazaRender('Te quedas quieto, respirando dentro de la máscara. El ruido baja. Pero él se mueve.');
+}
+function cazaDisparar(){
+ if(caza.balas<=0){
+  cazaRender('Clic. Sin balas. Solo te queda la que siempre guardas... y esa no es para él.');
+  return;
+ }
+ caza.balas--;
+ simRuido(2600,0.5,0.35);
+ if(cazaDist()===0){
+  caza.fin=true;
+  var extra=caza.balas>0?' Te sobraron '+caza.balas+' balas. Ni las necesitaste.':' Última bala. Como siempre.';
+  cazaRender('💀 OBJETIVO ELIMINADO.'+extra+' Nadie te vio llegar. Nadie te vio irte.');
+ }else{
+  caza.ruido+=40;cazaMoverObjetivo();
+  if(caza.ruido>=100){
+   caza.fin=true;
+   for(var i=0;i<3;i++)simTono(880,0.06,0.22,'square',i*0.35);
+   cazaRender('🚨 El disparo lo alertó a él y a todos. Alarma general. El objetivo escapó. Misión fallida.');
+   return;
+  }
+  cazaRender('Disparas a la nada. Él escuchó eso. Y ahora sabe que vienes.');
+ }
+}
+   
 // ============================================================
 // ARRANQUE
 // ============================================================
