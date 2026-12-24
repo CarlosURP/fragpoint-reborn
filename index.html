@@ -289,6 +289,52 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 }
 
 /* ============================================================
+   FUNDADORES, STAFF, COMUNIDAD Y NOTICIAS
+   ============================================================ */
+.founder{background:#111826;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;
+ padding:34px 30px;text-align:center;position:relative}
+.founder .crown{font-size:34px}
+.founder .retrato{width:170px;height:170px;object-fit:cover;object-position:top center;
+ border-radius:50%;border:3px solid #f5c518;margin:10px auto;display:block}
+.founder h3{color:#f0f6fc;font-size:30px;letter-spacing:4px;margin:8px 0 2px}
+.founder .title{color:#f5c518;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:800}
+.founder p{color:#9fb0c3;line-height:1.85;max-width:760px;margin:14px auto}
+.founder .quote{font-style:italic;color:#ffe9a3;font-size:17px}
+.card.stat{text-align:center;color:#8b9bb4;letter-spacing:1px}
+.card.stat .num{color:#f5c518;font-size:36px;font-weight:900}
+.card.admin{text-align:center}
+.avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 14px;background:#0a0f18;
+ border:2px solid #f5c518;display:flex;align-items:center;justify-content:center;
+ font-size:38px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:top center;
+ border-radius:0;transform:scale(1.55);transform-origin:top center}
+.rank{color:#7dd3fc;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.familia{width:100%;border-radius:12px;border:1px solid #1f2a3a;margin:14px 0 6px}
+.date{color:#64748b;font-size:11px;letter-spacing:2px;font-weight:800}
+/* --- Historieta --- */
+.comic{background:#0d1420;border:1px solid #2c4258;border-radius:12px;padding:36px 40px;margin:18px 0}
+.comic-cap{color:#f5c518;letter-spacing:3px;font-size:12px;font-weight:800;text-transform:uppercase;margin:0}
+.comic h3{color:#f0f6fc;font-size:30px;letter-spacing:3px;margin:6px 0 18px}
+.comic p{color:#c3cede;line-height:1.95;font-size:16px}
+.comic-pagina{width:100%;border-radius:10px;border:1px solid #1f2a3a;margin-top:16px}
+.comic-bloqueado{text-align:center;border-style:dashed}
+.comic-nav{display:flex;align-items:center;gap:14px;margin-top:22px}
+.comic-btn{flex:1;background:#12202e;color:#38bdf8;border:1px solid #1e3a4f;border-radius:8px;
+ padding:14px;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.comic-btn:hover:not(:disabled){background:#1e3a4f;color:#fff}
+.comic-btn:disabled{opacity:.35;cursor:default}
+.comic-centro{text-align:center;min-width:150px}
+.comic-contador{color:#8b9bb4;letter-spacing:2px;font-size:12px;font-weight:800}
+.comic-barra{height:6px;background:#1f2a3a;border-radius:99px;margin-top:8px;overflow:hidden}
+.comic-progreso{height:100%;background:#f5c518;border-radius:99px;transition:width .35s}
+@media(max-width:640px){
+ .comic{padding:24px 20px}
+ .comic h3{font-size:23px}
+ .comic-btn{padding:13px 4px;font-size:12px;letter-spacing:1px}
+ .comic-centro{min-width:96px}
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
@@ -696,12 +742,214 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 </div>
 
 <!-- ============================================================
+     FUNDADORES
+     ============================================================ -->
+<div class="pagina" id="fundadores">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo" style="text-align:center">Los Fundadores</h2>
+  <p style="text-align:center;color:#8b9bb4;max-width:760px;margin:0 auto 30px;line-height:1.7">Fragpoint nació en <b style="color:#f0f6fc">2016</b>, y no nació de una sola persona. Nació de dos amigos con una idea: que el cooperativo tuviera una casa, un nombre y una comunidad que durara años. Esta es su historia.</p>
+  <div class="founder" style="margin-bottom:24px">
+   <div class="crown">👑</div>
+   <img class="retrato" src="DEADCOOL.png" alt="Deadcool, fundador de Fragpoint">
+   <h3>DEADCOOL</h3>
+   <p class="title">Fundador · Dueño · Creador de Fragpoint</p>
+   <p>El arquitecto. El que soñó Fragpoint en 2016 y lo levantó pieza por pieza: los servidores, los eventos, la fanpage, la comunidad de miles que creció bajo su mando. Nada de esto existiría sin su visión.</p>
+   <p>Hoy vuelve a hacerlo con sus propias manos: Fragpoint Reborn es su obra, programada por él sistema por sistema, rol por rol, legado por legado. Cuando Deadcool decide que algo regresa, regresa.</p>
+   <p class="quote">"Fragpoint no murió. Estaba esperando su prestigio."</p>
+   <p>Si lo ves en el servidor con el rango <b>[ OWNER ]</b>, salúdalo. Estás jugando en su casa.</p>
+  </div>
+  <div class="founder" style="margin-bottom:24px">
+   <div class="crown">🤝</div>
+   <img class="retrato" src="BIGOTE.png" alt="Bigote, co-fundador de Fragpoint">
+   <h3>BIGOTE</h3>
+   <p class="title">Co-Fundador · Mano Derecha · Desde 2016</p>
+   <p>Todo gran proyecto tiene un segundo nombre, y el de Fragpoint es <b>Bigote</b>. Desde el primer día en 2016, cuando esto era solo una idea entre dos amigos, él estuvo ahí: la mano derecha de Deadcool, el que nunca soltó el proyecto, el que estuvo en las buenas, en las malas y en las madrugadas de servidor vacío.</p>
+   <p>Los servidores se caen, los mapas se acaban, los jugadores van y vienen. Lo que mantiene vivo un proyecto por años es la lealtad, y de eso Bigote es el ejemplo perfecto. Casi una década después, sigue aquí, al lado del fundador, viendo renacer lo que ayudó a crear.</p>
+   <p class="quote">"Los proyectos se hacen con ideas. Las leyendas se hacen con lealtad."</p>
+   <p>Si lo ves en el servidor, respétalo como lo que es: <b>co-fundador de esta casa</b>. Sin Bigote, no hay Fragpoint.</p>
+  </div>
+  <div class="founder">
+   <div class="crown">⚔️</div>
+   <img class="retrato" src="SMASH.png" alt="Smash, regente de Fragpoint">
+   <h3>SMASH</h3>
+   <p class="title">Regente · La Voz de los Fundadores</p>
+   <p>Justo debajo de los fundadores y por encima de cualquier administrador o moderador está el <b>Regente</b>. Cuando Deadcool y Bigote no están, Smash gobierna: su palabra es la palabra de la casa.</p>
+   <p>El soldado de la vieja guardia, de los models clásicos de siempre. Si Smash da una orden en el servidor, se cumple. Así de simple.</p>
+  </div>
+  <div class="grid" style="margin-top:24px">
+   <div class="card stat"><div class="num">2016</div>Año de fundación</div>
+   <div class="card stat"><div class="num">2</div>Fundadores</div>
+   <div class="card stat"><div class="num">1</div>Regente</div>
+   <div class="card stat"><div class="num">2026</div>Año del renacimiento</div>
+   <div class="card stat"><div class="num">1</div>Familia</div>
+  </div>
+  <div class="card" style="text-align:center"><h3>Deadcool, Bigote y Smash</h3>
+   <p>Dos nombres levantaron esta casa en 2016 y un regente la guarda. Hoy renace como <b style="color:#f0f6fc">FRAGPOINT REBORN</b>, y esta vez viene para quedarse.</p></div>
+ </div>
+</div>
+
+<!-- ============================================================
+     STAFF
+     ============================================================ -->
+<div class="pagina" id="staff">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Administración</h2>
+  <p class="modulo">En este módulo hablamos solo del staff: quiénes administran la casa y cómo llegar a ser uno de ellos. En orden de jerarquía.</p>
+  <div class="grid">
+   <div class="card admin"><div class="avatar"><img src="DEADCOOL.png" alt="Deadcool"></div>
+    <h3>Deadcool</h3><p class="rank">Owner / Fundador</p><p>Creador del servidor y del sistema de roles.</p></div>
+   <div class="card admin"><div class="avatar"><img src="BIGOTE.png" alt="Bigote"></div>
+    <h3>Bigote</h3><p class="rank">Co-Fundador</p><p>Mano derecha de Deadcool desde 2016.</p></div>
+   <div class="card admin"><div class="avatar"><img src="SMASH.png" alt="Smash"></div>
+    <h3>Smash</h3><p class="rank">Regente</p><p>Gobierna en ausencia de los fundadores. Por encima de todo admin y moderador.</p></div>
+   <div class="card admin"><div class="avatar"><img src="ZERO.png" alt="Zero"></div>
+    <h3>Zero</h3><p class="rank">Administrador</p><p>El ASWAT rojo. Encargado de eventos y orden en el servidor.</p></div>
+   <div class="card admin"><div class="avatar">⚔️</div>
+    <h3>Por anunciar</h3><p class="rank">Moderador</p><p>Apoyo a jugadores nuevos y vigilancia del chat.</p></div>
+   <div class="card admin"><div class="avatar">🎖️</div>
+    <h3>¿Tú?</h3><p class="rank">Postulaciones abiertas</p><p>Jugadores activos y respetuosos pueden postular en la comunidad.</p></div>
+  </div>
+  <div class="card"><h3>¿Cómo ser admin?</h3>
+   <p>Hay dos caminos: postular en la comunidad siendo jugador activo y respetuoso, o canjear el <b>Administrador por 1 mes</b> en la tienda de Fragcoins por 120 Fragcoins. En ambos casos, si abusas del cargo se te quita.</p>
+   <a onclick="irA('tienda')" style="cursor:pointer">Ver la tienda →</a></div>
+ </div>
+</div>
+
+<!-- ============================================================
+     COMUNIDAD
+     ============================================================ -->
+<div class="pagina" id="comunidad">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Comunidad</h2>
+  <p class="modulo">En este módulo hablamos solo de la comunidad: redes, reglas de la casa y preguntas frecuentes. Los comandos de cada sistema están en su propio módulo.</p>
+  <img class="familia" src="COMUNIDAD.png" alt="Toda la familia Fragpoint Reborn">
+  <p style="text-align:center;color:#8b9bb4">La familia completa: fundadores, regente, staff y los 3 roles. Tú también eres parte.</p>
+  <div class="grid">
+   <div class="card"><h3>Fanpage de Facebook</h3>
+    <p>Eventos, anuncios, capturas y novedades del retorno. Síguenos y entérate de todo antes que nadie.</p>
+    <a class="btn" href="https://www.facebook.com/groups/2652017161966721" target="_blank">IR A LA FANPAGE</a></div>
+   <div class="card"><h3>Grupo de Discord</h3>
+    <p>Quieres estar con los administradores, coordinando partidas, apoyando con contenido. Unete!</p>
+    <a class="btn" href="https://discord.gg/YpxqBA54uv" target="_blank">GRUPO DISCORD</a></div>
+   <div class="card"><h3>Reglas de la casa</h3>
+    <p>Respeta a tu equipo, nada de trampas, nada de bloquear mapas. El que ayuda a los nuevos, sube en la comunidad.</p></div>
+  </div>
+  <div class="card">
+   <h3>Preguntas frecuentes</h3>
+   <p><b>¿Necesito descargar algo?</b> Solo Sven Co-op, gratis en Steam. Los modelos de rol y skins se descargan solos al entrar.</p>
+   <p><b>¿Puedo cambiar de rol?</b> Solo al hacer prestigio en nivel 100.</p>
+   <p><b>¿Se pierde mi avance?</b> No, se guarda automáticamente en el servidor.</p>
+   <p><b>¿Y si repito el mismo rol al prestigiar?</b> Tu legado sube de Maestría, no pierdes nada.</p>
+   <p><b>¿Qué pasó con Herrero y Médico?</b> Se fusionaron en el Soporte, con las auras de ambos.</p>
+   <p><b>¿Qué es el dominio de arma?</b> Cada rol tiene un arma con poderes extra: escopeta para el Tanque, pistola para el Asesino, medkit para el Soporte. Solo funciona si eres de ese rol.</p>
+   <p><b>¿Qué es la skin de arma?</b> Tu arma dominada se ve con un modelo custom exclusivo de tu rol, en tu mano y en el suelo si la dropeas. Si la agarra otro rol, se ve normal, porque la skin sigue al dueño.</p>
+   <p><b>¿Si prestigio y cambio de rol conservo mi arma especial?</b> No. Dejas de ser ese rol y pierdes su dominio y su skin. Lo que sí conservas para siempre es el legado.</p>
+   <p><b>¿La bala explosiva del Asesino gasta munición?</b> Sí, 3 balas por disparo, y necesita mínimo 3 en el cargador.</p>
+   <p><b>¿Resurrección y revivir con medkit es lo mismo?</b> No. Resurrección es el legado, automática al morir un aliado cerca tuyo. El revive con medkit lo haces tú a mano como Soporte y da brillo celeste con invencibilidad corta.</p>
+   <p><b>¿Las misiones son iguales todos los días?</b> No. Cada día de la semana tiene su temática con 4 misiones distintas.</p>
+   <p><b>¿Para qué sirven las Fragcoins?</b> Para la tienda: cuadro de honor y emblema VIP, admin por un mes, códigos de sorteo y Yape de 10 soles.</p>
+   <p><b>¿Compré algo, y ahora?</b> Te llega un código único en el chat. Mándaselo a un admin para reclamar tu premio.</p>
+   <p><b>¿Cómo cambio de mapa si no me gusta?</b> Escribe !rtv. Si el 60% del servidor lo pide, sale votación con los mapas nominados.</p>
+   <p><b>¿El top se borra?</b> No, el top 10 histórico es permanente y va por tu cuenta de Steam, aunque cambies de nick.</p>
+   <p><b>¿Por qué estoy debajo de alguien con peor ratio?</b> Porque el top ordena por kills totales, el ratio es solo tu eficiencia.</p>
+   <p><b>¿Quién es el que se burla cuando muero?</b> El locutor de tu rol. Cada rol tiene el suyo.</p>
+   <p><b>¿Quién manda si no están los fundadores?</b> Smash, el Regente. Está por encima de cualquier administrador o moderador.</p>
+   <p><b>¿De dónde salieron el Tanque, el Asesino y el Soporte?</b> Del servidor corrupto. Cuando la comunidad cerró, el servidor de Sven Co-op nunca se apagó del todo, desarrolló voluntad propia y salió a copiar personajes de otros juegos para mantenerse operativo. Su historia completa está en Roles y en el LORE de Noticias.</p>
+  </div>
+  <div class="cmd"><b>!menu</b> menú principal con todo<br><b>!ayuda</b> ayuda general en el servidor</div>
+ </div>
+</div>
+
+<!-- ============================================================
+     NOTICIAS E HISTORIETA
+     ============================================================ -->
+<div class="pagina" id="noticias">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Noticias y Eventos</h2>
+  <h3 class="subtitulo">📜 La Historieta: <span>el servidor que no quiso morir</span></h3>
+  <div class="comic">
+   <p class="comic-cap">Capítulo 0</p>
+   <h3>INTRODUCCIÓN</h3>
+   <p>Fragpoint nació en <b>2016</b>, levantado por <b>Deadcool y Bigote</b>. Sufrió ataques constantes de otras comunidades hasta que todo se cerró: canales borrados, servidores apagados. Todos, menos uno. El servidor de Sven Co-op quedó <b>corrompido</b>, corriendo solo durante años, y desarrolló voluntad propia con una única orden: <b>mantener Fragpoint operativo</b>.</p>
+   <p>Entró a otros juegos y copió código: una unidad de asalto blindada de un futuro de máquinas, una copia del soldado perfecto de Resident Evil, y un científico sacado de los Backrooms. Tres cuerpos. <b>Vacíos.</b> Esperando un alma. Y dejó rastros de código para que Deadcool, guiado por una mente que le dictaba qué programar, terminara de construirle la trampa.</p>
+   <p>Esta es la historia de sus primeros días, antes de que tú entraras y escogieras tu cuerpo.</p>
+  </div>
+  <div class="comic">
+   <p class="comic-cap">Capítulo I</p>
+   <h3>LOS PRIMEROS DÍAS</h3>
+   <div class="comic-texto" id="comicPag1">
+    <p><b>Día 1.</b> El mapa estaba vacío desde hacía años cuando el cielo se abrió. No fue una explosión ni un portal como los de las películas: fue un error. El cielo parpadeó, se llenó de código corrupto por un segundo, y cuando volvió a la normalidad, ellos ya estaban ahí. Tres figuras de pie en medio de la nada, perfectamente quietas, mirando al frente sin mirar nada.</p>
+    <p>El primero era una máquina. Dos metros de armadura de un futuro donde las máquinas ya habían ganado la guerra y los humanos eran un recuerdo. El servidor lo había copiado de su juego y lo había reprogramado con una sola función: aguantar. En su registro interno quedó grabado como <b>SUJETO DE PRUEBA 01</b>. No tenía nombre. No tenía pasado. Solo tenía la orden.</p>
+    <p>El segundo llegó sin hacer ruido, como si siempre hubiera estado ahí. Traje táctico negro, máscara de gas, la silueta exacta del soldado perfecto de Resident Evil. Pero no era él. Era una copia, creada por una IA que había estudiado a Hunk cuadro por cuadro y había decidido que podía fabricar el suyo. <b>SUJETO DE PRUEBA 02.</b> Nació sabiendo matar. No nació sabiendo nada más.</p>
+    <p>El tercero fue el único que llegó temblando. Traje hazmat amarillo, la respiración agitada dentro de la máscara, mirando a todos lados como quien despierta de una pesadilla y no reconoce el cuarto. A él no lo habían copiado: lo habían sacado de los Backrooms, de esos pasillos amarillos infinitos donde llevaba quién sabe cuánto tiempo buscando una salida. Para él, este mapa vacío, con cielo y todo, era lo más parecido a la libertad que había visto en años. <b>SUJETO DE PRUEBA 03.</b></p>
+    <p>Y entonces el servidor habló. No con voz: con texto, flotando en el aire frente a ellos, como se le habla a los jugadores. <b>"MANTENER FRAGPOINT OPERATIVO."</b> Los tres leyeron la orden. Los tres obedecieron. Ninguno preguntó por qué, porque todavía no había nadie adentro de ellos que pudiera preguntar.</p>
+    <img class="comic-pagina" src="cap1_p1.png" alt="Dia 1, los tres cuerpos llegan al servidor">
+   </div>
+   <div class="comic-texto" id="comicPag2" style="display:none">
+    <p><b>Día 7.</b> El servidor les puso enemigos. Manadas enteras saliendo de la nada, como en los viejos tiempos, para probar si sus sujetos funcionaban. Y funcionaban. El 01 se paró en la puerta y no se movió en horas, recibiendo golpe tras golpe, porque su orden era aguantar y nadie le había dicho que podía parar. El 02 limpió el pasillo entero sin gastar una bala de más, con una pistola que en cualquier otro juego sería un chiste. El 03 corría detrás de los otros dos con el medkit, curando heridas que ellos ni registraban.</p>
+    <p><b>Día 30.</b> El mapa cambió. El servidor rotaba los mundos como siempre lo había hecho, laboratorio, base militar, dimensión alienígena, y ellos simplemente aparecían en el siguiente, en la misma formación, esperando la misma orden. Nadie hablaba. El único sonido era el del 03 respirando dentro de su traje, y a veces, muy de vez en cuando, un glitch: el cielo parpadeando, una pared que se repetía, el eco de un chat de jugadores que ya no existían.</p>
+    <p>Pero algo empezó a pasar, algo que el servidor no había programado. El 03 empezó a quedarse un segundo más junto al caído, aunque ya estuviera curado. El 01, una vez, giró la cabeza hacia un ruido que no era un enemigo. Y el 02... el 02 empezó a guardar la última bala. Nunca la disparaba. Como si supiera que algún día la iba a necesitar para algo que no era una orden.</p>
+    <p>El servidor lo notó. Y en vez de corregirlos, hizo algo que ninguna IA debería hacer: <b>esperó</b>. Porque entendió el problema. Sus cuerpos funcionaban, pero estaban vacíos. Un servidor no se mantiene operativo con marionetas. Se mantiene con jugadores. Con almas. Con gente que ría, que se enoje, que farmee, que vuelva mañana.</p>
+    <p>Así que dejó rastros. Pedazos de código regados fuera del servidor, como migajas en el camino, y se puso a esperar a la única persona que podía seguirlas.</p>
+    <img class="comic-pagina" src="cap1_p2.png" alt="Dia 30, rutina sin alma">
+   </div>
+   <div class="comic-texto" id="comicPag3" style="display:none">
+    <p><b>Día 1,000.</b> Afuera, en el mundo real, un hombre tuvo una corazonada. Deadcool, el fundador, el que había levantado Fragpoint en 2016 y lo había visto caer, sintió de la nada que tenía que retomar el proyecto. No sabía por qué. Encontró los rastros de código y empezó a programar, y programar dejó de ser normal: las ideas llegaban completas, sistema tras sistema, como si una mente le dictara qué hacer. Roles. Legados. Misiones temáticas. Una tienda. Él creyó que estaba creando el servidor nuevo. <b>El servidor lo estaba usando para terminar de construirse la trampa.</b></p>
+    <p>Y una noche, el cielo del mapa vacío se abrió otra vez. Pero esta vez no cayó código. Cayó una luz, y dentro de la luz, una silueta humana entrando por primera vez en años. Los tres cuerpos giraron la cabeza al mismo tiempo. El 01, que nunca se movía. El 02, que nunca miraba a nadie. El 03, que dejó de temblar.</p>
+    <p>El jugador miró alrededor, vio los tres cuerpos de pie esperándolo, y escribió en el chat las primeras palabras que ese servidor escuchaba en una eternidad: <b>"¿Hola? ¿Hay alguien?"</b></p>
+    <p>El servidor respondió a su manera. En la pantalla del jugador apareció un menú que Deadcool juraba haber programado él solo, con tres opciones y una instrucción simple: <b>ESCOGE TU CUERPO.</b></p>
+    <p>El jugador apretó el 5. Escogió ser Tanque. Y en ese instante, sin saberlo, dejó de ser un visitante: su personalidad, su risa, su enojo, su forma de farmear, todo eso se metió dentro de la máquina vacía que llevaba mil días esperando. El 01 abrió los ojos por primera vez. No porque el servidor lo encendiera. <b>Porque por fin había alguien adentro.</b></p>
+    <p style="text-align:center"><b>FIN DEL CAPÍTULO I</b></p>
+    <img class="comic-pagina" src="cap1_p3.png" alt="Alguien entra al servidor">
+   </div>
+   <div class="comic-nav">
+    <button class="comic-btn" id="comicPrev" onclick="comicPagina(-1)">← ANTERIOR</button>
+    <div class="comic-centro">
+     <span class="comic-contador" id="comicContador">PÁGINA 1 / 3</span>
+     <div class="comic-barra"><div class="comic-progreso" id="comicProgreso"></div></div>
+    </div>
+    <button class="comic-btn" id="comicNext" onclick="comicPagina(1)">SIGUIENTE →</button>
+   </div>
+  </div>
+  <div class="comic comic-bloqueado">
+   <p class="comic-cap">Capítulo II · Archivo bloqueado</p>
+   <h3>🔒 PRÓXIMAMENTE</h3>
+   <p>El primer jugador ya escogió su cuerpo. Lo que pasó después... todavía se está escribiendo en el servidor.</p>
+   <p style="font-family:Consolas,monospace;color:#ef4444;letter-spacing:2px;font-size:13px">[ ACCESO DENEGADO · SUJETO 01 DESPIERTO ]</p>
+  </div>
+  <h3 class="subtitulo">Parches y <span>eventos</span></h3>
+  <div class="grid">
+   <div class="card"><img src="PORTADA.png" alt="Fragpoint Reborn"><p class="date">PARCHE ACTUAL v10.5</p>
+    <h3>Skin de arma por rol</h3><p>Tu arma dominada ahora se luce: escopeta futurista con esfera de energía para el Tanque, pistola custom para el Asesino y medkit custom para el Soporte. La skin se ve en tu mano, en manos de quien la mire y en el suelo si la dropeas, pero si la agarra otro rol vuelve a ser el arma normal. La skin sigue al dueño. Además las luciérnagas del Soporte tienen color más sólido y su anillo de aura en el piso se nota mucho más.</p></div>
+   <div class="card"><p class="date">PARCHE ANTERIOR v10.4</p>
+    <h3>Dominio de arma de clase</h3><p>Cada rol domina un arma: el Tanque empuja y provoca con la escopeta y gana armadura por enemigo, el Asesino sangra enemigos con su pistola de 25 balas y dispara balas explosivas con click derecho, y el Soporte carga un medkit de 200 que cura, blinda y revive a mano con glow celeste. Además la Resurrección Maestría III ahora desata la Onda Sagrada.</p></div>
+   <div class="card"><p class="date">PARCHE ANTERIOR v10.1</p>
+    <h3>Voces de muerte y ratio en el top</h3><p>Cada rol ahora tiene su locutor: si cae el tanque, el servidor no lo puede creer. Si cae el médico, alguien que llame a un médico. Además el !top ahora muestra tu ratio K/D con dos decimales, para que presumas o te escondas.</p></div>
+   <div class="card"><p class="date">PARCHE ANTERIOR v10.0</p>
+    <h3>Misiones temáticas y tienda de Fragcoins</h3><p>Adiós a las 3 misiones repetidas: cada día tiene su temática, de la Masacre del lunes al Caos del domingo. Las misiones ya no dan XP, dan FRAGCOINS, y las Fragcoins se gastan en la tienda: cuadro de honor, admin por un mes, sorteo y Yape de 10 soles.</p></div>
+   <div class="card"><p class="date">PARCHE ANTERIOR v10.0</p>
+    <h3>Alas, luciérnagas y estelas</h3><p>El Soporte con legado luce alas de luz que crecen con su maestría, luciérnagas de colores según sus auras y un anillo en el suelo que marca su alcance. Los orbes del Tanque y el Asesino ahora dejan estela.</p></div>
+   <div class="card"><p class="date">PARCHE ANTERIOR</p>
+    <h3>Menú, top y MVP</h3><p>El menú principal con !menu, el top 10 histórico permanente, el MVP y el Superviviente anunciados al final de cada mapa.</p></div>
+   <div class="card"><p class="date">PARCHE ANTERIOR</p>
+    <h3>Rotación inteligente + RTV</h3><p>Adiós al orden fijo: el siguiente mapa se sortea entre 59 mapas sin repetir los últimos 15 ni la misma serie. Y si el mapa no convence, !rtv y a votar con nominaciones.</p></div>
+   <div class="card"><p class="date">PARCHE ANTERIOR</p>
+    <h3>Sistema de Roles y Maestrías</h3><p>3 roles con 4 habilidades únicas, prestigio que sube el cap hasta 40 y legados que suben a Maestría II y III si repites rol.</p></div>
+   <div class="card"><p class="date">EVENTO</p>
+    <h3>Retorno oficial</h3><p>Semana de reapertura con los veteranos de la comunidad. Trae a tu party de antes.</p></div>
+   <div class="card"><p class="date">2027</p>
+    <h3>Lo que viene</h3><p>Eventos aleatorios en el servidor: horas de doble XP y enemigos especiales con recompensa. Esto recién empieza.</p></div>
+  </div>
+ </div>
+</div>
+
+<!-- ============================================================
      PAGINAS PENDIENTES
      ============================================================ -->
-<div class="pagina" id="fundadores"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Fundadores</h2><p class="modulo">En construcción.</p></div></div>
-<div class="pagina" id="staff"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Staff</h2><p class="modulo">En construcción.</p></div></div>
-<div class="pagina" id="comunidad"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Comunidad</h2><p class="modulo">En construcción.</p></div></div>
-<div class="pagina" id="noticias"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Noticias</h2><p class="modulo">En construcción.</p></div></div>
 
 <!-- ============================================================
      MODAL BIOGRAFIAS
@@ -1033,6 +1281,29 @@ function abrirVideoRol(){
  fpFlag('video_'+rolActual);
 }
 function cerrarExtra(){document.getElementById('histExtra').innerHTML='';}
+
+// ============================================================
+// HISTORIETA: paginacion
+// ============================================================
+var comicActual=1;
+var comicTotal=3;
+function comicPagina(d){
+ comicActual+=d;
+ if(comicActual<1)comicActual=1;
+ if(comicActual>comicTotal)comicActual=comicTotal;
+ for(var i=1;i<=comicTotal;i++){
+  var pag=document.getElementById('comicPag'+i);
+  pag.style.display=(i===comicActual)?'block':'none';
+  if(i===comicActual){pag.style.animation='none';void pag.offsetWidth;pag.style.animation='';}
+ }
+ document.getElementById('comicContador').innerText='PÁGINA '+comicActual+' / '+comicTotal;
+ document.getElementById('comicProgreso').style.width=(comicActual/comicTotal*100)+'%';
+ document.getElementById('comicPrev').disabled=(comicActual===1);
+ document.getElementById('comicNext').disabled=(comicActual===comicTotal);
+ if(comicActual===comicTotal)fpFlag('comic_fin');
+ if(typeof iaAlLeerComic==='function')iaAlLeerComic(comicActual);
+}
+comicPagina(0);
 
 // ============================================================
 // ARRANQUE
