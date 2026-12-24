@@ -136,28 +136,38 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 .cromo .c-pista{color:#64748b;font-size:11.5px;line-height:1.5;padding:6px 2px 2px;min-height:34px}
 .cromo.bloqueada .c-arte img{filter:grayscale(1) brightness(.28) contrast(1.1)}
 .cromo.bloqueada .c-nombre{color:#5b6b80}
-/* --- Marco PLATEADO --- */
+/* --- Lamina PLATEADA solida --- */
 .cromo.plateada{
- background:linear-gradient(#141a24,#10151f) padding-box,
- linear-gradient(160deg,#f4f7fb,#8fa3ba 30%,#e8eef6 50%,#6e8299 72%,#d7e1ec) border-box;
- box-shadow:0 0 16px rgba(199,210,224,.35)}
-.cromo.plateada .c-nombre{background:linear-gradient(180deg,#39465a,#171f2c);color:#eef3fa}
-.cromo.plateada .c-rareza{color:#e8eef6;font-weight:900;letter-spacing:2px}
+ background:linear-gradient(150deg,#7e8fa3 0%,#d7e1ec 20%,#ffffff 38%,#aebccb 55%,#e8eef6 72%,#8fa3ba 88%,#c9d5e2 100%);
+ border:2px solid #f4f7fb;
+ box-shadow:0 8px 24px rgba(199,210,224,.45),inset 0 0 0 2px rgba(255,255,255,.5)}
+.cromo.plateada .c-nombre{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08));color:#1c2735}
+.cromo.plateada .c-arte{border:2px solid rgba(255,255,255,.8);box-shadow:0 3px 10px rgba(30,45,65,.4)}
+.cromo.plateada .c-pie{color:#334155}
+.cromo.plateada .c-pista{color:#475569}
+.cromo.plateada .c-rareza{color:#1c2735;font-weight:900;letter-spacing:2px}
 .cromo.plateada.bloqueada{
- background:linear-gradient(#10141c,#0d1119) padding-box,
- linear-gradient(160deg,#7c8b9e,#3d4a5c 35%,#67788d 55%,#2e3a49 75%,#55687e) border-box;
- box-shadow:none}
-/* --- Marco DORADO --- */
+ background:linear-gradient(150deg,#3d4a5c 0%,#67788d 22%,#93a5ba 40%,#55687e 58%,#7c8b9e 76%,#46566b 100%);
+ border:2px solid #7c8b9e;box-shadow:none}
+.cromo.plateada.bloqueada .c-nombre{color:#dbe4ef}
+.cromo.plateada.bloqueada .c-pie,.cromo.plateada.bloqueada .c-pista{color:#c3d0de}
+.cromo.plateada.bloqueada .c-rareza{color:#e8eef6}
+/* --- Lamina DORADA solida --- */
 .cromo.dorada{
- background:linear-gradient(#1a1608,#141106) padding-box,
- linear-gradient(160deg,#fff3b0,#f5c518 28%,#b8860b 48%,#ffe27a 66%,#8a6508 85%,#f5c518) border-box;
- box-shadow:0 0 22px rgba(245,197,24,.5)}
-.cromo.dorada .c-nombre{background:linear-gradient(180deg,#5c4a08,#241c03);color:#ffe9a3}
-.cromo.dorada .c-rareza{color:#f5c518;font-weight:900;letter-spacing:2px}
+ background:linear-gradient(150deg,#8a6508 0%,#f5c518 20%,#fff3b0 38%,#d4a017 55%,#ffe27a 72%,#b8860b 88%,#f5c518 100%);
+ border:2px solid #ffe98a;
+ box-shadow:0 8px 28px rgba(245,197,24,.55),inset 0 0 0 2px rgba(255,255,255,.4)}
+.cromo.dorada .c-nombre{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.06));color:#2a1f02}
+.cromo.dorada .c-arte{border:2px solid rgba(255,255,255,.75);box-shadow:0 3px 10px rgba(80,58,0,.45)}
+.cromo.dorada .c-pie{color:#4a3803}
+.cromo.dorada .c-pista{color:#5c4a08}
+.cromo.dorada .c-rareza{color:#2a1f02;font-weight:900;letter-spacing:2px}
 .cromo.dorada.bloqueada{
- background:linear-gradient(#141106,#100d04) padding-box,
- linear-gradient(160deg,#8a742a,#54450f 32%,#77621f 52%,#3d320a 74%,#66551a) border-box;
- box-shadow:none}
+ background:linear-gradient(150deg,#54450f 0%,#8a742a 22%,#b39a45 40%,#77621f 58%,#99802f 76%,#5f4f14 100%);
+ border:2px solid #99802f;box-shadow:none}
+.cromo.dorada.bloqueada .c-nombre{color:#ffe9a3}
+.cromo.dorada.bloqueada .c-pie,.cromo.dorada.bloqueada .c-pista{color:#e8d48a}
+.cromo.dorada.bloqueada .c-rareza{color:#f5c518}
 /* --- Barra brillosa al pasar el mouse (solo desbloqueadas) --- */
 .cromo:not(.bloqueada) .c-arte::after{content:"";position:absolute;inset:0;z-index:3;
  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 48%,transparent 62%);
