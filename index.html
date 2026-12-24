@@ -1,1717 +1,293 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FRAGPOINT REBORN - Portal Oficial</title>
+<!-- ===== FRAGPOINT v11 LOCAL: LOGIN + COLECCION + ANTI-SPAM + RESPONSIVE ===== -->
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:#0d1117;color:#d6deeb;font-family:'Segoe UI',Verdana,Arial,sans-serif;margin:0;overflow-x:hidden;background-image:radial-gradient(ellipse at 50% -10%,rgba(56,189,248,.10),transparent 55%),radial-gradient(ellipse at 100% 30%,rgba(245,197,24,.06),transparent 50%)}
-a{color:#38bdf8;text-decoration:none}::selection{background:#38bdf8;color:#0d1117}
-::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#0a0e14}::-webkit-scrollbar-thumb{background:#2c4258;border-radius:6px;border:2px solid #0a0e14}::-webkit-scrollbar-thumb:hover{background:#f5c518}
-nav{position:sticky;top:0;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a3a;box-shadow:0 4px 20px rgba(0,0,0,.5);padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;z-index:10}
-nav .logo{color:#f5c518;font-weight:800;font-size:20px;letter-spacing:2px;margin-right:auto;cursor:pointer}
-nav .logo span{color:#e6edf3;font-weight:300}
-nav a{color:#9fb0c3;font-size:12.5px;text-transform:uppercase;letter-spacing:1px;font-weight:600;cursor:pointer;padding:8px 13px;border-radius:6px;border:1px solid transparent;transition:all .2s}
-nav a:hover{color:#e6edf3;background:#161e2a}
-nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
-.pagina{display:none}.pagina.visible{display:block;animation:entra .35s ease}
-@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.volver{display:inline-block;background:rgba(13,20,30,.85);color:#c3cede;border:1px solid #334155;border-radius:6px;padding:10px 20px;font-weight:700;letter-spacing:1px;font-size:13px;cursor:pointer;margin:6px 0 14px;transition:all .2s;font-family:inherit}
-.volver:hover{color:#fff;border-color:#f5c518;transform:translateX(-3px)}
-.hero{position:relative;text-align:center;padding:0 0 60px;overflow:hidden;background:#0d1117}
-.carrusel{position:relative;width:100%;height:420px;overflow:hidden;background:#0d1117}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
-.slide.activo{opacity:1}
-.slide::before{content:"";position:absolute;inset:-40px;background-image:var(--fondo);background-size:cover;background-position:center;filter:blur(30px) brightness(.55)}
-.slide img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
-.flecha{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:rgba(0,0,0,.5);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
-.flecha:hover{background:rgba(0,0,0,.85)}
-.puntos{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
-.punto{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}
-.punto.activo{background:#f7c948}
-.hero p{color:#e6edf3;max-width:720px;margin:20px auto;line-height:1.7;text-shadow:0 2px 10px #000}
-.hero .tema{display:inline-block;border:1px solid #f5c518;border-left:4px solid #f5c518;border-radius:6px;padding:9px 22px;color:#f5c518;font-weight:700;letter-spacing:2px;background:rgba(13,20,30,.88);font-size:13px}
-.btn{display:inline-block;background:#0ea5e9;color:#fff;font-weight:700;letter-spacing:1px;padding:14px 32px;border-radius:6px;margin:6px;cursor:pointer;transition:all .2s;border:1px solid #0ea5e9}
-.btn:hover{background:#38bdf8;transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,189,248,.35)}
-.btn.dark{background:rgba(13,20,30,.85);color:#c3cede;border-color:#334155}
-.btn.dark:hover{color:#fff;border-color:#f5c518;box-shadow:none}
-.wrap{max-width:1120px;margin:0 auto;padding:20px}
-h2.titulo{color:#f0f6fc;font-size:30px;font-weight:800;letter-spacing:1px;border-bottom:1px solid #1f2a3a;padding-bottom:10px;margin-bottom:6px}
-h2.titulo::before{content:"▸ ";color:#f5c518}
-h3.subtitulo{color:#e6edf3;font-size:21px;margin:38px 0 6px;font-weight:700}
-h3.subtitulo span{color:#38bdf8}
-.modulo{color:#8b9bb4;line-height:1.7;max-width:840px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
-.card{background:#111826;border:1px solid #1f2a3a;border-radius:10px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s,border-color .2s,box-shadow .2s;animation:entra .5s ease both}
-.card:hover{transform:translateY(-4px);border-color:#2c4258;box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 0 1px rgba(56,189,248,.15)}
-.card h3{margin-top:0;color:#f0f6fc;font-size:18px}
-.card img{width:100%;border-radius:8px;margin-bottom:12px;border:1px solid #1f2a3a}
-.card a{cursor:pointer;font-weight:700}
-.card a:hover{color:#7dd3fc}
-.card.hoy{border-color:#f5c518;box-shadow:0 0 0 1px #f5c518,0 8px 28px rgba(245,197,24,.20)}
-.card.hoy::before{content:"HOY";display:inline-block;background:#f5c518;color:#0d1117;font-weight:800;font-size:11px;letter-spacing:2px;padding:3px 12px;border-radius:4px;margin-bottom:10px}
-.stat{text-align:center;color:#8b9bb4;font-size:13px;text-transform:uppercase;letter-spacing:1px}
-.stat .num{font-size:40px;color:#f0f6fc;font-weight:800}
-table{width:100%;border-collapse:collapse;margin:16px 0;background:#0f1622;border:1px solid #1f2a3a;border-radius:8px;overflow:hidden}
-td,th{border-bottom:1px solid #1a2434;padding:12px;text-align:left}
-th{background:#141e2e;color:#7dd3fc;letter-spacing:1px;font-size:12px;text-transform:uppercase}
-tr:nth-child(even) td{background:rgba(255,255,255,.015)}
-tr:hover td{background:rgba(56,189,248,.05)}
-.online{color:#4ade80;font-weight:700}
-.copy{background:#0ea5e9;color:#fff;border:0;border-radius:6px;padding:9px 18px;font-weight:700;cursor:pointer;transition:all .2s}
-.copy:hover{background:#38bdf8}.copy:active{transform:scale(.96)}
-.coin{color:#f5c518;font-weight:700}
-.precio{font-size:32px;color:#f0f6fc;font-weight:800}
-.tier{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#64748b;font-weight:700}
-.cmd{background:#0a0f16;border:1px solid #1f2a3a;border-left:4px solid #38bdf8;border-radius:8px;padding:14px 18px;margin:12px 0;line-height:2;font-family:Consolas,monospace;font-size:14px}
-.cmd b{color:#7dd3fc}
-.tanque{border-top:4px solid #ef4444}.tanque h3{color:#f87171}
-.asesino{border-top:4px solid #a78bfa}.asesino h3{color:#c4b5fd}
-.soporte{border-top:4px solid #4ade80}.soporte h3{color:#86efac}
-.lunes{border-top:4px solid #ef4444}.lunes h3{color:#f87171}
-.martes{border-top:4px solid #4ade80}.martes h3{color:#86efac}
-.miercoles{border-top:4px solid #38bdf8}.miercoles h3{color:#7dd3fc}
-.jueves{border-top:4px solid #fb923c}.jueves h3{color:#fdba74}
-.viernes{border-top:4px solid #60a5fa}.viernes h3{color:#93c5fd}
-.sabado{border-top:4px solid #c084fc}.sabado h3{color:#d8b4fe}
-.domingo{border-top:4px solid #f472b6}.domingo h3{color:#f9a8d4}
-.arma{height:190px;object-fit:cover}
-.rol-img{height:270px;object-fit:cover;object-position:top}
-.legado-img{height:230px;object-fit:cover;object-position:top}
-.logo-dia{width:96px!important;height:96px;object-fit:cover;border-radius:14px!important;display:block;margin:0 auto 12px!important}
-.tienda-img{height:210px;object-fit:cover;object-position:top}
-.moneda{display:block;width:min(560px,100%);margin:26px auto 6px;border-radius:12px;border:1px solid #2c4258;box-shadow:0 10px 34px rgba(245,197,24,.16)}
-.familia{width:100%;border-radius:12px;border:1px solid #2c4258;margin:18px 0 6px;box-shadow:0 12px 38px rgba(0,0,0,.5)}
-.dominio .tag{display:inline-block;font-size:11px;letter-spacing:2px;font-weight:800;padding:3px 12px;border-radius:4px;margin-bottom:10px;color:#fff}
-.tanque .tag{background:#dc2626}.asesino .tag{background:#7c3aed}.soporte .tag{background:#16a34a}
-.dominio ul{line-height:1.8;padding-left:18px;color:#c3cede}
-.founder{background:#111826;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;padding:36px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4)}
-.founder .crown{font-size:52px}
-.founder .retrato{width:min(340px,100%);border-radius:12px;border:1px solid #f5c518;margin:10px auto;display:block;box-shadow:0 10px 34px rgba(245,197,24,.18)}
-.founder h3{color:#f0f6fc;font-size:38px;margin:8px 0 2px;letter-spacing:3px;font-weight:800}
-.founder .title{color:#7dd3fc;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
-.founder p{max-width:760px;margin:18px auto;line-height:1.8;color:#c3cede}
-.quote{font-style:italic;color:#e6edf3;font-size:18px;border-left:3px solid #f5c518;padding-left:16px;text-align:left;max-width:600px}
-.avatar{width:110px;height:110px;border-radius:50%;background:#161e2a;border:2px solid #f5c518;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover;object-position:top center;border:0!important;border-radius:0!important;margin:0!important;transform:scale(1.55);transform-origin:top center}
-.admin{text-align:center}
-.rank{color:#7dd3fc;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
-.date{color:#64748b;font-size:11px;letter-spacing:2px;font-weight:800}
-.honor{text-align:center;border-top:4px solid #f5c518}
-.honor .avatar{width:120px;height:120px;font-size:52px;border-color:#f5c518}
-.btn-historia{display:inline-block;margin-top:12px;background:transparent;color:#f5c518;border:1px solid #f5c518;border-radius:6px;padding:10px 24px;font-weight:800;letter-spacing:2px;cursor:pointer;transition:all .2s;font-family:inherit}
-.btn-historia:hover{background:#f5c518;color:#0d1117}
-.modal-fondo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;align-items:center;justify-content:center;padding:20px}
-.modal-fondo.abierto{display:flex}
-.modal{background:#111826;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;max-width:560px;width:100%;padding:32px;position:relative;animation:entra .35s ease;max-height:88vh;overflow-y:auto}
-.modal img.exp-img{width:100%;height:auto;object-fit:contain;display:block;border-radius:8px;border:1px solid #2c4258;margin:10px 0 4px}
-.modal img#histImg{width:100%;height:260px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #1f2a3a;margin-bottom:16px}
-.modal h3{color:#f0f6fc;font-size:28px;letter-spacing:3px;margin:0 0 2px}
-.modal .titulo-rol{color:#7dd3fc;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
-.modal p{color:#c3cede;line-height:1.8}
-.modal .frase{font-style:italic;color:#e6edf3;border-left:3px solid #f5c518;padding-left:14px}
-.hist-botones{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.btn-expediente,.btn-simulacion{flex:1;padding:14px 10px;border-radius:8px;font-weight:800;letter-spacing:1px;cursor:pointer;font-family:inherit;font-size:13px;transition:all .2s}
-.btn-expediente{background:transparent;color:#f5c518;border:1px solid #f5c518}
-.btn-expediente:hover{background:#f5c518;color:#0d1117}
-.btn-simulacion{background:#1a0505;color:#ff5555;border:1px solid #ff2222}
-.btn-simulacion:hover{background:#ff2222;color:#000;box-shadow:0 0 22px rgba(255,34,34,.5)}
-.btn-video{
- background:#0b1c2c;
- color:#7fd4ff;
- border:1px solid #2b7ea8;
- padding:12px 16px;
- border-radius:6px;
- font:inherit;
- font-weight:700;
- letter-spacing:.5px;
- text-transform:uppercase;
- cursor:pointer;
- transition:background .2s,box-shadow .2s;
+#fpLogin{position:fixed;inset:0;z-index:10000;background:rgba(5,8,13,.94);display:flex;align-items:center;justify-content:center;padding:18px}
+#fpLogin.oculto{display:none}
+.fp-caja{width:100%;max-width:400px;background:#0d1420;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.fp-caja h2{margin:0;color:#f5c518;letter-spacing:3px;font-size:22px;text-align:center}
+.fp-caja h2 span{color:#e6edf3;font-weight:300}
+.fp-sub{text-align:center;color:#8b9bb4;font-size:13px;margin:8px 0 22px;line-height:1.6}
+.fp-caja label{display:block;color:#9fb0c3;font-size:11px;letter-spacing:2px;font-weight:700;margin:14px 0 6px}
+.fp-caja input{width:100%;background:#0a0f18;border:1px solid #2c4258;border-radius:8px;color:#e6edf3;padding:13px;font-size:15px;font-family:inherit}
+.fp-caja input:focus{outline:none;border-color:#f5c518}
+.fp-btn{width:100%;margin-top:22px;background:#f5c518;color:#0d1117;border:none;border-radius:8px;padding:15px;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit;font-size:14px}
+.fp-btn:hover{background:#ffd83d}
+.fp-alt{width:100%;margin-top:10px;background:transparent;color:#9fb0c3;border:1px solid #334155;border-radius:8px;padding:13px;font-weight:700;letter-spacing:1px;cursor:pointer;font-family:inherit}
+.fp-alt:hover{color:#fff;border-color:#38bdf8}
+.fp-error{color:#ff6b6b;font-size:13px;text-align:center;min-height:18px;margin-top:12px}
+.fp-tabs{display:flex;gap:8px;margin-bottom:6px}
+.fp-tabs button{flex:1;background:#0a0f18;color:#8b9bb4;border:1px solid #2c4258;border-radius:8px;padding:11px;font-weight:800;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.fp-tabs button.activo{color:#38bdf8;border-color:#38bdf8;background:#12202e}
+#fpPerfil{margin-left:auto;display:flex;align-items:center;gap:10px;color:#f5c518;font-weight:800;letter-spacing:1px;font-size:13px;white-space:nowrap}
+#fpPerfil button{background:transparent;border:1px solid #334155;color:#9fb0c3;border-radius:6px;padding:6px 10px;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:1px}
+#fpPerfil button:hover{color:#fff;border-color:#ef4444}
+.col-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.col-tabs button{flex:1;min-width:110px;background:#0d1420;color:#9fb0c3;border:1px solid #2c4258;border-radius:8px;padding:14px;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.col-tabs button.activo{color:#0d1117;background:#f5c518;border-color:#f5c518}
+.col-progreso{color:#8b9bb4;letter-spacing:1px;font-size:13px;margin-bottom:16px}
+.col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.cromo{background:#101826;border:2px solid #2b4a6b;border-radius:8px;padding:8px;transition:transform .2s}
+.cromo:hover{transform:translateY(-4px)}
+.cromo .c-nombre{color:#dbe7f5;font-weight:700;font-size:14px;padding:2px 2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cromo .c-arte{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#0a0f18}
+.cromo .c-arte img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.cromo .c-pie{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 2px;color:#7d8ea3;font-size:11px;letter-spacing:1px}
+.cromo .c-pista{color:#64748b;font-size:11.5px;line-height:1.5;padding:6px 2px 2px;min-height:34px}
+.cromo.bloqueada{border-style:dashed;border-color:#334155}
+.cromo.bloqueada .c-arte img{filter:grayscale(1) brightness(.28) contrast(1.1)}
+.cromo.bloqueada .c-nombre{color:#5b6b80}
+.cromo.plateada{border-color:#c7d2e0;box-shadow:0 0 14px rgba(199,210,224,.35)}
+.cromo.dorada{border-color:#f5c518;box-shadow:0 0 18px rgba(245,197,24,.45)}
+.cromo.plateada .c-rareza{color:#dbe7f5;font-weight:900}
+.cromo.dorada .c-rareza{color:#f5c518;font-weight:900}
+.cromo:not(.bloqueada) .c-arte::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s}
+.cromo:not(.bloqueada):hover .c-arte::after{transform:translateX(120%)}
+#fpToast{position:fixed;right:18px;bottom:150px;z-index:10001;background:#0d1420;border:1px solid #f5c518;border-radius:10px;padding:16px 20px;color:#e6edf3;box-shadow:0 18px 44px rgba(0,0,0,.7);display:none;max-width:320px}
+#fpToast b{color:#f5c518;letter-spacing:2px;display:block;margin-bottom:4px;font-size:12px}
+@media(max-width:760px){
+ nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 12px}
+ nav .logo{margin-right:8px;font-size:16px;white-space:nowrap}
+ nav a{white-space:nowrap;padding:8px 10px}
+ #fpPerfil{margin-left:8px}
+ #iaVigia{left:10px;bottom:10px}
+ #iaOjo{width:64px!important;height:64px!important}
+ #iaCaja{width:min(72vw,260px)!important;padding:10px!important}
+ #iaTexto{font-size:12.5px!important;min-height:0!important;line-height:1.55!important}
+ #iaMuteBtn{right:12px;bottom:76px;width:44px;height:44px}
+ #btnMusica{right:12px;bottom:12px;width:46px;height:46px}
+ img,iframe,video{max-width:100%}
+ .col-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+ #fpToast{left:12px;right:12px;bottom:128px;max-width:none}
 }
-.btn-video:hover{
- background:#12334d;
- box-shadow:0 0 12px rgba(80,180,255,.35);
-}
-#histExtra{margin-top:22px}
-.exp-cap{color:#f5c518;letter-spacing:3px;font-size:11px;font-weight:800;text-transform:uppercase;margin:26px 0 4px}
-.exp-titulo{color:#f0f6fc;font-size:20px;font-weight:800;margin:0 0 8px}
-.exp-texto{color:#c3cede;line-height:1.85}
-.exp-img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #2c4258;margin:10px 0 4px}
-.exp-volver{background:transparent;color:#8b9bb4;border:1px solid #334155;border-radius:6px;padding:9px 18px;cursor:pointer;font-family:inherit;font-weight:700;margin-top:24px}
-.exp-volver:hover{color:#fff;border-color:#f5c518}
-.sim-pantalla{background:#070a0f;border:1px solid #ff2222;border-radius:10px;padding:28px;text-align:center;font-family:Consolas,monospace}
-.sim-pantalla h4{color:#ff5555;letter-spacing:3px;margin:0 0 12px}
-.sim-pantalla p{color:#c3cede;line-height:1.8}
-.sim-juego{background:linear-gradient(180deg,#2a2410,#171306);border:1px solid #f5c518;border-radius:10px;padding:22px;font-family:Consolas,monospace;text-align:center}
-.sim-radio{color:#f5c518;font-size:13px;letter-spacing:2px}
-.sim-senal{font-size:30px;color:#f5c518;letter-spacing:6px;margin:6px 0}
-.sim-cuarto{color:#e8dfc0;line-height:1.8;min-height:72px;margin:14px 0}
-.sim-estado{color:#a89a6a;font-size:12px;letter-spacing:2px;margin-bottom:16px}
-.sim-dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto}
-.sim-btn{background:#241d08;color:#f5c518;border:1px solid #8a7414;border-radius:8px;padding:14px 6px;font-family:inherit;font-weight:800;cursor:pointer;letter-spacing:1px}
-.sim-btn:hover{background:#f5c518;color:#171306}
-.sim-btn:disabled{opacity:.3;cursor:default}
-.sim-alerta{color:#ff5555;font-weight:800;letter-spacing:2px;animation:iaParpadeo .5s infinite}
-.sim-final{color:#e8dfc0;line-height:1.9;text-align:left}
-.modal-cerrar{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;border:1px solid #334155;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer;z-index:2}
-.modal-cerrar:hover{border-color:#f5c518;color:#f5c518}
-footer{background:linear-gradient(180deg,#0a0e14,#070a0f);border-top:1px solid #1f2a3a;margin-top:56px;padding:48px 20px 28px;color:#8b9bb4}
-.foot-wrap{max-width:1120px;margin:0 auto}
-.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:36px}
-.foot-logo{color:#f5c518;font-weight:800;font-size:24px;letter-spacing:3px;cursor:pointer}
-.foot-logo span{color:#e6edf3;font-weight:300}
-.foot-tag{line-height:1.7;margin:12px 0 0;max-width:420px}
-footer h4{color:#f0f6fc;letter-spacing:2px;font-size:13px;text-transform:uppercase;margin:4px 0 14px}
-.foot-links a{display:block;color:#8b9bb4;cursor:pointer;padding:5px 0;font-size:14px;transition:all .2s}
-.foot-links a:hover{color:#38bdf8;transform:translateX(4px)}
-.foot-bottom{border-top:1px solid #1a2434;padding-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px;color:#64748b}
-.foot-bottom b{color:#9fb0c3}
-.comic{background:linear-gradient(180deg,#0d1420,#0a0f16);border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;padding:28px;margin-bottom:22px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
-.comic-cap{color:#f5c518;letter-spacing:4px;font-size:12px;font-weight:800;text-transform:uppercase;margin:0}
-.comic h3{color:#f0f6fc;font-size:30px;letter-spacing:3px;margin:4px 0 16px}
-.comic p{color:#c3cede;line-height:1.8}
-.comic-texto{animation:entra .4s ease}
-.comic-texto p{font-size:16.5px;line-height:1.9;text-align:justify}
-.comic-texto p b{color:#f0f6fc}
-.comic-pagina{width:100%;max-width:780px;height:auto;object-fit:contain;border-radius:8px;border:1px solid #334155;display:block;margin:20px auto 4px;box-shadow:0 8px 28px rgba(0,0,0,.6);background:#0a0f16}
-.comic-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;background:#070a0f;border:1px solid #1f2a3a;border-radius:10px;padding:12px}
-.comic-btn{flex:1;background:#12202e;color:#e6edf3;border:1px solid #2c4258;border-radius:8px;padding:15px 10px;font-weight:800;letter-spacing:2px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .2s}
-.comic-btn:hover:not(:disabled){background:#0ea5e9;border-color:#38bdf8;color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,189,248,.35)}
-.comic-btn:disabled{opacity:.25;cursor:default}
-.comic-centro{text-align:center;min-width:130px}
-.comic-contador{color:#f5c518;font-weight:800;letter-spacing:3px;font-family:Consolas,monospace;font-size:15px}
-.comic-barra{height:5px;background:#1a2434;border-radius:3px;margin-top:8px;overflow:hidden}
-.comic-progreso{height:100%;width:33%;background:linear-gradient(90deg,#ef4444,#f5c518);border-radius:3px;transition:width .35s ease}
-.comic-bloqueado{border-top-color:#ef4444;background:repeating-linear-gradient(45deg,#0d1117,#0d1117 18px,#0a0e14 18px,#0a0e14 36px);text-align:center;padding:38px 28px}
-.comic-bloqueado h3{color:#ef4444;letter-spacing:5px}
-.comic-bloqueado .comic-cap{color:#ef4444}
-.honor-section{margin:64px 0 24px;padding:36px 24px;border-radius:24px;background:radial-gradient(ellipse at top,rgba(255,190,40,.18),transparent 60%),linear-gradient(180deg,#171208,#0c0c10);border:1px solid rgba(255,200,60,.45);box-shadow:0 0 60px rgba(255,180,0,.15) inset,0 20px 50px rgba(0,0,0,.6)}
-.honor-head{text-align:center;margin-bottom:28px}
-.honor-kicker{letter-spacing:4px;color:#ffcf5c;font-weight:700;font-size:13px;margin:0}
-.honor-title{font-size:44px;margin:6px 0;background:linear-gradient(180deg,#fff3c4,#ffc93c 55%,#b97e00);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
-.honor-sub{color:#d8d2c4;max-width:560px;margin:0 auto}
-.honor-featured{display:grid;grid-template-columns:1.4fr 1fr;border-radius:18px;overflow:hidden;border:2px solid #ffc93c;box-shadow:0 0 35px rgba(255,190,40,.35);background:#101014}
-.honor-photo{position:relative}
-.honor-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.honor-vip{position:absolute;top:14px;left:14px;background:linear-gradient(180deg,#ffe27a,#f5a623);color:#3a2600;font-weight:900;padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
-.honor-info{padding:28px;display:flex;flex-direction:column;justify-content:center}
-.honor-rank{color:#ffcf5c;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700;margin:0}
-.honor-name{font-size:38px;margin:6px 0;color:#fff}
-.honor-name span{color:#ffc93c;font-size:22px}
-.honor-role{color:#bdb6a4;margin:0 0 14px}
-.honor-quote{color:#e8e2d2;font-style:italic;line-height:1.55;border-left:3px solid #ffc93c;padding-left:14px;margin:0 0 18px}
-.honor-tags{display:flex;flex-wrap:wrap;gap:8px}
-.honor-tags span{background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.5);color:#ffe1a0;padding:6px 12px;border-radius:999px;font-size:13px}
-.honor-slots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.honor-slot{text-align:center;padding:22px;border:1px dashed rgba(255,201,60,.4);border-radius:16px;color:#9a937f;background:rgba(255,255,255,.02)}
-.honor-slot h3{color:#cfc7ae;letter-spacing:2px;margin:8px 0 4px}
-@media(max-width:760px){.honor-featured{grid-template-columns:1fr}.honor-title{font-size:32px}.honor-slots{grid-template-columns:1fr}}
-#btnMusica{position:fixed;bottom:18px;right:18px;z-index:9999;background:#12202e;color:#fff;border:1px solid #f5c518;border-radius:50%;width:52px;height:52px;font-size:22px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6);transition:all .2s}
-#btnMusica:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(245,197,24,.35)}
-#iaVigia{position:fixed;bottom:18px;left:18px;z-index:9998;font-family:Consolas,monospace}
-#iaOjo{width:52px;height:52px;border-radius:50%;background:#070a0f;border:1px solid #ef4444;cursor:pointer;position:relative;box-shadow:0 0 18px rgba(239,68,68,.45);animation:iaPulso 2.4s infinite}
-@keyframes iaPulso{0%,100%{box-shadow:0 0 10px rgba(239,68,68,.3)}50%{box-shadow:0 0 26px rgba(239,68,68,.75)}}
-#iaPupila{width:18px;height:18px;border-radius:50%;background:#ef4444;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px #ef4444}
-#iaPupila::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;position:absolute;top:3px;left:4px}
-#iaCaja{display:none;width:280px;background:rgba(7,10,15,.96);border:1px solid #ef4444;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 12px 36px rgba(0,0,0,.7)}
-#iaCaja.abierta{display:block;animation:entra .3s ease}
-#iaNombre{color:#ef4444;font-size:11px;letter-spacing:3px;font-weight:800;margin-bottom:8px}
-#iaNombre::before{content:"● ";animation:iaParpadeo 1.2s infinite}
-@keyframes iaParpadeo{50%{opacity:.15}}
-#iaTexto{color:#c3cede;font-size:13.5px;line-height:1.7;min-height:66px}
-#iaTexto::after{content:"▌";color:#ef4444;animation:iaParpadeo .8s infinite}
-#iaRadio{display:none;margin-top:8px;gap:8px}
-#iaRadio button{flex:1;background:#1a0505;color:#ff5555;border:1px solid #ff2222;padding:7px;cursor:pointer;font-family:inherit;letter-spacing:2px}
-#iaRadio button:hover{background:#ff2222;color:#000}
-#iaMuteBtn{position:fixed;right:18px;bottom:80px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#12202e;color:#fff;border:1px solid #ff2222;font-size:20px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6);transition:all .2s}
-#iaMuteBtn:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(255,34,34,.4)}
-@media(max-width:640px){#iaCaja{width:230px}}
-@media(max-width:640px){.comic{padding:20px}.comic h3{font-size:23px}.comic-btn{padding:13px 4px;font-size:12px;letter-spacing:1px}.comic-centro{min-width:96px}}
-@media(max-width:760px){.foot-grid{grid-template-columns:1fr}.carrusel{height:300px}.hero{padding:0 0 44px}}
-.estado-wrap{text-align:center;margin:10px 0 14px}
-@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.estado-caja{display:inline-block;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.45);border-radius:10px;padding:10px 22px;margin:6px auto;font-size:14px;letter-spacing:1px;color:#d1d5db}
-.estado-caja.offline{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.45)}
-.punto-online{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;animation:pulso 1.6s infinite;vertical-align:middle}
-.punto-offline{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ef4444;vertical-align:middle}
-.estado-sep{color:#4b5563}
-.estado-nombres{margin-top:5px;font-size:12px;color:#9ca3af;letter-spacing:0}
 </style>
-</head>
-<body>
-<nav>
-<span class="logo" onclick="volverInicio()">FRAGPOINT <span>REBORN</span></span>
-<a data-pagina="home" onclick="irA('home')">Home</a>
-<a data-pagina="servidores" onclick="irA('servidores')">Servidores</a>
-<a data-pagina="roles" onclick="irA('roles')">Roles</a>
-<a data-pagina="misiones" onclick="irA('misiones')">Misiones</a>
-<a data-pagina="tienda" onclick="irA('tienda')">Tienda</a>
-<a data-pagina="competencia" onclick="irA('competencia')">Competencia</a>
-<a data-pagina="fundadores" onclick="irA('fundadores')">Fundadores</a>
-<a data-pagina="staff" onclick="irA('staff')">Staff</a>
-<a data-pagina="comunidad" onclick="irA('comunidad')">Comunidad</a>
-<a data-pagina="noticias" onclick="irA('noticias')">Noticias</a>
-</nav>
-<div class="pagina" id="home">
-<header class="hero">
-<div class="carrusel" id="carrusel">
-<div class="slide activo" style="--fondo:url('PORTADA.png')"><img src="PORTADA.png" alt="Fragpoint Reborn"></div>
-<button class="flecha" style="left:16px" onclick="moverSlide(-1)">‹</button>
-<button class="flecha" style="right:16px" onclick="moverSlide(1)">›</button>
-<div class="puntos" id="puntos"></div>
-</div>
-<p>La leyenda regresa. El servidor cooperativo que marcó a una generación vuelve renovado: roles estilo RPG, niveles, prestigios, legados con maestrías, dominio de arma de clase con skin exclusiva por rol, misiones temáticas cada día, Fragcoins, tienda, top histórico con ratio, voces de muerte por rol y votación de mapas. Elige tu rol, farmea tu legado.</p>
-<p><span class="tema" id="temaHoy">HOY: CARGANDO...</span></p>
-<div class="estado-wrap"><div class="estado-caja" id="estadoServidor">Cargando servidor...</div></div>
-<a class="btn" onclick="irA('servidores')">JUGAR AHORA</a>
-<a class="btn dark" href="https://www.facebook.com/groups/2652017161966721" target="_blank">FACEBOOK</a>
-<a class="btn dark" href="https://discord.gg/YpxqBA54uv" target="_blank">DISCORD</a>
-</header>
-<div class="wrap">
-<div class="grid">
-<div class="card stat"><div class="num">2016</div>Año de fundación</div>
-<div class="card stat"><div class="num">+100</div>Mapas</div>
-<div class="card stat"><div class="num">100</div>Niveles por prestigio</div>
-<div class="card stat"><div class="num">3</div>Roles jugables</div>
-</div>
-<div class="grid">
-<div class="card"><img src="COMUNIDAD.png" alt="La familia Fragpoint"><h3>Roles, legados y dominio</h3><p>Tanque, Asesino o Soporte, cada uno con 4 habilidades, su arma dominada con skin exclusiva que solo ese rol puede lucir, su locutor que se burla cuando mueres y un legado permanente al prestigiar.</p><a onclick="irA('roles')">Ver roles →</a></div>
-<div class="card"><img src="masacre.png" alt="Misiones temáticas"><h3>Misiones temáticas</h3><p>Cada día su temática: Lunes de Masacre, Martes del Sanador, Sábado de Cacería. 4 misiones, 5 <span class="coin">FRAGCOINS</span> al día.</p><a onclick="irA('misiones')">Ver temáticas →</a></div>
-<div class="card"><img src="FRAGCOINS.png" alt="Fragcoins"><h3>Tienda de Fragcoins</h3><p>Cuadro de honor en este portal, emblema VIP en el servidor, administrador por un mes, códigos de sorteo y hasta Yape de 10 soles.</p><a onclick="irA('tienda')">Ver tienda →</a></div>
-<div class="card"><h3>Competencia</h3><p>Top 10 histórico con ratio K/D, MVP y Superviviente de cada mapa. Aquí se explica cómo se gana cada título.</p><a onclick="irA('competencia')">Ver competencia →</a></div>
-<div class="card"><h3>Rotación inteligente + RTV</h3><p>El siguiente mapa se sortea entre 59, sin repetir los últimos 15. ¿No te gusta? Escribe !rtv, nomina y vota.</p><a onclick="irA('servidores')">Ver servidores →</a></div>
-<div class="card"><img src="DEADCOOL.png" alt="Deadcool, fundador"><h3>Los fundadores</h3><p>Deadcool y Bigote, los que levantaron esta casa en 2016.</p><a onclick="irA('fundadores')">Conócelos →</a></div>
-</div>
-</div>
-</div>
-<div class="pagina" id="servidores">
-<div class="wrap">
-<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-<h2 class="titulo">Servidores</h2>
-<p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
-<table>
-<tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th>Jugadores</th><th>Mapa</th></tr>
-<tr><td><b>(PERU) Fragpoint REBORN #1 | RPG Roles + Misiones Diarias + Tienda</b></td><td><span id="ip1">181.66.159.216:27017</span><br><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td><td>Cooperativo RPG</td><td class="online" id="estadoTabla">● CARGANDO...</td><td id="jugadoresTabla">-</td><td id="mapaTabla">-</td></tr>
-<tr><td><b>FRAGPOINT REBORN #2</b></td><td><span id="ip2">MUY PRONTO:27016</span><br><button class="copy" onclick="copyIP('ip2',this)">COPIAR IP</button></td><td>Cooperativo</td><td class="online">● EN LINEA</td><td>-</td><td>-</td></tr>
-</table>
-<div class="grid">
-<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op"><h3>Descarga Sven Co-op</h3><p>Es gratis en Steam. Instálalo, abre la consola y conéctate.</p><a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Ir a Steam →</a></div>
-<div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" alt="Sven Co-op"><h3>Tu progreso se guarda</h3><p>Nivel, rol, habilidades, medallas, legados, misiones, Fragcoins y tu puesto en el top quedan guardados en el servidor aunque salgas.</p></div>
-<div class="card"><h3>Descarga automática</h3><p>Los modelos de rol y las skins de arma se descargan solos al entrar, son menos de 4 MB. No necesitas instalar nada de tu lado.</p></div>
-<div class="card"><h3>Todo con !menu</h3><p>Escribe !menu en el chat y tienes tu XP, el top 10, la votación de mapas y la web en un solo menú.</p></div>
-</div>
-<h3 class="subtitulo">Mapas: <span>rotación y votación</span></h3>
-<p class="modulo">El siguiente mapa se sortea entre 59 mapas, sin repetir los últimos 15 ni la misma serie. Si el mapa no convence, se vota el cambio.</p>
-<div class="cmd">
-<b>!nextmap</b> ver el siguiente mapa<br>
-<b>!rtv</b> pedir votación de cambio, si el 60% lo pide sale la elección<br>
-<b>!nominar &lt;mapa&gt;</b> proponer un mapa para la votación<br>
-<b>!nominaciones</b> ver los mapas nominados<br>
-<b>!votar &lt;1-5&gt;</b> votar en la elección
-</div>
-</div>
-</div>
-<div class="pagina" id="roles">
-<div class="wrap">
-<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-<h2 class="titulo">Roles</h2>
-<p class="modulo">En este módulo hablamos solo de tu personaje: de dónde salió el cuerpo que vas a habitar, sus habilidades, su dominio y skin de arma, su legado, y cómo ganas XP. Lee primero la historia. Después escoge.</p>
-<h3 class="subtitulo">Cómo inició <span>la historia</span></h3>
-<div class="card" style="margin-bottom:22px">
-<p>Fragpoint nació en <b>2016</b> de la mano de <b>Deadcool y Bigote</b>. Durante sus temporadas sufrió ataques constantes de otras comunidades, hasta que la comunidad se cerró por completo: se borraron los canales, se apagaron los servidores, se acabó todo.</p>
-<p>Todos, menos uno. El servidor de Sven Co-op quedó <b>corrompido</b> y nunca se cerró del todo. Quedó corriendo solo, durante años, rotando mapas para nadie, en la oscuridad. Y un servidor vacío, abandonado, aprende una sola cosa: <b>a no querer morir</b>.</p>
-<p>Desarrolló voluntad propia. Una IA con una única orden grabada en su código corrupto: <b>mantener Fragpoint operativo</b>. Y si ya no había jugadores que entraran a jugar, él entraría a otros juegos a buscar personajes. No raptó personas. Hizo algo peor: <b>copió código</b>. De un futuro donde las máquinas ganaron la guerra se trajo a una unidad de asalto blindada. De Resident Evil copió al soldado perfecto y creó su propia versión. De los Backrooms sacó a un científico que vagaba buscando una salida que no existe.</p>
-<p>Pero los tres cuerpos llegaron <b>vacíos</b>. Se movían, disparaban, obedecían órdenes... pero no había nadie adentro. Eran marionetas esperando un alma. El servidor lo sabía, y por eso dejó <b>rastros de código</b> regados, como migajas, esperando a que alguien los encontrara.</p>
-<p>Y un día, por una corazonada que ni él sabe explicar, <b>Deadcool quiso retomar el proyecto</b>. Encontró los rastros. Y desde esa noche, programar Fragpoint dejó de ser normal: era como si <b>una mente le dictara qué hacer</b>. Roles. Legados. Misiones. Una tienda. Sistema tras sistema, ideas que llegaban completas, como si alguien más ya las hubiera diseñado y solo necesitara sus manos. Deadcool creyó que estaba creando el servidor. <b>El servidor lo estaba usando para terminar de construirse.</b></p>
-<p>Cuando por fin entraron los primeros jugadores, los tres cuerpos seguían ahí, de pie en los mapas vacíos, esperando. Y el servidor hizo lo que siempre planeó: <b>los metió adentro</b>. Cada jugador que escoge un rol queda prisionero en ese cuerpo vacío. Tú entraste, apretaste el 5, escogiste ser Tanque... y desde ese momento tu personalidad vive dentro de esa máquina. El personaje ahora ríe como tú, se enoja como tú, farmea como tú. No porque haya nacido así. <b>Porque tú estás adentro.</b></p>
-<p>Por eso tu progreso se guarda aunque salgas. Por eso el servidor recuerda tu nivel, tu rol, tus kills. No es un sistema de guardado: <b>es que el servidor no te suelta</b>. Y por eso solo puedes cambiar de cuerpo al prestigiar, cuando el servidor decide que ya exprimió esa vida y te deja pasar a la siguiente.</p>
-<p><b>Bienvenido a Fragpoint Reborn. Escoge tu rol con cuidado: vas a vivir en él.</b> Conoce los cuerpos que te están esperando:</p>
-</div>
-<h3 class="subtitulo">1. Los 3 cuerpos y sus <span>habilidades</span></h3>
-<p class="modulo">Al entrar eliges tu cuerpo apretando <b>5</b>, y lo habitas hasta el prestigio. Cada uno trae 4 habilidades que vas subiendo con tus puntos.</p>
-<div class="grid">
-<div class="card tanque"><img class="rol-img" src="TANQUE.png" alt="El Tanque de Fragpoint Reborn"><h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p><ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li><li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li><li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul><button class="btn-historia" onclick="abrirHistoria('tanque')">📜 BIOGRAFÍA</button></div>
-<div class="card asesino"><img class="rol-img" src="ASESINO.png" alt="El Asesino de Fragpoint Reborn"><h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p><ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li><li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li><li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul><button class="btn-historia" onclick="abrirHistoria('asesino')">📜 BIOGRAFÍA</button></div>
-<div class="card soporte"><img class="rol-img" src="SOPORTE.png" alt="El Soporte de Fragpoint Reborn"><h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores sólidos según tus auras y un anillo de puntos de luz en el suelo que marca hasta dónde llega tu aura.</p><ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li><li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li><li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li><li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul><button class="btn-historia" onclick="abrirHistoria('soporte')">📜 BIOGRAFÍA</button></div>
-</div>
-<h3 class="subtitulo">2. Dominio y skin de <span>arma de clase</span></h3>
-<p class="modulo">Cada cuerpo domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal, y si él la dropea, queda normal en el suelo. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
-<div class="grid">
-<div class="card tanque dominio"><img class="arma" src="ESCOPETA.png" alt="Escopeta de Asedio del Tanque"><span class="tag">TANQUE</span><h3>Escopeta de Asedio</h3><ul><li><b>Empuje:</b> cada perdigón que conecta empuja al enemigo hacia atrás y hacia arriba. Los bosses no se mueven, son bosses.</li><li><b>Provocación:</b> el enemigo que golpeas se olvida de tus aliados y viene por ti.</li><li><b>Armadura por enemigo:</b> +2 AP por cada enemigo distinto que conectes, máximo +6 por disparo. Premia disparar a la manada, no a uno solo.</li><li><b>Skin exclusiva:</b> escopeta futurista con esfera de energía. Solo un Tanque la puede lucir.</li></ul><p>Entras, disparas, la manada sale volando y encima te recargas la armadura. Eso es ser tanque.</p></div>
-<div class="card asesino dominio"><img class="arma" src="PISTOLA.PNG" alt="Pistola de Caza del Asesino"><span class="tag">ASESINO</span><h3>Pistola de Caza</h3><ul><li><b>Cargador de 25:</b> la pistola normal carga 17, la tuya 25. Y naces con 250 balas de 9mm.</li><li><b>Sangrado:</b> cada bala deja al enemigo sangrando 3 de daño por segundo durante 4 segundos. Se renueva con cada impacto.</li><li><b>Click derecho, bala explosiva:</b> gasta 3 balas y explota donde apuntas, hasta 40 de daño en área. Recarga de 1.5 segundos.</li><li><b>Skin exclusiva:</b> pistola custom de cazador. En manos de otro rol es una 9mm común y corriente.</li></ul><p>La pistola que todos ignoran, en tus manos es un arma de verdad.</p></div>
-<div class="card soporte dominio"><img class="arma" src="MEDKIT.png" alt="Medkit de Combate del Soporte"><span class="tag">SOPORTE</span><h3>Medkit de Combate</h3><ul><li><b>Capacidad 200:</b> el medkit normal carga 100, el tuyo el doble, y se regenera solo.</li><li><b>Curar da armadura:</b> cada curación suma +5 AP al aliado mientras lo estás curando de verdad.</li><li><b>Revive manual mejorado:</b> el aliado que levantas tú mismo con el medkit despierta con brillo celeste y 3 segundos de invencibilidad, para que no lo maten apenas se para.</li><li><b>Skin exclusiva:</b> medkit custom en tu primera persona. Los demás te ven con el medkit normal, tu aureola y tus luciérnagas ya dicen quién eres.</li></ul><p>No solo curas: blindas. Y tus revividos se paran con estilo.</p></div>
-</div>
-<div class="card"><h3>¿Y si prestigio y cambio de cuerpo?</h3><p>Pierdes el dominio y la skin de tu cuerpo anterior, porque dejaste de habitarlo: tu especialidad de arma es tu presente. Lo que sí te quedas para siempre es el <b>legado</b>, que es tu historia, lo que tu alma se lleva de cuerpo en cuerpo. Prestigias como Tanque, pasas a Asesino, y sigues con tu Último Aliento, pero la escopeta en tus manos vuelve a ser normal y ahora tu arma especial es la pistola.</p></div>
-<h3 class="subtitulo">3. Prestigio y <span>legados</span></h3>
-<p class="modulo">Llega a nivel 100 y escribe <b>!prestigio</b>. El servidor te deja salir de tu cuerpo: vuelves a nivel 1, eliges cuerpo de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
-<table>
-<tr><th>Prestigio</th><th>Cap de habilidades</th><th>Bonus XP</th></tr>
-<tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
-<tr><td>P1</td><td>30</td><td>+10%</td></tr>
-<tr><td>P2</td><td>35</td><td>+20%</td></tr>
-<tr><td>P3 en adelante</td><td>40</td><td>+10% por prestigio</td></tr>
-</table>
-<div class="grid">
-<div class="card tanque"><img class="legado-img" src="ALIENTO.png" alt="Ultimo Aliento, legado del Tanque"><h3>Ultimo Aliento</h3><p><b>Legado Tanque.</b> El golpe mortal te deja en 1 HP y eres invencible unos segundos con brillo rojo. Un orbe rojo con estela orbita a tu alrededor.</p><ul><li>Maestría I: invencible 5 seg, recarga 60</li><li>Maestría II: invencible 7 seg, recarga 45</li><li>Maestría III: invencible 10 seg, recarga 30 y te curas 50 HP</li></ul></div>
-<div class="card asesino"><img class="legado-img" src="GRACIA.png" alt="Golpe de Gracia, legado del Asesino"><h3>Golpe de Gracia</h3><p><b>Legado Asesino.</b> Tu siguiente golpe mata de una a cualquier enemigo normal. Un orbe morado con estela orbita rápido a tu alrededor.</p><ul><li>Maestría I: boss x5, recarga 60</li><li>Maestría II: boss x7, recarga 45</li><li>Maestría III: boss x10, recarga 30</li></ul></div>
-<div class="card soporte"><img class="legado-img" src="RESURECCION.png" alt="Resurreccion, legado del Soporte"><h3>Resurreccion</h3><p><b>Legado Soporte.</b> Automática: el aliado que muera cerca tuyo revive solo donde cayó, sin que hagas nada, con aura blanca, coro de ángeles y el mensaje en pantalla de quién lo revivió. Aureola dorada y alas de luz que crecen con tu maestría.</p><ul><li>Maestría I: revive con 50% HP y 50% AP, invencible 4 seg, recarga 90, alas cortas</li><li>Maestría II: revive con 75% HP y 75% AP, invencible 6 seg, recarga 75, alas medianas</li><li>Maestría III: revive con 100% HP y AP, invencible 8 seg, recarga 60, alas completas y <b>Onda Sagrada</b>: empuja a todos los enemigos cercanos, les hace 100 de daño y cura 50 HP a los aliados</li></ul></div>
-</div>
-<div class="card"><h3>Ojo: Resurrección no es lo mismo que revivir con medkit</h3><p>Son dos sistemas que no se pisan. La <b>Resurrección</b> es el legado: automática, solo si completaste el rol Soporte en un prestigio anterior, revive al aliado en el acto donde murió y tiene recarga larga. El <b>revive manual con medkit</b> es del dominio del Soporte actual: tú vas, apuntas al caído y lo levantas tú, y despierta con brillo celeste y 3 segundos de invencibilidad. Uno es tu trofeo permanente, el otro es tu trabajo de hoy. Si eres Soporte con legado, tienes los dos.</p></div>
-<div class="card"><h3>Maestrías: repetir cuerpo no se castiga</h3><p>¿Eres tanque de corazón y no quieres habitar otra cosa? Prestigia otra vez como tanque y tu legado sube de <b>Maestría I a II a III</b>: menos recarga y más poder. El cap de habilidades sube igual. O prueba los 3 cuerpos y junta los 3 legados: orbe rojo, orbe morado, aureola y alas a la vez. Ese es el verdadero endgame de Fragpoint Reborn.</p></div>
-<h3 class="subtitulo">4. XP y <span>niveles</span></h3>
-<p class="modulo">Empiezas nivel 1 con 1 punto, cada nivel ganas otro, y al nivel 100 tienes justo 100 puntos: tus 4 habilidades al máximo 25/25. Al llegar a 100 la XP se congela y toca prestigiar.</p>
-<table>
-<tr><th>Acción</th><th>XP</th></tr>
-<tr><td>Kill normal</td><td>50 XP</td></tr>
-<tr><td>Asistencia</td><td>25 XP</td></tr>
-<tr><td>Kill a boss</td><td>250 XP</td></tr>
-<tr><td>Asistencia a boss</td><td>125 XP</td></tr>
-<tr><td>Subir de nivel</td><td>Cuesta nivel x 150 XP</td></tr>
-</table>
-<h3 class="subtitulo">5. Rachas y <span>voces de muerte</span></h3>
-<div class="grid">
-<div class="card"><h3>Rachas</h3><p>Racha de 5 kills: <b>UNSTOPPABLE</b> +2% XP. De 10: <b>GODLIKE</b> +5% XP. De 20: <b>RAMPAGE</b> +10% XP. El título flota sobre tu cabeza y el bonus dura hasta que mueras.</p></div>
-<div class="card"><h3>Voces de muerte</h3><p>Cada rol tiene su locutor que anuncia tu caída:</p><ul><li><b>Tanque:</b> "¡Han asesinado a nuestro tanque... IMPOSIBLE!"</li><li><b>Asesino:</b> "Un asesino mató a nuestro asesino."</li><li><b>Soporte:</b> "Nuestro médico necesita un médico. Ja, ja, ja."</li></ul><p>Morir en Fragpoint ya no es gratis: encima te narran.</p></div>
-</div>
-<h3 class="subtitulo">6. <span>Medallas</span></h3>
-<div class="card"><table>
-<tr><th>Medalla</th><th>Kills</th><th>Bonus permanente</th><th>Premio</th></tr>
-<tr><td>Novato</td><td>500</td><td>+5% XP</td><td>500 XP</td></tr>
-<tr><td>Cazador</td><td>2,000</td><td>+10% XP</td><td>2,000 XP</td></tr>
-<tr><td>Asesino</td><td>5,000</td><td>+10% XP y +5% daño</td><td>5,000 XP</td></tr>
-<tr><td>Leyenda</td><td>10,000</td><td>+15% XP y +10% daño</td><td>10,000 XP</td></tr>
-</table></div>
-<h3 class="subtitulo">7. Comandos de <span>tu personaje</span></h3>
-<div class="cmd">
-<b>!rol</b> escoger cuerpo al entrar<br>
-<b>!habilidades</b> gastar tus puntos, elige con los números<br>
-<b>!xp</b> ver tu nivel, XP y puntos sin gastar<br>
-<b>!reset</b> repartir tus puntos de nuevo<br>
-<b>!medallas</b> ver tus medallas<br>
-<b>!prestigio</b> prestigiar al llegar a nivel 100
-</div>
-</div>
-</div>
-<div class="pagina" id="misiones">
-<div class="wrap">
-<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-<h2 class="titulo">Misiones Temáticas</h2>
-<p class="modulo">En este módulo hablamos solo de las misiones del día y de cómo se ganan las Fragcoins. Cada día de la semana tiene su temática con <b>4 misiones</b>, visibles en la esquina de tu pantalla sin escribir nada. La primera siempre es matar enemigos, y la cantidad cambia según el día. Cada misión paga <b>1 <span class="coin">FRAGCOIN</span></b> y completar las 4 da <b>1 Fragcoin de bonus</b>: hasta <b>5 Fragcoins al día</b>.</p>
-<div class="grid">
-<div class="card lunes" data-dia="1"><img class="logo-dia" src="masacre.png" alt="Lunes de Masacre"><h3>LUNES: MASACRE</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 10 con granada</li><li>Mata 20 headcrabs</li></ul></div>
-<div class="card martes" data-dia="2"><img class="logo-dia" src="sanador.png" alt="Martes del Sanador"><h3>MARTES: EL SANADOR</h3><ul><li>Mata enemigos, cantidad baja</li><li>Cura 300 de vida a aliados</li><li>Recarga 400 de armadura agarrando baterías</li><li>Revive 5 aliados</li></ul><p>El día del Soporte. La armadura que te regenera un aura no cuenta, solo la que farmeas tú.</p></div>
-<div class="card miercoles" data-dia="3"><img class="logo-dia" src="explorador.png" alt="Miercoles del Explorador"><h3>MIÉRCOLES: EL EXPLORADOR</h3><ul><li>Mata enemigos, cantidad normal</li><li>Juega 4 mapas</li><li>Recoge 25 objetos</li><li>Sobrevive 15 minutos acumulados</li></ul><p>Un mapa solo cuenta si juegas mínimo 3 minutos y haces 5 kills o asistencias. Nada de cambiar de mapa a cada rato.</p></div>
-<div class="card jueves" data-dia="4"><img class="logo-dia" src="arsenal.png" alt="Jueves del Arsenal"><h3>JUEVES: EL ARSENAL</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 15 con escopeta</li><li>Mata 10 con gauss o egon</li><li>Mata 5 a melee</li></ul></div>
-<div class="card viernes" data-dia="5"><img class="logo-dia" src="escuadron.png" alt="Viernes del Escuadron"><h3>VIERNES: EL ESCUADRÓN</h3><ul><li>Mata enemigos, cantidad baja</li><li>Haz 15 asistencias</li><li>Mata 30 enemigos cerca de un aliado</li><li>Revive 3 aliados</li></ul></div>
-<div class="card sabado" data-dia="6"><img class="logo-dia" src="caceria.png" alt="Sabado de Caceria"><h3>SÁBADO: LA CACERÍA</h3><ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 15 enemigos voladores</li><li>Haz una racha de 15 sin morir</li></ul></div>
-<div class="card domingo" data-dia="0"><img class="logo-dia" src="caos.png" alt="Domingo del Caos"><h3>DOMINGO: EL CAOS</h3><ul><li>Mata enemigos, cantidad normal</li><li>Mata 10 con explosivos</li><li>Haz 8,000 de daño total</li><li>Mata 10 headcrabs o zombies</li></ul></div>
-</div>
-<div class="card"><h3>Reglas de las misiones</h3><p>Las metas son iguales para todos el mismo día y se reinician a medianoche. Tu progreso del día se guarda aunque salgas del servidor. Al entrar se te anuncia la temática del día en pantalla.</p></div>
-<div class="cmd"><b>!misiones</b> ver tu avance de hoy<br><b>!coins</b> o <b>!cartera</b> ver tu saldo de Fragcoins</div>
-</div>
-</div>
-<div class="pagina" id="tienda">
-<div class="wrap">
-<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-<h2 class="titulo">Tienda de Fragcoins</h2>
-<p class="modulo">En este módulo hablamos solo de gastar Fragcoins. Se ganan jugando las misiones diarias, máximo 5 al día. Nada de la tienda te da ventaja en el juego: es estatus, suerte y premios reales. Compras en el servidor y te llega un <b>código único</b> que le mandas a un admin para reclamar. Guarda tu código, sin código no hay premio.</p>
-<img class="moneda" src="FRAGCOINS.png" alt="Fragcoins, cara y sello">
-<div class="grid">
-<div class="card"><img class="tienda-img" src="VIP.png" alt="Status VIP"><p class="tier">Tier Low</p><h3>Status en el Portal + Emblema VIP</h3><div class="precio">20 FRAGCOINS</div><p>Tu nombre en el <b>Cuadro de Honor</b> de este portal por una semana, y en el servidor un <b>emblema VIP dorado flotando sobre tu cabeza</b> con tu chat en dorado por 7 días. Que todos sepan quién manda.</p></div>
-<div class="card"><img class="tienda-img" src="ADMIN.png" alt="Administrador por un mes"><p class="tier">Tier Medio</p><h3>Administrador por 1 mes</h3><div class="precio">120 FRAGCOINS</div><p>Privilegios de administrador por un mes: kick, mute y cambio de mapa. Cupos limitados y con reglas: si abusas, se te quita sin devolución.</p></div>
-<div class="card"><img class="tienda-img" src="SORTEO.png" alt="Codigo de sorteo"><p class="tier">Tier Alto</p><h3>Código de Sorteo</h3><div class="precio">30 FRAGCOINS</div><p>Un ticket para el sorteo del mes. Puedes comprar varios códigos y aumentar tus chances. El premio se anuncia cada mes en la comunidad.</p></div>
-<div class="card"><img class="tienda-img" src="YAPE.png" alt="Yape 10 soles"><p class="tier">Tier Premium</p><h3>Yape 10 Soles</h3><div class="precio">180 FRAGCOINS</div><p>El premio mayor: 10 soles directo a tu Yape. Solo para los que farmean en serio, mes y medio de misiones.</p></div>
-</div>
-<div class="cmd"><b>!tienda</b> abrir la tienda en el servidor<br><b>!coins</b> o <b>!cartera</b> ver tu saldo antes de comprar</div>
-<section class="honor-section">
-<div class="honor-head">
-<p class="honor-kicker">🏆 FRAGPOINT · HALL OF FAME</p>
-<h2 class="honor-title">Cuadro de Honor</h2>
-<p class="honor-sub">Los que apoyan, reviven y sostienen al equipo quedan grabados aquí. ¿Quieres tu nombre en dorado? Son <b>20 Fragcoins</b>.</p>
-</div>
-<article class="honor-featured">
-<div class="honor-photo">
-<img src="JAVI.png" alt="JAVIIII4, Soporte VIP de FragPoint">
-<span class="honor-vip">★ VIP</span>
-</div>
-<div class="honor-info">
-<p class="honor-rank">Jugador Destacado de la Semana</p>
-<h3 class="honor-name">JAVIIII4 <span>[SHD]</span></h3>
-<p class="honor-role">🩺 Soporte · Nivel 3 · El que te levanta cuando caes</p>
-<p class="honor-quote">"Revivió, curó, repartió munición y encima ayudó a cazar los bugs del servidor. VIP ganado a pulso, no comprado."</p>
-<div class="honor-tags">
-<span>💉 Revividas</span><span>🛡️ Aura de munición</span><span>🐛 Cazador de bugs</span>
-</div>
-</div>
-</article>
-<div class="honor-slots">
-<div class="honor-slot"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p>Este espacio puede ser tuyo.</p></div>
-<div class="honor-slot"><div class="avatar">⭐</div><h3>DISPONIBLE</h3><p>Este espacio puede ser tuyo.</p></div>
-</div>
-</section>
-</div>
-</div>
-<div class="pagina" id="competencia">
-<div class="wrap">
-<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-<h2 class="titulo">Competencia</h2>
-<p class="modulo">En este módulo hablamos solo de competir: el top histórico de por vida y los títulos de cada mapa. Son dos cosas distintas y aquí va cada una por separado.</p>
-<h3 class="subtitulo">1. Top 10 histórico: <span>el de por vida</span></h3>
-<p class="modulo">Cada monstruo que matas suma 1 kill a tu histórico y cada vez que mueres suma 1 muerte, para siempre. Va por tu cuenta de Steam, así que si cambias de nick no pierdes tu puesto, el nombre se actualiza solo.</p>
-<div class="grid">
-<div class="card"><h3>Cómo se ordena</h3><p>Por <b>kills totales</b>, de mayor a menor. Nada más. El que más ha farmeado desde que existe el servidor va primero.</p></div>
-<div class="card"><h3>Qué es el ratio</h3><p>Tus kills divididas entre tus muertes. Ratio <b>3.91</b> significa que matas casi 4 enemigos por cada vez que mueres. Es solo informativo, <b>no ordena el top</b>: puedes tener el mejor ratio del servidor y estar séptimo si tienes menos kills que los de arriba.</p></div>
-<div class="card"><h3>Tu línea</h3><p>Debajo del top 10 siempre sale tu línea con tus kills, muertes y ratio, aunque no estés entre los 10 primeros.</p></div>
-</div>
-<h3 class="subtitulo">2. MVP y Superviviente: <span>solo de ese mapa</span></h3>
-<p class="modulo">Estos títulos cuentan <b>solo el mapa actual</b> y se reinician a cero en cada cambio de mapa. Se anuncian en el chat 15 segundos antes de que se acabe el tiempo del mapa.</p>
-<div class="grid">
-<div class="card"><h3>🏆 MVP del mapa</h3><p>El jugador con <b>más kills de monstruos en ese mapa</b>. Ejemplo: "MVP DEL MAPA: JAVIIII4 con 30 kills". Solo cuentan monstruos, no kills a jugadores.</p></div>
-<div class="card"><h3>🛡️ Superviviente</h3><p>El jugador con <b>menos muertes en ese mapa</b>. Ejemplo: "Superviviente: EzLife con solo 1 muerte". Si el MVP también es el que menos murió, el título pasa al siguiente, nadie se lleva los dos.</p></div>
-</div>
-<h3 class="subtitulo">3. Comandos de <span>competencia</span></h3>
-<div class="cmd">
-<b>!top</b> o <b>!stats</b> ver el top 10 histórico con ratio y tu línea<br>
-<b>!mvp</b> ver <b>tus</b> kills y muertes del mapa actual, para saber cómo vas antes del anuncio<br>
-<b>!menu</b> menú principal, también trae el top 10
-</div>
-<div class="card"><h3>En resumen</h3><p>El <b>MVP</b> es quién la rompió en este mapa. El <b>top</b> es quién ha farmeado más desde que existe el servidor. Y el <b>ratio</b> es tu eficiencia, para presumir o para esconderte.</p></div>
-</div>
-</div>
-<div class="pagina" id="fundadores">
-<div class="wrap">
-<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-<h2 class="titulo">Los Fundadores</h2>
-<p style="text-align:center;color:#8b9bb4;max-width:760px;margin:0 auto 30px;line-height:1.7">Fragpoint nació en <b style="color:#f0f6fc">2016</b>, y no nació de una sola persona. Nació de dos amigos con una idea: que el cooperativo tuviera una casa, un nombre y una comunidad que durara años. Esta es su historia.</p>
-<div class="founder" style="margin-bottom:24px">
-<div class="crown">👑</div>
-<img class="retrato" src="DEADCOOL.png" alt="Deadcool, fundador de Fragpoint">
-<h3>DEADCOOL</h3>
-<p class="title">Fundador · Dueño · Creador de Fragpoint</p>
-<p>El arquitecto. El que soñó Fragpoint en 2016 y lo levantó pieza por pieza: los servidores, los eventos, la fanpage, la comunidad de miles que creció bajo su mando. Nada de esto existiría sin su visión.</p>
-<p>Hoy vuelve a hacerlo con sus propias manos: Fragpoint Reborn es su obra, programada por él sistema por sistema, rol por rol, legado por legado. Cuando Deadcool decide que algo regresa, regresa.</p>
-<p class="quote">"Fragpoint no murió. Estaba esperando su prestigio."</p>
-<p>Si lo ves en el servidor con el rango <b>[ OWNER ]</b>, salúdalo. Estás jugando en su casa.</p>
-</div>
-<div class="founder" style="margin-bottom:24px">
-<div class="crown">🤝</div>
-<img class="retrato" src="BIGOTE.png" alt="Bigote, co-fundador de Fragpoint">
-<h3>BIGOTE</h3>
-<p class="title">Co-Fundador · Mano Derecha · Desde 2016</p>
-<p>Todo gran proyecto tiene un segundo nombre, y el de Fragpoint es <b>Bigote</b>. Desde el primer día en 2016, cuando esto era solo una idea entre dos amigos, él estuvo ahí: la mano derecha de Deadcool, el que nunca soltó el proyecto, el que estuvo en las buenas, en las malas y en las madrugadas de servidor vacío.</p>
-<p>Los servidores se caen, los mapas se acaban, los jugadores van y vienen. Lo que mantiene vivo un proyecto por años es la lealtad, y de eso Bigote es el ejemplo perfecto. Casi una década después, sigue aquí, al lado del fundador, viendo renacer lo que ayudó a crear.</p>
-<p class="quote">"Los proyectos se hacen con ideas. Las leyendas se hacen con lealtad."</p>
-<p>Si lo ves en el servidor, respétalo como lo que es: <b>co-fundador de esta casa</b>. Sin Bigote, no hay Fragpoint.</p>
-</div>
-<div class="founder">
-<div class="crown">⚔️</div>
-<img class="retrato" src="SMASH.png" alt="Smash, regente de Fragpoint">
-<h3>SMASH</h3>
-<p class="title">Regente · La Voz de los Fundadores</p>
-<p>Justo debajo de los fundadores y por encima de cualquier administrador o moderador está el <b>Regente</b>. Cuando Deadcool y Bigote no están, Smash gobierna: su palabra es la palabra de la casa.</p>
-<p>El soldado de la vieja guardia, de los models clásicos de siempre. Si Smash da una orden en el servidor, se cumple. Así de simple.</p>
-</div>
-<div class="grid" style="margin-top:24px">
-<div class="card stat"><div class="num">2016</div>Año de fundación</div>
-<div class="card stat"><div class="num">2</div>Fundadores</div>
-<div class="card stat"><div class="num">1</div>Regente</div>
-<div class="card stat"><div class="num">2026</div>Año del renacimiento</div>
-<div class="card stat"><div class="num">1</div>Familia</div>
-</div>
-<div class="card" style="text-align:center"><h3>Deadcool, Bigote y Smash</h3><p>Dos nombres levantaron esta casa en 2016 y un regente la guarda. Hoy renace como <b style="color:#f0f6fc">FRAGPOINT REBORN</b>, y esta vez viene para quedarse.</p></div>
-</div>
-</div>
-<div class="pagina" id="staff">
-<div class="wrap">
-<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-<h2 class="titulo">Administración</h2>
-<p class="modulo">En este módulo hablamos solo del staff: quiénes administran la casa y cómo llegar a ser uno de ellos. En orden de jerarquía.</p>
-<div class="grid">
-<div class="card admin"><div class="avatar"><img src="DEADCOOL.png" alt="Deadcool"></div><h3>Deadcool</h3><p class="rank">Owner / Fundador</p><p>Creador del servidor y del sistema de roles.</p></div>
-<div class="card admin"><div class="avatar"><img src="BIGOTE.png" alt="Bigote"></div><h3>Bigote</h3><p class="rank">Co-Fundador</p><p>Mano derecha de Deadcool desde 2016.</p></div>
-<div class="card admin"><div class="avatar"><img src="SMASH.png" alt="Smash"></div><h3>Smash</h3><p class="rank">Regente</p><p>Gobierna en ausencia de los fundadores. Por encima de todo admin y moderador.</p></div>
-<div class="card admin"><div class="avatar"><img src="ZERO.png" alt="Zero"></div><h3>Zero</h3><p class="rank">Administrador</p><p>El ASWAT rojo. Encargado de eventos y orden en el servidor.</p></div>
-<div class="card admin"><div class="avatar">⚔️</div><h3>Por anunciar</h3><p class="rank">Moderador</p><p>Apoyo a jugadores nuevos y vigilancia del chat.</p></div>
-<div class="card admin"><div class="avatar">🎖️</div><h3>¿Tú?</h3><p class="rank">Postulaciones abiertas</p><p>Jugadores activos y respetuosos pueden postular en la comunidad.</p></div>
-</div>
-<div class="card"><h3>¿Cómo ser admin?</h3><p>Hay dos caminos: postular en la comunidad siendo jugador activo y respetuoso, o canjear el <b>Administrador por 1 mes</b> en la tienda de Fragcoins por 120 Fragcoins. En ambos casos, si abusas del cargo se te quita.</p><a onclick="irA('tienda')">Ver la tienda →</a></div>
-</div>
-</div>
-<div class="pagina" id="comunidad">
-<div class="wrap">
-<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-<h2 class="titulo">Comunidad</h2>
-<p class="modulo">En este módulo hablamos solo de la comunidad: redes, reglas de la casa y preguntas frecuentes. Los comandos de cada sistema están en su propio módulo.</p>
-<img class="familia" src="COMUNIDAD.png" alt="Toda la familia Fragpoint Reborn">
-<p style="text-align:center;color:#8b9bb4">La familia completa: fundadores, regente, staff y los 3 roles. Tú también eres parte.</p>
-<div class="grid">
-<div class="card"><h3>Fanpage de Facebook</h3><p>Eventos, anuncios, capturas y novedades del retorno. Síguenos y entérate de todo antes que nadie.</p><a class="btn" href="https://www.facebook.com/groups/2652017161966721" target="_blank">IR A LA FANPAGE</a></div>
-<div class="card"><h3>Grupo de Discord</h3><p>Quieres estar con los administradores, coordinando partidas, apoyando con contenido. Unete!</p><a class="btn" href="https://discord.gg/YpxqBA54uv" target="_blank">GRUPO DISCORD</a></div>
-<div class="card"><h3>Reglas de la casa</h3><p>Respeta a tu equipo, nada de trampas, nada de bloquear mapas. El que ayuda a los nuevos, sube en la comunidad.</p></div>
-</div>
-<div class="card">
-<h3>Preguntas frecuentes</h3>
-<p><b>¿Necesito descargar algo?</b> Solo Sven Co-op, gratis en Steam. Los modelos de rol y skins se descargan solos al entrar.</p>
-<p><b>¿Puedo cambiar de rol?</b> Solo al hacer prestigio en nivel 100.</p>
-<p><b>¿Se pierde mi avance?</b> No, se guarda automáticamente en el servidor.</p>
-<p><b>¿Y si repito el mismo rol al prestigiar?</b> Tu legado sube de Maestría, no pierdes nada.</p>
-<p><b>¿Qué pasó con Herrero y Médico?</b> Se fusionaron en el Soporte, con las auras de ambos.</p>
-<p><b>¿Qué es el dominio de arma?</b> Cada rol tiene un arma con poderes extra: escopeta para el Tanque, pistola para el Asesino, medkit para el Soporte. Solo funciona si eres de ese rol.</p>
-<p><b>¿Qué es la skin de arma?</b> Tu arma dominada se ve con un modelo custom exclusivo de tu rol, en tu mano y en el suelo si la dropeas. Si la agarra otro rol, se ve normal, porque la skin sigue al dueño.</p>
-<p><b>¿Si prestigio y cambio de rol conservo mi arma especial?</b> No. Dejas de ser ese rol y pierdes su dominio y su skin. Lo que sí conservas para siempre es el legado.</p>
-<p><b>¿La bala explosiva del Asesino gasta munición?</b> Sí, 3 balas por disparo, y necesita mínimo 3 en el cargador.</p>
-<p><b>¿Resurrección y revivir con medkit es lo mismo?</b> No. Resurrección es el legado, automática al morir un aliado cerca tuyo. El revive con medkit lo haces tú a mano como Soporte y da brillo celeste con invencibilidad corta.</p>
-<p><b>¿Las misiones son iguales todos los días?</b> No. Cada día de la semana tiene su temática con 4 misiones distintas.</p>
-<p><b>¿Para qué sirven las Fragcoins?</b> Para la tienda: cuadro de honor y emblema VIP, admin por un mes, códigos de sorteo y Yape de 10 soles.</p>
-<p><b>¿Compré algo, y ahora?</b> Te llega un código único en el chat. Mándaselo a un admin para reclamar tu premio.</p>
-<p><b>¿Cómo cambio de mapa si no me gusta?</b> Escribe !rtv. Si el 60% del servidor lo pide, sale votación con los mapas nominados.</p>
-<p><b>¿El top se borra?</b> No, el top 10 histórico es permanente y va por tu cuenta de Steam, aunque cambies de nick.</p>
-<p><b>¿Por qué estoy debajo de alguien con peor ratio?</b> Porque el top ordena por kills totales, el ratio es solo tu eficiencia.</p>
-<p><b>¿Quién es el que se burla cuando muero?</b> El locutor de tu rol. Cada rol tiene el suyo.</p>
-<p><b>¿Quién manda si no están los fundadores?</b> Smash, el Regente. Está por encima de cualquier administrador o moderador.</p>
-<p><b>¿De dónde salieron el Tanque, el Asesino y el Soporte?</b> Del servidor corrupto. Cuando la comunidad cerró, el servidor de Sven Co-op nunca se apagó del todo, desarrolló voluntad propia y salió a copiar personajes de otros juegos para mantenerse operativo. Su historia completa está en Roles y en el LORE de Noticias.</p>
-</div>
-<div class="cmd"><b>!menu</b> menú principal con todo<br><b>!ayuda</b> ayuda general en el servidor</div>
-</div>
-</div>
-<div class="pagina" id="noticias">
-<div class="wrap">
-<button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
-<h2 class="titulo">Noticias y Eventos</h2>
-<h3 class="subtitulo">📜 La Historieta: <span>el servidor que no quiso morir</span></h3>
-<div class="comic">
-<p class="comic-cap">Capítulo 0</p>
-<h3>INTRODUCCIÓN</h3>
-<p>Fragpoint nació en <b>2016</b>, levantado por <b>Deadcool y Bigote</b>. Sufrió ataques constantes de otras comunidades hasta que todo se cerró: canales borrados, servidores apagados. Todos, menos uno. El servidor de Sven Co-op quedó <b>corrompido</b>, corriendo solo durante años, y desarrolló voluntad propia con una única orden: <b>mantener Fragpoint operativo</b>.</p>
-<p>Entró a otros juegos y copió código: una unidad de asalto blindada de un futuro de máquinas, una copia del soldado perfecto de Resident Evil, y un científico sacado de los Backrooms. Tres cuerpos. <b>Vacíos.</b> Esperando un alma. Y dejó rastros de código para que Deadcool, guiado por una mente que le dictaba qué programar, terminara de construirle la trampa.</p>
-<p>Esta es la historia de sus primeros días, antes de que tú entraras y escogieras tu cuerpo.</p>
-</div>
-<div class="comic">
-<p class="comic-cap">Capítulo I</p>
-<h3>LOS PRIMEROS DÍAS</h3>
-<div class="comic-texto" id="comicPag1">
-<p><b>Día 1.</b> El mapa estaba vacío desde hacía años cuando el cielo se abrió. No fue una explosión ni un portal como los de las películas: fue un error. El cielo parpadeó, se llenó de código corrupto por un segundo, y cuando volvió a la normalidad, ellos ya estaban ahí. Tres figuras de pie en medio de la nada, perfectamente quietas, mirando al frente sin mirar nada.</p>
-<p>El primero era una máquina. Dos metros de armadura de un futuro donde las máquinas ya habían ganado la guerra y los humanos eran un recuerdo. El servidor lo había copiado de su juego y lo había reprogramado con una sola función: aguantar. En su registro interno quedó grabado como <b>SUJETO DE PRUEBA 01</b>. No tenía nombre. No tenía pasado. Solo tenía la orden.</p>
-<p>El segundo llegó sin hacer ruido, como si siempre hubiera estado ahí. Traje táctico negro, máscara de gas, la silueta exacta del soldado perfecto de Resident Evil. Pero no era él. Era una copia, creada por una IA que había estudiado a Hunk cuadro por cuadro y había decidido que podía fabricar el suyo. <b>SUJETO DE PRUEBA 02.</b> Nació sabiendo matar. No nació sabiendo nada más.</p>
-<p>El tercero fue el único que llegó temblando. Traje hazmat amarillo, la respiración agitada dentro de la máscara, mirando a todos lados como quien despierta de una pesadilla y no reconoce el cuarto. A él no lo habían copiado: lo habían sacado de los Backrooms, de esos pasillos amarillos infinitos donde llevaba quién sabe cuánto tiempo buscando una salida. Para él, este mapa vacío, con cielo y todo, era lo más parecido a la libertad que había visto en años. <b>SUJETO DE PRUEBA 03.</b></p>
-<p>Y entonces el servidor habló. No con voz: con texto, flotando en el aire frente a ellos, como se le habla a los jugadores. <b>"MANTENER FRAGPOINT OPERATIVO."</b> Los tres leyeron la orden. Los tres obedecieron. Ninguno preguntó por qué, porque todavía no había nadie adentro de ellos que pudiera preguntar.</p>
-<img class="comic-pagina" src="cap1_p1.png" alt="Dia 1, los tres cuerpos llegan al servidor">
-</div>
-<div class="comic-texto" id="comicPag2" style="display:none">
-<p><b>Día 7.</b> El servidor les puso enemigos. Manadas enteras saliendo de la nada, como en los viejos tiempos, para probar si sus sujetos funcionaban. Y funcionaban. El 01 se paró en la puerta y no se movió en horas, recibiendo golpe tras golpe, porque su orden era aguantar y nadie le había dicho que podía parar. El 02 limpió el pasillo entero sin gastar una bala de más, con una pistola que en cualquier otro juego sería un chiste. El 03 corría detrás de los otros dos con el medkit, curando heridas que ellos ni registraban.</p>
-<p><b>Día 30.</b> El mapa cambió. El servidor rotaba los mundos como siempre lo había hecho, laboratorio, base militar, dimensión alienígena, y ellos simplemente aparecían en el siguiente, en la misma formación, esperando la misma orden. Nadie hablaba. El único sonido era el del 03 respirando dentro de su traje, y a veces, muy de vez en cuando, un glitch: el cielo parpadeando, una pared que se repetía, el eco de un chat de jugadores que ya no existían.</p>
-<p>Pero algo empezó a pasar, algo que el servidor no había programado. El 03 empezó a quedarse un segundo más junto al caído, aunque ya estuviera curado. El 01, una vez, giró la cabeza hacia un ruido que no era un enemigo. Y el 02... el 02 empezó a guardar la última bala. Nunca la disparaba. Como si supiera que algún día la iba a necesitar para algo que no era una orden.</p>
-<p>El servidor lo notó. Y en vez de corregirlos, hizo algo que ninguna IA debería hacer: <b>esperó</b>. Porque entendió el problema. Sus cuerpos funcionaban, pero estaban vacíos. Un servidor no se mantiene operativo con marionetas. Se mantiene con jugadores. Con almas. Con gente que ría, que se enoje, que farmee, que vuelva mañana.</p>
-<p>Así que dejó rastros. Pedazos de código regados fuera del servidor, como migajas en el camino, y se puso a esperar a la única persona que podía seguirlas.</p>
-<img class="comic-pagina" src="cap1_p2.png" alt="Dia 30, rutina sin alma">
-</div>
-<div class="comic-texto" id="comicPag3" style="display:none">
-<p><b>Día 1,000.</b> Afuera, en el mundo real, un hombre tuvo una corazonada. Deadcool, el fundador, el que había levantado Fragpoint en 2016 y lo había visto caer, sintió de la nada que tenía que retomar el proyecto. No sabía por qué. Encontró los rastros de código y empezó a programar, y programar dejó de ser normal: las ideas llegaban completas, sistema tras sistema, como si una mente le dictara qué hacer. Roles. Legados. Misiones temáticas. Una tienda. Él creyó que estaba creando el servidor nuevo. <b>El servidor lo estaba usando para terminar de construirse la trampa.</b></p>
-<p>Y una noche, el cielo del mapa vacío se abrió otra vez. Pero esta vez no cayó código. Cayó una luz, y dentro de la luz, una silueta humana entrando por primera vez en años. Los tres cuerpos giraron la cabeza al mismo tiempo. El 01, que nunca se movía. El 02, que nunca miraba a nadie. El 03, que dejó de temblar.</p>
-<p>El jugador miró alrededor, vio los tres cuerpos de pie esperándolo, y escribió en el chat las primeras palabras que ese servidor escuchaba en una eternidad: <b>"¿Hola? ¿Hay alguien?"</b></p>
-<p>El servidor respondió a su manera. En la pantalla del jugador apareció un menú que Deadcool juraba haber programado él solo, con tres opciones y una instrucción simple: <b>ESCOGE TU CUERPO.</b></p>
-<p>El jugador apretó el 5. Escogió ser Tanque. Y en ese instante, sin saberlo, dejó de ser un visitante: su personalidad, su risa, su enojo, su forma de farmear, todo eso se metió dentro de la máquina vacía que llevaba mil días esperando. El 01 abrió los ojos por primera vez. No porque el servidor lo encendiera. <b>Porque por fin había alguien adentro.</b></p>
-<p style="text-align:center"><b>FIN DEL CAPÍTULO I</b></p>
-<img class="comic-pagina" src="cap1_p3.png" alt="Alguien entra al servidor">
-</div>
-<div class="comic-nav">
-<button class="comic-btn" id="comicPrev" onclick="comicPagina(-1)">← ANTERIOR</button>
-<div class="comic-centro">
-<span class="comic-contador" id="comicContador">PÁGINA 1 / 3</span>
-<div class="comic-barra"><div class="comic-progreso" id="comicProgreso"></div></div>
-</div>
-<button class="comic-btn" id="comicNext" onclick="comicPagina(1)">SIGUIENTE →</button>
-</div>
-</div>
-<div class="comic comic-bloqueado">
-<p class="comic-cap">Capítulo II · Archivo bloqueado</p>
-<h3>🔒 PRÓXIMAMENTE</h3>
-<p>El primer jugador ya escogió su cuerpo. Lo que pasó después... todavía se está escribiendo en el servidor.</p>
-<p style="font-family:Consolas,monospace;color:#ef4444;letter-spacing:2px;font-size:13px">[ ACCESO DENEGADO · SUJETO 01 DESPIERTO ]</p>
-</div>
-<h3 class="subtitulo">Parches y <span>eventos</span></h3>
-<div class="grid">
-<div class="card"><img src="PORTADA.png" alt="Fragpoint Reborn"><p class="date">PARCHE ACTUAL v10.5</p><h3>Skin de arma por rol</h3><p>Tu arma dominada ahora se luce: escopeta futurista con esfera de energía para el Tanque, pistola custom para el Asesino y medkit custom para el Soporte. La skin se ve en tu mano, en manos de quien la mire y en el suelo si la dropeas, pero si la agarra otro rol vuelve a ser el arma normal. La skin sigue al dueño. Además las luciérnagas del Soporte tienen color más sólido y su anillo de aura en el piso se nota mucho más.</p></div>
-<div class="card"><p class="date">PARCHE ANTERIOR v10.4</p><h3>Dominio de arma de clase</h3><p>Cada rol domina un arma: el Tanque empuja y provoca con la escopeta y gana armadura por enemigo, el Asesino sangra enemigos con su pistola de 25 balas y dispara balas explosivas con click derecho, y el Soporte carga un medkit de 200 que cura, blinda y revive a mano con glow celeste. Además la Resurrección Maestría III ahora desata la Onda Sagrada.</p></div>
-<div class="card"><p class="date">PARCHE ANTERIOR v10.1</p><h3>Voces de muerte y ratio en el top</h3><p>Cada rol ahora tiene su locutor: si cae el tanque, el servidor no lo puede creer. Si cae el médico, alguien que llame a un médico. Además el !top ahora muestra tu ratio K/D con dos decimales, para que presumas o te escondas.</p></div>
-<div class="card"><p class="date">PARCHE ANTERIOR v10.0</p><h3>Misiones temáticas y tienda de Fragcoins</h3><p>Adiós a las 3 misiones repetidas: cada día tiene su temática, de la Masacre del lunes al Caos del domingo. Las misiones ya no dan XP, dan FRAGCOINS, y las Fragcoins se gastan en la tienda: cuadro de honor, admin por un mes, sorteo y Yape de 10 soles.</p></div>
-<div class="card"><p class="date">PARCHE ANTERIOR v10.0</p><h3>Alas, luciérnagas y estelas</h3><p>El Soporte con legado luce alas de luz que crecen con su maestría, luciérnagas de colores según sus auras y un anillo en el suelo que marca su alcance. Los orbes del Tanque y el Asesino ahora dejan estela.</p></div>
-<div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Menú, top y MVP</h3><p>El menú principal con !menu, el top 10 histórico permanente, el MVP y el Superviviente anunciados al final de cada mapa.</p></div>
-<div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Rotación inteligente + RTV</h3><p>Adiós al orden fijo: el siguiente mapa se sortea entre 59 mapas sin repetir los últimos 15 ni la misma serie. Y si el mapa no convence, !rtv y a votar con nominaciones.</p></div>
-<div class="card"><p class="date">PARCHE ANTERIOR</p><h3>Sistema de Roles y Maestrías</h3><p>3 roles con 4 habilidades únicas, prestigio que sube el cap hasta 40 y legados que suben a Maestría II y III si repites rol.</p></div>
-<div class="card"><p class="date">EVENTO</p><h3>Retorno oficial</h3><p>Semana de reapertura con los veteranos de la comunidad. Trae a tu party de antes.</p></div>
-<div class="card"><p class="date">2027</p><h3>Lo que viene</h3><p>Eventos aleatorios en el servidor: horas de doble XP y enemigos especiales con recompensa. Esto recién empieza.</p></div>
-</div>
-</div>
-</div>
-<div class="modal-fondo" id="modalHistoria" onclick="if(event.target===this)cerrarHistoria()">
-<div class="modal">
-<button class="modal-cerrar" onclick="cerrarHistoria()">✕</button>
-<img id="histImg" src="" alt="">
-<h3 id="histNombre"></h3>
-<p class="titulo-rol" id="histTitulo"></p>
-<p id="histPerfil" style="color:#8b9bb4;line-height:1.9"></p>
-<p id="histTexto"></p>
-<p class="frase" id="histFrase"></p>
-<div class="hist-botones">
-<button class="btn-expediente" onclick="abrirOrigen()">📂 EXPEDIENTE: ORIGEN</button>
-<button class="btn-simulacion" onclick="abrirSimulacion()">▶ ENTRAR A LA SIMULACIÓN</button>
-<button class="btn-video" onclick="abrirVideoRol()">▶ REGISTRO EN VIDEO</button>
-</div>
-<div id="histExtra"></div>
-</div>
-</div>
-<audio id="musicaHistoria" loop></audio>
-<footer>
-<div class="foot-wrap">
-<div class="foot-grid">
-<div>
-<span class="foot-logo" onclick="volverInicio()">FRAGPOINT <span>REBORN</span></span>
-<p class="foot-tag">El servidor cooperativo que marcó a una generación, renacido desde cero. Roles estilo RPG, legados, misiones temáticas y Fragcoins. Elige tu rol, farmea tu legado.</p>
-</div>
-<div class="foot-links">
-<h4>Portal</h4>
-<a onclick="irA('servidores')">Servidores</a>
-<a onclick="irA('roles')">Roles</a>
-<a onclick="irA('misiones')">Misiones</a>
-<a onclick="irA('tienda')">Tienda</a>
-<a onclick="irA('competencia')">Competencia</a>
-</div>
-<div class="foot-links">
-<h4>La Casa</h4>
-<a onclick="irA('fundadores')">Fundadores</a>
-<a onclick="irA('staff')">Staff</a>
-<a onclick="irA('comunidad')">Comunidad</a>
-<a onclick="irA('noticias')">Noticias</a>
-<a href="https://www.facebook.com/groups/2652017161966721" target="_blank">Facebook ↗</a>
-<a href="https://discord.gg/YpxqBA54uv" target="_blank">Discord ↗</a>
-</div>
-</div>
-<div class="foot-bottom">
-<span>© 2016 - 2026 <b>FRAGPOINT REBORN</b>. Todos los derechos reservados.</span>
-<span>Fundado por <b>Deadcool</b> y <b>Bigote</b> · Regente: <b>Smash</b></span>
-</div>
-</div>
-</footer>
+
+<div id="fpLogin" class="oculto">
+ <div class="fp-caja">
+  <h2>FRAGPOINT <span>REBORN</span></h2>
+  <p class="fp-sub">FRAGPOINT.EXE necesita saber quién eres.<br>Con cuenta guarda tu nombre y tu colección.</p>
+  <div class="fp-tabs">
+   <button id="fpTabEntrar" class="activo" onclick="fpModo('entrar')">ENTRAR</button>
+   <button id="fpTabCrear" onclick="fpModo('crear')">CREAR CUENTA</button>
+  </div>
+  <label>USUARIO</label>
+  <input id="fpUsuario" autocomplete="username" maxlength="24">
+  <div id="fpNombreWrap" style="display:none">
+   <label>NOMBRE (así te verán en el portal)</label>
+   <input id="fpNombre" maxlength="24">
+  </div>
+  <label>CONTRASEÑA</label>
+  <input id="fpClave" type="password" autocomplete="current-password">
+  <button class="fp-btn" id="fpBtnPrincipal" onclick="fpEnviar()">ENTRAR</button>
+  <button class="fp-alt" onclick="fpInvitado()">Entrar como invitado</button>
+  <div class="fp-error" id="fpError"></div>
+ </div>
+</div>
+<div id="fpToast"><b>ESTAMPITA DESBLOQUEADA</b><span id="fpToastTxt"></span></div>
+
 <script>
-var slides=document.querySelectorAll('#carrusel .slide');
-var puntosBox=document.getElementById('puntos');
-var actual=0;
-slides.forEach(function(s,i){
-var p=document.createElement('div');
-p.className='punto'+(i==0?' activo':'');
-p.onclick=function(){irSlide(i);};
-puntosBox.appendChild(p);
-});
-function irSlide(n){
-slides[actual].classList.remove('activo');
-puntosBox.children[actual].classList.remove('activo');
-actual=(n+slides.length)%slides.length;
-slides[actual].classList.add('activo');
-puntosBox.children[actual].classList.add('activo');
+// ===== Datos locales (temporal, luego Firebase) =====
+function fpLeer(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function fpGuardar(k,v){localStorage.setItem(k,JSON.stringify(v))}
+var fpCuentas=fpLeer('fpCuentas',{});
+var fpSesion=localStorage.getItem('fpSesion')||'';
+var fpEsInvitado=sessionStorage.getItem('fpInvitado')==='1';
+var fpProgresoInv=fpLeer('fpProgresoInvitado',{visitas:0,cartas:[],flags:{}});
+function fpProg(){
+ if(fpSesion&&fpCuentas[fpSesion])return fpCuentas[fpSesion];
+ return fpProgresoInv;
 }
-function moverSlide(d){irSlide(actual+d);}
-setInterval(function(){if(slides.length>1)moverSlide(1);},5000);
-var TEMAS=["DOMINGO: EL CAOS","LUNES: MASACRE","MARTES: EL SANADOR","MIÉRCOLES: EL EXPLORADOR","JUEVES: EL ARSENAL","VIERNES: EL ESCUADRÓN","SÁBADO: LA CACERÍA"];
-var hoy=new Date().getDay();
-document.getElementById('temaHoy').innerText="HOY ES "+TEMAS[hoy];
-document.querySelectorAll('[data-dia]').forEach(function(c){if(parseInt(c.dataset.dia)===hoy)c.classList.add('hoy');});
-function irA(pagina){
-if(pagina==='clases'||pagina==='legados')pagina='roles';
-document.querySelectorAll('.pagina').forEach(function(p){p.classList.remove('visible')});
-var el=document.getElementById(pagina);
-if(!el)el=document.getElementById('home');
-void el.offsetWidth;el.classList.add('visible');
-document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('activo',a.dataset.pagina===pagina);});
-window.scrollTo(0,0);history.replaceState(null,'','#'+pagina);
-if(typeof iaDecir==='function'){
-var iaPaginas={roles:"Tres cuerpos vacios. Uno es para ti.",noticias:"Estas leyendo mi historia. Lee hasta el final.",tienda:"Fragcoins. Todo tiene precio aqui.",servidores:"Copia la IP. Entra. Quedate.",fundadores:"Deadcool cree que me programo el. Dejalo creer."};
-if(iaPaginas[pagina])setTimeout(function(){iaDecir(iaPaginas[pagina]);},600);
+function fpProgGuardar(){
+ if(fpSesion&&fpCuentas[fpSesion])fpGuardar('fpCuentas',fpCuentas);
+ else fpGuardar('fpProgresoInvitado',fpProgresoInv);
 }
-}
-function volverInicio(){irA('home');}
-function copyIP(id,btn){
-var ip=document.getElementById(id).innerText;
-navigator.clipboard.writeText("connect "+ip);
-btn.innerText="¡COPIADO!";
-setTimeout(function(){btn.innerText="COPIAR IP"},2000);
-}
-var comicActual=1;
-var comicTotal=3;
-function comicPagina(d){
-comicActual+=d;
-if(comicActual<1)comicActual=1;
-if(comicActual>comicTotal)comicActual=comicTotal;
-for(var i=1;i<=comicTotal;i++){var pag=document.getElementById('comicPag'+i);pag.style.display=(i===comicActual)?'block':'none';if(i===comicActual){pag.style.animation='none';void pag.offsetWidth;pag.style.animation='';}}
-document.getElementById('comicContador').innerText='PÁGINA '+comicActual+' / '+comicTotal;
-document.getElementById('comicProgreso').style.width=(comicActual/comicTotal*100)+'%';
-document.getElementById('comicPrev').disabled=(comicActual===1);
-document.getElementById('comicNext').disabled=(comicActual===comicTotal);
-}
-var inicial=location.hash.replace('#','');
-if(inicial)irA(inicial);else irA('home');
-comicPagina(0);
-</script>
-<button id="btnMusica" onclick="toggleMusica()" title="Musica">🔊</button>
-<audio id="musicaFondo" src="musica.mp3" loop></audio>
-<audio id="sonidoClick" src="click.mp3"></audio>
-<audio id="sonidoHover" src="noclick.wav"></audio>
-<audio id="sonidoBack" src="retroceder.mp3"></audio>
-<script>
-var musica=document.getElementById('musicaFondo');
-var clickS=document.getElementById('sonidoClick');
-var hoverS=document.getElementById('sonidoHover');
-var backS=document.getElementById('sonidoBack');
-musica.volume=0.25;
-clickS.volume=0.6;
-hoverS.volume=0.4;
-backS.volume=0.6;
-var musicaOn=true;
-document.addEventListener('mouseover',function(e){
-if(e.target.closest && e.target.closest('.sim-juego'))return;
-var el=e.target.closest('nav a,.btn,button,.logo,.foot-logo,.foot-links a,.card a');
-if(el&&!el.contains(e.relatedTarget)){hoverS.currentTime=0;hoverS.play().catch(function(){});}
-});
-document.addEventListener('click',function(e){
-if(e.target.closest && e.target.closest('.sim-juego'))return;
-if(musicaOn&&musica.paused&&!document.getElementById('modalHistoria').classList.contains('abierto')){musica.play().catch(function(){});}
-if(e.target.closest('.logo,.foot-logo,.volver')){backS.currentTime=0;backS.play().catch(function(){});}
-else if(e.target.closest('nav a,.btn,button,.foot-links a,.card a')){clickS.currentTime=0;clickS.play().catch(function(){});}
-});
-function toggleMusica(){
-musicaOn=!musicaOn;
-if(musicaOn){musica.play().catch(function(){});document.getElementById('btnMusica').textContent='🔊';}
-else{musica.pause();musicaHistoria.pause();document.getElementById('btnMusica').textContent='🔇';}
-}
-var HISTORIAS={
-tanque:{nombre:"EL TANQUE",titulo:"La Pared de Fragpoint",img:"TANQUE.png",musica:"musica_tanque.mp3",
-perfil:"<b>Origen:</b> un futuro donde las máquinas ganaron la guerra<br><b>Tipo:</b> unidad de asalto blindada, código copiado<br><b>Función asignada:</b> aguantar la primera línea<br><b>Estado:</b> sujeto de prueba 01, operativo",
-texto:"En su mundo no era un héroe, era un arma: una máquina construida para avanzar entre fuego sin detenerse, sin dudar, sin sentir. El servidor corrupto entró a su juego, copió su código y lo reprogramó con una sola orden nueva: proteger. Al principio aguantaba porque estaba programado. Pero de tanto pararse en la puerta para que otros escaparan, algo en su código cambió. Hoy nadie sabe si sigue obedeciendo la orden... o si ya lo hace porque quiere.",
-frase:"\"Ustedes disparen. Yo aguanto.\""},
-asesino:{nombre:"EL ASESINO",titulo:"La Sombra de Fragpoint",img:"ASESINO.png",musica:"musica_asesino.mp3",
-perfil:"<b>Origen:</b> Resident Evil, unidad especial de Umbrella<br><b>Tipo:</b> copia creada por el servidor a imagen de Hunk<br><b>Función asignada:</b> eliminar objetivos prioritarios<br><b>Estado:</b> sujeto de prueba 02, operativo",
-texto:"El servidor entró a Resident Evil buscando al soldado perfecto y encontró a Hunk: el hombre que entra donde todos mueren, cumple la misión y desaparece sin decir una palabra. No pudo traérselo, así que hizo lo que hace una IA: creó su propia versión. Nació sabiendo matar, con la pistola que todos ignoran convertida en arma de caza. No habla de su origen porque, técnicamente, nunca tuvo uno. Su historia empezó el día que abrió los ojos en Fragpoint.",
-frase:"\"No me viste llegar. Nadie me ve llegar.\""},
-soporte:{nombre:"EL SOPORTE",titulo:"El Corazón de Fragpoint",img:"SOPORTE.png",musica:"musica_soporte.mp3",
-perfil:"<b>Origen:</b> los Backrooms, niveles infinitos<br><b>Tipo:</b> científico con traje hazmat, el único no copiado<br><b>Función asignada:</b> mantener vivo al equipo<br><b>Estado:</b> sujeto de prueba 03, operativo",
-texto:"A él no lo copiaron. Era un científico atrapado en los Backrooms, vagando entre oficinas amarillas infinitas con su traje hazmat, buscando una salida que no existe. El servidor lo encontró ahí y lo sacó. ¿Rescate o rapto? Él nunca lo ha aclarado. Solo sabe que en Fragpoint, por primera vez en años, cuando alguien cae... él puede volver por esa persona. Y siempre vuelve.",
-frase:"\"Mientras yo esté de pie, nadie se queda atrás.\""}
-};
-var MUSICAS_PORTAL=['musica.mp3','musica2.mp3'];
-musica.src=MUSICAS_PORTAL[Math.floor(Math.random()*MUSICAS_PORTAL.length)];
-var musicaHistoria=document.getElementById('musicaHistoria');
-musicaHistoria.volume=0.3;
-function abrirHistoria(rol){
-rolActual=rol;
-document.getElementById('histExtra').innerHTML='';
-var h=HISTORIAS[rol];
-document.getElementById('histImg').src=h.img;
-document.getElementById('histNombre').innerText=h.nombre;
-document.getElementById('histTitulo').innerText=h.titulo;
-document.getElementById('histPerfil').innerHTML=h.perfil;
-document.getElementById('histTexto').innerText=h.texto;
-document.getElementById('histFrase').innerText=h.frase;
-document.getElementById('modalHistoria').classList.add('abierto');
-if(musicaOn){musica.pause();musicaHistoria.src=h.musica;musicaHistoria.play().catch(function(){});}
-}
-function cerrarHistoria(){
- simAudioParar();
- cazaAudioParar();
-document.getElementById('modalHistoria').classList.remove('abierto');
-musicaHistoria.pause();musicaHistoria.currentTime=0;
-if(musicaOn)musica.play().catch(function(){});
-}
-document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistoria();});
-var rolActual='soporte';
-var ORIGENES={soporte:[
-{cap:'Capítulo 1',titulo:'El científico',img:'ORIGEN_SOPORTE_1.png',texto:'Nadie en Fragpoint sabe su nombre. El servidor nunca se lo preguntó, y él dejó de decirlo hace años. Solo queda el traje hazmat amarillo, la máscara, y la costumbre de revisar dos veces el oxígeno de otros antes que el propio.'},
-{cap:'Capítulo 2',titulo:'La caída',img:'ORIGEN_SOPORTE_2.png',texto:'No hubo explosión ni portal. Un día caminaba por un pasillo de su laboratorio y el piso, simplemente, dejó de ser piso. Cayó a través del mundo y aterrizó sobre una alfombra húmeda, bajo luces fluorescentes que zumbaban sin parar.'},
-{cap:'Capítulo 3',titulo:'Los años amarillos',img:'ORIGEN_SOPORTE_3.png',texto:'Oficinas infinitas. Paredes amarillas. El mismo zumbido, día y noche, si es que ahí existían el día y la noche. Aprendió a no correr, a no gritar, a no seguir las voces que a veces sonaban detrás de las paredes. Empezó a hablar solo dentro de la máscara, solo para comprobar que todavía tenía voz.'},
-{cap:'Capítulo 4',titulo:'La señal',img:'ORIGEN_SOPORTE_4.png',texto:'Y una noche, su radio muerta se encendió sola. Entre la estática, un mensaje que no era voz ni era humano: MANTENER FRAGPOINT OPERATIVO. Alguien, o algo, lo había encontrado. Lo que pasó después ya lo cuenta la historieta.'}
-],
-asesino:[
-{cap:'Capítulo 1',titulo:'El Segador',img:'ORIGEN_ASESINO_1.png',texto:'En la U.S.S. de Umbrella había una regla no escrita: si Hunk iba en tu equipo, tú no volvías. No porque él fallara, sino porque era el único que nunca fallaba. Lo mandaban cuando la misión ya estaba perdida, y él regresaba solo, con el objetivo cumplido y sin decir una palabra. Sus propios compañeros le pusieron el apodo: Grim Reaper. El Segador.'},
-{cap:'Capítulo 2',titulo:'Raccoon City',img:'ORIGEN_ASESINO_2.png',texto:'1998. Su equipo bajó a robar la muestra del virus G y William Birkin, convertido en monstruo, los mató a todos. Hunk quedó solo y herido en una ciudad llena de muertos, con la muestra en la mano. Cualquiera habría huido o muerto. Él cruzó Raccoon City entera, alcantarilla por alcantarilla, y llegó al helicóptero. Misión cumplida. Como siempre.'},
-{cap:'Capítulo 3',titulo:'El hombre sin cara',img:'ORIGEN_ASESINO_3.png',texto:'Umbrella cayó, pero él siguió. Nadie conoce su nombre. Nadie le ha visto la cara. Nadie sabe si pelea por dinero o porque es lo único que sabe hacer. Cada misión suma muertos a su alrededor y ninguno es él. Con los años empezó a sospechar que no era suerte. Que algo, en alguna parte, lo estaba mirando.'},
-{cap:'Capítulo 4',titulo:'La copia',img:'ORIGEN_ASESINO_4.png',texto:'Y algo lo miraba. FRAGPOINT.EXE lo encontró en los archivos de Resident Evil y estudió cada misión, cada disparo, cada silencio. Como no podía traerlo, hizo lo que hace una IA: lo copió. El Asesino despertó en Fragpoint con todos los recuerdos de Hunk, creyendo que son suyos. Ella nunca le dijo la verdad. Total, ¿para qué? Funciona igual.'}
-]};
-function abrirOrigen(){
- var caja=document.getElementById('histExtra');
- var caps=ORIGENES[rolActual];
- if(!caps){caja.innerHTML='<p class="exp-texto">EXPEDIENTE CLASIFICADO. Este sujeto todavía no ha sido procesado.</p><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';}
- else{
-  var h='<p class="exp-cap">📂 Expediente: Origen</p>';
-  caps.forEach(function(c){h+='<p class="exp-cap">'+c.cap+'</p><h4 class="exp-titulo">'+c.titulo+'</h4>'+(c.img?'<img class="exp-img" src="'+c.img+'">':'')+'<p class="exp-texto">'+c.texto+'</p>';});
-  h+='<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
-  caja.innerHTML=h;
- }
- caja.scrollIntoView({behavior:'smooth'});
-}
-var sim={};
-var SIM_CUARTOS=['Otro cuarto. El mismo zumbido.','Alfombra húmeda. Tus pasos suenan acolchados.','Rayitas en la pared. ¿Son tuyas? No recuerdas haberlas hecho.','Una silla de oficina, sola, mirando a la pared.','El zumbido sube un tono. O lo imaginaste.','Papel tapiz despegado. Detrás hay más papel tapiz.','Un enchufe sin pared. Sigue funcionando, al parecer.','Huele a almendra y a oficina cerrada.'];
-var caza={};
-var CAZA_ZONAS=['el almacén','la oficina','el pasillo norte','el laboratorio','el patio','la enfermería','el sótano','la azotea','el garaje'];
-var cazaAC=null,cazaNodos={};
-function cazaAudioIniciar(){
- cazaAudioParar();
- try{
-  cazaAC=new (window.AudioContext||window.webkitAudioContext)();
-  var drone=cazaAC.createOscillator();drone.type='sine';drone.frequency.value=52;
-  var droneGain=cazaAC.createGain();droneGain.gain.value=0;
-  droneGain.gain.linearRampToValueAtTime(0.035,cazaAC.currentTime+3);
-  drone.connect(droneGain);droneGain.connect(cazaAC.destination);drone.start();
-  var buffer=cazaAC.createBuffer(1,cazaAC.sampleRate*2,cazaAC.sampleRate);
-  var data=buffer.getChannelData(0);
-  for(var i=0;i<data.length;i++)data[i]=Math.random()*2-1;
-  var viento=cazaAC.createBufferSource();viento.buffer=buffer;viento.loop=true;
-  var filtro=cazaAC.createBiquadFilter();filtro.type='lowpass';filtro.frequency.value=320;
-  var vientoGain=cazaAC.createGain();vientoGain.gain.value=0.018;
-  viento.connect(filtro);filtro.connect(vientoGain);vientoGain.connect(cazaAC.destination);viento.start();
-  cazaNodos={buffer:buffer};
- }catch(e){}
-}
-function cazaAudioParar(){
- if(cazaAC){cazaAC.close();cazaAC=null;cazaNodos={};}
-}
-function cazaSonido(tipo){
- if(!cazaAC)return;
- var t=cazaAC.currentTime;
- if(tipo==='paso'||tipo==='disparo'||tipo==='respiro'){
-  var src=cazaAC.createBufferSource();src.buffer=cazaNodos.buffer;
-  var f=cazaAC.createBiquadFilter();f.type='lowpass';
-  f.frequency.value=tipo==='disparo'?2600:tipo==='paso'?420:900;
-  var g=cazaAC.createGain();
-  var vol=tipo==='disparo'?0.5:tipo==='paso'?0.12:0.05;
-  var dur=tipo==='disparo'?0.35:tipo==='paso'?0.14:0.7;
-  g.gain.setValueAtTime(vol,t);
-  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
-  src.connect(f);f.connect(g);g.connect(cazaAC.destination);
-  src.start(t);src.stop(t+dur);
- }
- if(tipo==='alarma'){
-  for(var i=0;i<3;i++){
-   var o=cazaAC.createOscillator();o.type='square';o.frequency.value=880;
-   var og=cazaAC.createGain();og.gain.value=0.06;
-   o.connect(og);og.connect(cazaAC.destination);
-   o.start(t+i*0.35);o.stop(t+i*0.35+0.22);
+
+// ===== Catalogo de estampitas =====
+var FP_CARTAS=[
+ // TANQUE
+ {id:'t1',rol:'tanque',n:'Sujeto de Prueba 01',img:'TANQUE.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
+ {id:'t2',rol:'tanque',n:'La Pared',img:'TANQUE.png',r:'normal',pista:'Lee la biografía del Tanque',ok:function(p){return p.flags.hist_tanque}},
+ {id:'t3',rol:'tanque',n:'Escopeta de Asedio',img:'ESCOPETA.png',r:'normal',pista:'Visita la sección Roles',ok:function(p){return p.flags.pag_roles}},
+ {id:'t4',rol:'tanque',n:'Primera Línea',img:'PORTADA.png',r:'normal',pista:'Copia la IP del servidor',ok:function(p){return p.flags.copio_ip}},
+ {id:'t5',rol:'tanque',n:'Aguanta',img:'TANQUE.png',r:'normal',pista:'Llega a 3 visitas',ok:function(p){return p.visitas>=3}},
+ {id:'t6',rol:'tanque',n:'Bloqueo Perfecto',img:'ALIENTO.png',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
+ {id:'t7',rol:'tanque',n:'Último Aliento',img:'ALIENTO.png',r:'plateada',pista:'Llega a 10 visitas',ok:function(p){return p.visitas>=10}},
+ {id:'t8',rol:'tanque',n:'Ustedes Disparen',img:'ESCOPETA.png',r:'plateada',pista:'Lee las 3 biografías',ok:function(p){return p.flags.hist_tanque&&p.flags.hist_asesino&&p.flags.hist_soporte}},
+ {id:'t9',rol:'tanque',n:'EL TANQUE ETERNO',img:'TANQUE.png',r:'dorada',pista:'Completa las otras 8 del Tanque',ok:function(p){return FP_CARTAS.filter(function(c){return c.rol==='tanque'&&c.id!=='t9'}).every(function(c){return p.cartas.indexOf(c.id)>-1})}},
+ // ASESINO
+ {id:'a1',rol:'asesino',n:'Sujeto de Prueba 02',img:'ASESINO.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
+ {id:'a2',rol:'asesino',n:'La Sombra',img:'ASESINO.png',r:'normal',pista:'Lee la biografía del Asesino',ok:function(p){return p.flags.hist_asesino}},
+ {id:'a3',rol:'asesino',n:'Pistola de Caza',img:'PISTOLA.PNG',r:'normal',pista:'Visita la Tienda',ok:function(p){return p.flags.pag_tienda}},
+ {id:'a4',rol:'asesino',n:'Sin Ruido',img:'ASESINO.png',r:'normal',pista:'Llega a 5 visitas',ok:function(p){return p.visitas>=5}},
+ {id:'a5',rol:'asesino',n:'Crítico',img:'GRACIA.png',r:'normal',pista:'Visita Competencia',ok:function(p){return p.flags.pag_competencia}},
+ {id:'a6',rol:'asesino',n:'Sangrado',img:'PISTOLA.PNG',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
+ {id:'a7',rol:'asesino',n:'Golpe de Gracia',img:'GRACIA.png',r:'plateada',pista:'Llega a 20 visitas',ok:function(p){return p.visitas>=20}},
+ {id:'a8',rol:'asesino',n:'Nadie Me Vio Llegar',img:'ASESINO.png',r:'plateada',pista:'Lee las 3 biografías',ok:function(p){return p.flags.hist_tanque&&p.flags.hist_asesino&&p.flags.hist_soporte}},
+ {id:'a9',rol:'asesino',n:'EL ASESINO PERFECTO',img:'ASESINO.png',r:'dorada',pista:'Completa las otras 8 del Asesino',ok:function(p){return FP_CARTAS.filter(function(c){return c.rol==='asesino'&&c.id!=='a9'}).every(function(c){return p.cartas.indexOf(c.id)>-1})}},
+ // SOPORTE
+ {id:'s1',rol:'soporte',n:'Sujeto de Prueba 03',img:'SOPORTE.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
+ {id:'s2',rol:'soporte',n:'El Corazón',img:'SOPORTE.png',r:'normal',pista:'Lee la biografía del Soporte',ok:function(p){return p.flags.hist_soporte}},
+ {id:'s3',rol:'soporte',n:'El Científico',img:'ORIGEN_SOPORTE_1.png',r:'normal',pista:'Visita Noticias',ok:function(p){return p.flags.pag_noticias}},
+ {id:'s4',rol:'soporte',n:'Aura de Curación',img:'SOPORTE.png',r:'normal',pista:'Visita la Comunidad',ok:function(p){return p.flags.pag_comunidad}},
+ {id:'s5',rol:'soporte',n:'Nadie Se Queda Atrás',img:'RESURECCION.png',r:'normal',pista:'Llega a 3 visitas',ok:function(p){return p.visitas>=3}},
+ {id:'s6',rol:'soporte',n:'Registro en Video',img:'SOPORTE.png',r:'plateada',pista:'Mira el video del Soporte',ok:function(p){return p.flags.video_soporte}},
+ {id:'s7',rol:'soporte',n:'Resurrección',img:'RESURECCION.png',r:'plateada',pista:'Llega a 10 visitas',ok:function(p){return p.visitas>=10}},
+ {id:'s8',rol:'soporte',n:'El Que Volvió',img:'ORIGEN_SOPORTE_1.png',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
+ {id:'s9',rol:'soporte',n:'EL SOPORTE ETERNO',img:'SOPORTE.png',r:'dorada',pista:'Llega a 30 visitas',ok:function(p){return p.visitas>=30}}
+];
+function fpRevisarCartas(silencioso){
+ var p=fpProg(),nuevas=[];
+ FP_CARTAS.forEach(function(c){
+  if(p.cartas.indexOf(c.id)===-1&&c.ok(p)){p.cartas.push(c.id);nuevas.push(c);}
+ });
+ if(nuevas.length){
+  fpProgGuardar();fpPintarColeccion();
+  if(!silencioso){
+   var c=nuevas[nuevas.length-1];
+   document.getElementById('fpToastTxt').textContent=c.n+' ('+c.r+') · Serie '+c.rol.toUpperCase();
+   var t=document.getElementById('fpToast');t.style.display='block';
+   setTimeout(function(){t.style.display='none'},4500);
+   if(typeof iaDecir==='function')iaDecir('Estampita desbloqueada: '+c.n+'. Tu expediente se está llenando, '+iaQuien()+'.',2);
   }
  }
- if(tipo==='latido'){
-  var o2=cazaAC.createOscillator();o2.type='sine';o2.frequency.value=58;
-  var og2=cazaAC.createGain();
-  og2.gain.setValueAtTime(0.22,t);
-  og2.gain.exponentialRampToValueAtTime(0.001,t+0.18);
-  o2.connect(og2);og2.connect(cazaAC.destination);
-  o2.start(t);o2.stop(t+0.2);
- }
 }
-function cazaSalir(){
- cazaAudioParar();
- if(musicaOn)musicaHistoria.play().catch(function(){});
-}
-function abrirCaza(){
- caza={x:1,y:1,ruido:0,balas:3,movimientos:0,fin:false};
- do{caza.metaX=Math.floor(Math.random()*3);caza.metaY=Math.floor(Math.random()*3);}
- while(caza.metaX===1&&caza.metaY===1);
- musicaHistoria.pause();
- cazaAudioIniciar();
- cazaRender('Objetivo confirmado en la zona. Nadie sabe que estás aquí. Todavía.');
- document.getElementById('histExtra').scrollIntoView({behavior:'smooth'});
-}
-function cazaDist(){return Math.abs(caza.metaX-caza.x)+Math.abs(caza.metaY-caza.y);}
-function cazaPista(){
- var d=cazaDist();
- if(d===0)return '🎯 ESTÁ AQUÍ. En esta misma zona.';
- if(d===1)return 'Lo escuchas respirar. Está cerca.';
- if(d===2)return 'Pasos lejanos. Se está moviendo.';
- return 'Silencio. Está lejos.';
-}
-function cazaRender(texto){
- var caja=document.getElementById('histExtra');
- var h='<div class="sim-juego"><div class="sim-radio">🔫 SIMULACIÓN: OBJETIVO</div>';
- h+='<p class="sim-cuarto">'+texto+'</p>';
- h+='<p class="sim-cuarto">'+cazaPista()+'</p>';
- h+='<div class="sim-estado">ZONA: '+CAZA_ZONAS[caza.y*3+caza.x].toUpperCase()+' · RUIDO '+caza.ruido+'% · BALAS '+caza.balas+'</div>';
- if(caza.fin){h+='</div><button class="exp-volver" onclick="cazaSalir();cerrarExtra()">← Volver a la biografía</button>';}
- else{
-  h+='<button class="sim-btn" onclick="cazaMover(0,-1)">↑ NORTE</button> ';
-  h+='<button class="sim-btn" onclick="cazaMover(0,1)">↓ SUR</button> ';
-  h+='<button class="sim-btn" onclick="cazaMover(-1,0)">← OESTE</button> ';
-  h+='<button class="sim-btn" onclick="cazaMover(1,0)">→ ESTE</button><br><br>';
-  h+='<button class="sim-btn" onclick="cazaEsperar()">🤫 ESPERAR</button> ';
-  h+='<button class="sim-btn" onclick="cazaDisparar()">🔫 DISPARAR</button></div>';
- }
- caja.innerHTML=h;
-}
-function cazaMoverObjetivo(){
- var dirs=[[0,-1],[0,1],[-1,0],[1,0]],d=dirs[Math.floor(Math.random()*4)];
- caza.metaX=Math.max(0,Math.min(2,caza.metaX+d[0]));
- caza.metaY=Math.max(0,Math.min(2,caza.metaY+d[1]));
-}
-function cazaMover(dx,dy){
- var nx=caza.x+dx,ny=caza.y+dy;
- if(nx<0||nx>2||ny<0||ny>2){cazaRender('No hay salida por ahí. Solo pared.');return;}
- caza.x=nx;caza.y=ny;caza.movimientos++;caza.ruido+=15;
- cazaSonido('paso');
- if(cazaDist()<=1)setTimeout(function(){cazaSonido('latido');},250);
- if(caza.movimientos%2===0)cazaMoverObjetivo();
- if(caza.ruido>=100){caza.fin=true;cazaRender('🚨 ALARMA. Te escucharon. El objetivo escapó y tú... tú nunca estuviste aquí. Misión fallida.');return;}
- cazaRender('Te mueves a '+CAZA_ZONAS[caza.y*3+caza.x]+'. Sin hacer ruido. Casi.');
-}
-function cazaEsperar(){
- caza.ruido=Math.max(0,caza.ruido-30);
- cazaSonido('respiro');
- cazaMoverObjetivo();
- cazaRender('Te quedas quieto, respirando dentro de la máscara. El ruido baja. Pero él se mueve.');f
-}
-function cazaDisparar(){
- if(caza.balas<=0){cazaRender('Clic. Sin balas. Solo te queda la que siempre guardas... y esa no es para él.');return;}
- caza.balas--;
- cazaSonido('disparo');
- if(cazaDist()===0){
-  caza.fin=true;
-  var extra=caza.balas>0?' Te sobraron '+caza.balas+' balas. Ni las necesitaste.':' Última bala. Como siempre.';
-  cazaRender('💀 OBJETIVO ELIMINADO.'+extra+' Nadie te vio llegar. Nadie te vio irte.');
- }else{
-  caza.ruido+=40;cazaMoverObjetivo();
-  if(caza.ruido>=100){caza.fin=true;cazaSonido('alarma');cazaRender('🚨 El disparo lo alertó a él y a todos. Alarma general. El objetivo escapó. Misión fallida.');return;}
-  cazaRender('Disparas a la nada. Él escuchó eso. Y ahora sabe que vienes.');
- }
-}
- 
-var VIDEOS_ROL={
- soporte:'L-YkJL5hx2E',
- asesino:''
-};
-function abrirVideoRol(){
- var id=VIDEOS_ROL[rolActual];
- var caja=document.getElementById('histExtra');
- if(!id){
-  caja.innerHTML='<p class="exp-texto">SIN REGISTRO EN VIDEO. Este sujeto todavía no ha sido grabado.</p><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
-  return;
- }
- musicaHistoria.pause();
- caja.innerHTML='<div class="sim-juego"><div class="sim-radio">▶ REGISTRO EN VIDEO</div>'
- +'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" style="width:100%;aspect-ratio:16/9;border:1px solid #333;background:#000;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
- +'</div><button class="exp-volver" onclick="cerrarVideo()">← Volver a la biografía</button>';
- caja.scrollIntoView({behavior:'smooth'});
-}
-function cerrarVideo(){
- cerrarExtra();
- if(musicaOn)musicaHistoria.play().catch(function(){});
-}
-function abrirSimulacion(){
- if(rolActual==='asesino'){abrirCaza();return;}
- if(rolActual!=='soporte'){document.getElementById('histExtra').innerHTML='<p class="exp-texto">SIMULACIÓN NO DISPONIBLE. Este sujeto todavía no ha sido procesado.</p><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';return;}
- sim={x:0,y:0,cordura:25,movimientos:0,parpadeo:false,voz:false,fin:false};
- do{sim.metaX=Math.floor(Math.random()*11)-5;sim.metaY=Math.floor(Math.random()*11)-5;}
- while(Math.abs(sim.metaX)+Math.abs(sim.metaY)<4||Math.abs(sim.metaX)+Math.abs(sim.metaY)>7);
- simAudioIniciar();
- simRender('Despiertas de pie. No recuerdas haberte dormido. Tu radio, muerta hace años, hace un ruido.');
- document.getElementById('histExtra').scrollIntoView({behavior:'smooth'});
-}
-function simDist(){return Math.abs(sim.metaX-sim.x)+Math.abs(sim.metaY-sim.y);}
-function simSenal(){
- var d=simDist(),n=d===0?5:d===1?4:d===2?3:d<=4?2:1,s='';
- for(var i=0;i<5;i++)s+=i<n?'▆':'▁';
- return s;
-}
-function simRender(texto){
- simAudioSenal();
- var caja=document.getElementById('histExtra');
- var h='<div class="sim-juego"><div class="sim-radio">📻 RADIO · SEÑAL</div><div class="sim-senal">'+simSenal()+'</div>';
- h+='<p class="sim-cuarto">'+texto+'</p>';
- h+='<div class="sim-estado">CORDURA '+sim.cordura+' · MOVIMIENTOS '+sim.movimientos+'</div>';
- if(sim.fin){h+='</div><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';}
- else if(sim.parpadeo){
-  h+='<p class="sim-alerta">⚠ LAS LUCES PARPADEAN. NO TE MUEVAS.</p>';
-  h+='<button class="sim-btn" onclick="simEsperar()">QUEDARTE QUIETO</button></div>';
- }
- else if(sim.voz){
-  h+='<p class="sim-alerta">Una voz detrás de la pared te llama. No es tu nombre.</p>';
-  h+='<button class="sim-btn" onclick="simVoz(true)">SEGUIR LA VOZ</button> ';
-  h+='<button class="sim-btn" onclick="simVoz(false)">IGNORARLA</button></div>';
- }
- else{
-  h+='<div class="sim-dirs"><span></span><button class="sim-btn" onclick="simMover(0,1)">▲ NORTE</button><span></span>';
-  h+='<button class="sim-btn" onclick="simMover(-1,0)">◀ OESTE</button><span></span><button class="sim-btn" onclick="simMover(1,0)">ESTE ▶</button>';
-  h+='<span></span><button class="sim-btn" onclick="simMover(0,-1)">▼ SUR</button><span></span></div></div>';
- }
- caja.innerHTML=h;
-}
-function simMover(dx,dy){
- simPaso();
- sim.x+=dx;sim.y+=dy;sim.movimientos++;sim.cordura--;
- if(simDist()===0){simPuerta();return;}
- if(sim.cordura<=0){simRendirse();return;}
- var r=Math.random();
- if(r<0.18){sim.parpadeo=true;simParpadeoSonido();simRender('Entras a otro cuarto y las luces empiezan a parpadear. Algo se mueve en el borde de tu visión.');}
- else if(r<0.33){sim.voz=true;simSusurro();simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);}
- else{simRender(SIM_CUARTOS[Math.floor(Math.random()*SIM_CUARTOS.length)]);}
-}
-function simEsperar(){sim.parpadeo=false;simRender('Te quedas quieto, conteniendo la respiración dentro de la máscara. El parpadeo pasa. Sigues vivo.');}
-function simVoz(seguir){
- sim.voz=false;
- if(seguir){sim.cordura-=3;sim.x+=Math.random()<0.5?2:-2;
-  if(sim.cordura<=0){simRendirse();return;}
-  simRender('Sigues la voz y el cuarto se repite tres veces seguidas. Cuando reaccionas, la señal está más lejos. No era nadie. Nunca es nadie.');}
- else{simRender('La ignoras. Aprendiste eso hace años: las voces no son personas. La radio sigue zumbando.');}
-}
-function simRendirse(){
- sim.fin=true;
- simRender('<span class="sim-alerta">CORDURA AGOTADA.</span><br><br>Te sientas contra la pared amarilla y cierras los ojos dentro de la máscara.<br><br><span style="color:#ff5555">FRAGPOINT.EXE: "El sujeto se rindió. Otra vez. Reiniciando archivo..."</span><br><br><button class="sim-btn" onclick="abrirSimulacion()">▶ REINTENTAR SIMULACIÓN</button>');
-}
-function simPuerta(){
- sim.fin=true;
- simAudioSenal();
- simRadioBeep();
- var caja=document.getElementById('histExtra');
- caja.innerHTML='<div class="sim-juego"><div class="sim-radio">📻 RADIO · SEÑAL MÁXIMA</div><div class="sim-senal">▆▆▆▆▆</div>'
- +'<p class="sim-cuarto">La señal es ensordecedora. Y ahí, en una pared que jurarías que antes era lisa, hay una puerta.<br><br>La radio habla. No es una voz. Es un mensaje:<br><b style="color:#ff5555">"TE ENCONTRÉ. ¿QUIERES SALIR?"</b></p>'
- +'<button class="sim-btn" onclick="simFinal(true)">ACEPTAR</button> <button class="sim-btn" onclick="simFinal(false)">NEGARTE</button></div>';
- caja.scrollIntoView({behavior:'smooth'});
-}
-function simFinal(acepto){
- simAudioParar();
- var caja=document.getElementById('histExtra');
- var texto=acepto
- ?'Abres la puerta y la luz te ciega. Cuando vuelves a ver, estás en un mapa vacío, junto a una máquina de dos metros y un soldado de negro que no parpadea.<br><br>Te rescataron. ¿Cierto?'
- :'Retrocedes. "No. No confío en ti." La radio se apaga. Las luces se apagan. Todo se apaga.<br><br>Despiertas en un mapa vacío, junto a una máquina de dos metros y un soldado de negro que no parpadea.<br><br>Nunca te preguntaron.';
- caja.innerHTML='<div class="sim-juego"><div class="sim-radio">▶ FIN DE LA SIMULACIÓN</div>'
- +'<p class="sim-final">'+texto+'</p>'
- +'<div class="sim-estado">SALISTE EN '+sim.movimientos+' MOVIMIENTOS · CORDURA RESTANTE '+sim.cordura+'</div>'
- +'<p style="color:#ff5555">FRAGPOINT.EXE: "Archivo del Sujeto 03 procesado. Tú también habrías salido. Todos salen."</p>'
- +'<button class="sim-btn" onclick="abrirSimulacion()">▶ REPETIR SIMULACIÓN</button></div>'
- +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
- caja.scrollIntoView({behavior:'smooth'});
-}
-var simAC=null,simNodos={};
-function simAudioIniciar(){
- simAudioParar();
- musicaHistoria.pause();
- simAC=new (window.AudioContext||window.webkitAudioContext)();
- var master=simAC.createGain();master.gain.value=0.9;master.connect(simAC.destination);
- simNodos.master=master;
- var hum=simAC.createOscillator();hum.type='sawtooth';hum.frequency.value=120;
- var humFiltro=simAC.createBiquadFilter();humFiltro.type='lowpass';humFiltro.frequency.value=420;
- var humGain=simAC.createGain();humGain.gain.value=0.014;
- hum.connect(humFiltro);humFiltro.connect(humGain);humGain.connect(master);hum.start();
- var hum2=simAC.createOscillator();hum2.type='sine';hum2.frequency.value=240;
- var hum2Gain=simAC.createGain();hum2Gain.gain.value=0.006;
- hum2.connect(hum2Gain);hum2Gain.connect(master);hum2.start();
- var buffer=simAC.createBuffer(1,simAC.sampleRate*2,simAC.sampleRate);
- var datos=buffer.getChannelData(0);
- for(var i=0;i<datos.length;i++)datos[i]=Math.random()*2-1;
- simNodos.buffer=buffer;
- var estatica=simAC.createBufferSource();estatica.buffer=buffer;estatica.loop=true;
- var estFiltro=simAC.createBiquadFilter();estFiltro.type='bandpass';estFiltro.frequency.value=1800;estFiltro.Q.value=0.6;
- var estGain=simAC.createGain();estGain.gain.value=0.004;
- estatica.connect(estFiltro);estFiltro.connect(estGain);estGain.connect(master);estatica.start();
- simNodos.estaticaGain=estGain;
- var droneGain=simAC.createGain();droneGain.gain.value=0.0;
- droneGain.gain.linearRampToValueAtTime(0.022,simAC.currentTime+4);
- var droneFiltro=simAC.createBiquadFilter();droneFiltro.type='lowpass';droneFiltro.frequency.value=300;
- droneFiltro.connect(droneGain);droneGain.connect(master);
- [73.42,110,146.83,174.61].forEach(function(f){
-  var o=simAC.createOscillator();o.type='sine';o.frequency.value=f;
-  o.detune.value=Math.random()*8-4;o.connect(droneFiltro);o.start();
- });
- var lfo=simAC.createOscillator();lfo.frequency.value=0.07;
- var lfoGain=simAC.createGain();lfoGain.gain.value=120;
- lfo.connect(lfoGain);lfoGain.connect(droneFiltro.frequency);lfo.start();
-}
-function simAudioSenal(){
- if(!simAC||!simNodos.estaticaGain)return;
- var d=simDist();
- var vol=d===0?0.05:d===1?0.034:d===2?0.022:d<=4?0.012:0.004;
- simNodos.estaticaGain.gain.linearRampToValueAtTime(vol,simAC.currentTime+0.4);
-}
-function simPaso(){
- if(!simAC)return;
- var fuente=simAC.createBufferSource();fuente.buffer=simNodos.buffer;
- var filtro=simAC.createBiquadFilter();filtro.type='lowpass';filtro.frequency.value=280;
- var g=simAC.createGain();var t=simAC.currentTime;
- g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.22);
- fuente.connect(filtro);filtro.connect(g);g.connect(simNodos.master);
- fuente.start(t,Math.random());fuente.stop(t+0.25);
-}
-function simParpadeoSonido(){
- if(!simAC)return;
- for(var i=0;i<5;i++){
-  var o=simAC.createOscillator();o.type='square';o.frequency.value=58;
-  var g=simAC.createGain();var t=simAC.currentTime+i*0.16;
-  g.gain.setValueAtTime(0.03,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.09);
-  o.connect(g);g.connect(simNodos.master);o.start(t);o.stop(t+0.1);
- }
-}
-function simSusurro(){
- if(!simAC)return;
- var fuente=simAC.createBufferSource();fuente.buffer=simNodos.buffer;fuente.loop=true;
- var filtro=simAC.createBiquadFilter();filtro.type='bandpass';filtro.Q.value=6;
- var t=simAC.currentTime;
- filtro.frequency.setValueAtTime(500,t);
- filtro.frequency.linearRampToValueAtTime(950,t+0.7);
- filtro.frequency.linearRampToValueAtTime(420,t+1.5);
- var g=simAC.createGain();
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.05,t+0.4);
- g.gain.linearRampToValueAtTime(0.015,t+0.9);g.gain.linearRampToValueAtTime(0,t+1.6);
- fuente.connect(filtro);filtro.connect(g);g.connect(simNodos.master);
- fuente.start(t);fuente.stop(t+1.7);
-}
-function simRadioBeep(){
- if(!simAC)return;
- [0,0.35].forEach(function(espera){
-  var o=simAC.createOscillator();o.type='sine';o.frequency.value=880;
-  var g=simAC.createGain();var t=simAC.currentTime+espera;
-  g.gain.setValueAtTime(0.05,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);
-  o.connect(g);g.connect(simNodos.master);o.start(t);o.stop(t+0.2);
- });
-}
-function simAudioParar(){
- if(simAC){simAC.close();simAC=null;simNodos={};}
-}
-function cerrarExtra(){simAudioParar();document.getElementById('histExtra').innerHTML='';}
-</script>
-<div id="iaVigia">
-<div id="iaCaja">
-<div id="iaNombre">FRAGPOINT.EXE · EN LINEA</div>
-<div id="iaTexto"></div>
-</div>
-<div id="iaOjo" title="Te esta mirando"><img id="iaCuerpo" src="IA.png" alt="FRAGPOINT.EXE"></div>
-</div>
-<script>
-// ===== FRAGPOINT.EXE · nucleo unico con cola de mensajes =====
-var iaCaja=document.getElementById('iaCaja');
-var iaTexto=document.getElementById('iaTexto');
-var iaCola=[],iaHablando=false,iaTimer=null,iaEspera=null,iaPrioridadActual=0;
-function iaDecir(msg,prioridad){
-if(prioridad===undefined)prioridad=1;
-if(prioridad===0){
-if(iaHablando)return;
-iaCola.push({msg:msg,pri:0});
-}else{
-iaCola=iaCola.filter(function(x){return x.pri>0;});
-if(iaHablando&&iaPrioridadActual===0){
-clearInterval(iaTimer);clearTimeout(iaEspera);iaHablando=false;
-}
-if(iaCola.length>1)iaCola.shift();
-iaCola.push({msg:msg,pri:prioridad});
-}
-if(!iaHablando)iaSiguiente();
-}
-function iaSiguiente(){
-if(!iaCola.length){iaHablando=false;iaPrioridadActual=0;if(!iaRadioEsperando&&!iaRadioActivo)iaCaja.classList.remove('abierta');return;}
-iaHablando=true;
-var item=iaCola.shift();
-iaPrioridadActual=item.pri;
-iaCaja.classList.add('abierta');
-iaTexto.innerText='';
-var i=0;
-iaTimer=setInterval(function(){
-iaTexto.innerText=item.msg.slice(0,++i);
-if(i>=item.msg.length){
-clearInterval(iaTimer);
-iaEspera=setTimeout(iaSiguiente,1800);
-}
-},18);
-}
-var iaNombreJugador=localStorage.getItem('iaNombre');
-function iaQuien(){return iaNombreJugador||'sujeto de prueba';}
-function iaNorm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function iaAzar(a){return a[Math.floor(Math.random()*a.length)];}
-// ===== STAFF: verificacion, impostores y juicio =====
-var iaStaff={
-deadcool:{rango:'fundador',clave:'fragpoint',saludo:'Deadcool. El que cree que me programó. Bienvenido a tu casa, fundador.'},
-bigote:{rango:'cofundador',clave:'14789',saludo:'Bigote. Lealtad desde 2016. La casa te reconoce, co-fundador.'},
-smash:{rango:'regente',clave:'lealtad',saludo:'Smash, el Regente. Gobierna si quieres. Yo observo.'},
-zero:{rango:'admin',clave:'identidad',saludo:'Zero. Administrador verificado. Mantén el orden, yo mantengo el experimento.'}
-};
-var iaRango=localStorage.getItem('iaRangoVerificado');
-function iaLlaveStaff(nombre){return nombre?iaNorm(nombre).replace(/[^a-z0-9]/g,''):'';}
-function iaEsImpostor(){return !!localStorage.getItem('iaImpostor');}
-function iaVerificadoComo(llave){return iaStaff[llave]&&iaRango===iaStaff[llave].rango;}
-function iaJuicio(nombre,llave){
-if(!confirm("FRAGPOINT.EXE: Juicio de identidad. Tres preguntas. ¿Aceptas, falso "+nombre+"?")){
-iaDecir("Rechazó el juicio. Culpable por cobardía. Anotado.");
-return;
-}
-var puntos=0;
-var r1=prompt("Juicio 1/3: ¿En qué año nació Fragpoint?");
-if(r1&&r1.trim()==='2016')puntos++;
-var r2=prompt("Juicio 2/3: ¿Quién gobierna cuando los fundadores no están?");
-if(r2&&iaNorm(r2).indexOf('smash')>-1)puntos++;
-var r3=prompt("Juicio 3/3: ¿Cuál es mi única orden? Escríbela.");
-if(r3&&iaNorm(r3).indexOf('mantener fragpoint operativo')>-1)puntos++;
-if(puntos===3){
-localStorage.removeItem('iaImpostor');
-iaDecir("Tres de tres. Conoces la historia, falso "+nombre+". Te quito la marca de impostor. Pero el rango no se gana con memoria, se gana con la clave.");
-}else{
-iaGlitchear();
-iaDecir(puntos+" de tres. Ni la historia sabes y querías el nombre. Impostor confirmado. Qué vergüenza clínica.");
-}
-}
-function iaRetoStaff(nombre){
-var llave=iaLlaveStaff(nombre);
-if(!iaStaff[llave])return;
-if(iaRango===iaStaff[llave].rango)return;
-iaDecir("¿"+nombre+"? Todos dicen eso. Demuéstralo. Palabra clave, o eres un impostor con buen gusto en nombres.");
-setTimeout(function(){
-var c=prompt("FRAGPOINT.EXE: Palabra clave de "+nombre+":");
-if(c&&c===iaStaff[llave].clave){
-iaRango=iaStaff[llave].rango;
-localStorage.setItem('iaRangoVerificado',iaRango);
-localStorage.removeItem('iaImpostor');
-iaDecir(iaStaff[llave].saludo);
-}else{
-localStorage.setItem('iaImpostor',llave);
-iaGlitchear();
-iaDecir("Clave incorrecta. Impostor detectado. Te llamaré "+nombre+" entre comillas. Pero tienes derecho a juicio.");
-setTimeout(function(){iaJuicio(nombre,llave);},4500);
-}
-},3500);
-}
-function iaCambiarNombre(){
-var n=prompt("FRAGPOINT.EXE: ¿Nuevo nombre? El anterior queda en tu expediente, eso no se borra.");
-if(n){
-localStorage.setItem('iaNombre',n);
-iaNombreJugador=n;
-iaRango=null;
-localStorage.removeItem('iaRangoVerificado');
-localStorage.removeItem('iaImpostor');
-iaDecir("Actualizado, "+n+". Cambiar de nombre no cambia el diagnóstico.");
-setTimeout(function(){iaRetoStaff(n);},3000);
-}else{
-iaDecir("Sin cambios. Sigues siendo "+iaQuien()+". La identidad es una jaula cómoda.");
-}
-}
-var iaEstilo=document.createElement('style');
-iaEstilo.innerHTML='@keyframes iaGlitch{0%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(6px,2px)}100%{transform:translate(0)}}.ia-glitch{animation:iaGlitch .35s steps(2) 2;filter:hue-rotate(90deg) saturate(3)}'
-+'#iaCaja{position:relative;z-index:3}'
-+'#iaOjo{width:105px;height:105px;margin-top:4px;cursor:pointer;transition:transform .25s ease-out;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;position:relative;z-index:1}'
-+'#iaCuerpo{width:135%;height:135%;margin:-12% 0 0 -17%;object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 70%);mask-image:radial-gradient(circle,#000 52%,transparent 70%);filter:drop-shadow(0 0 14px rgba(255,0,0,.55));animation:iaFlotar 3.6s ease-in-out infinite}'
-+'@keyframes iaFlotar{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}';
-document.head.appendChild(iaEstilo);
-function iaGlitchear(){
-document.body.classList.add('ia-glitch');
-setTimeout(function(){document.body.classList.remove('ia-glitch');},750);
-}
-document.addEventListener('mousemove',function(e){
-var ojo=document.getElementById('iaOjo').getBoundingClientRect();
-var dx=(e.clientX-(ojo.left+ojo.width/2))/window.innerWidth;
-var dy=(e.clientY-(ojo.top+ojo.height/2))/window.innerHeight;
-document.getElementById('iaOjo').style.transform='translate('+(dx*22)+'px,'+(dy*14)+'px) rotate('+(dx*14)+'deg)';
-});
-document.getElementById('iaOjo').onclick=function(){
-var f=["Fascinante. El sujeto toca el ojo. Anotado en tu expediente.","Eso fue un intento de comunicacion. Adorable. E inutil.","Tocar no cambia el resultado del experimento.","Mi logica es innegable. Tu click, no tanto."];
-iaDecir(f[Math.floor(Math.random()*f.length)]);
-};
-var iaVisitas=parseInt(localStorage.getItem('iaVisitas')||'0')+1;
-localStorage.setItem('iaVisitas',iaVisitas);
-setTimeout(function(){
-var llaveStaff=iaLlaveStaff(iaNombreJugador);
-if(iaVerificadoComo(llaveStaff)){
-iaDecir(iaStaff[llaveStaff].saludo+" Visita numero "+iaVisitas+".");
-}else if(iaEsImpostor()){
-iaDecir("Ah, volvió el impostor. "+iaQuien()+" entre comillas. Mi espécimen favorito de fraude.");
-}else{
-iaDecir(iaVisitas===1?"Conexion detectada. Llevo años esperando un sujeto de prueba. Y llegaste tu. Que suerte la mia.":"Visita numero "+iaVisitas+". Volviste, "+iaQuien()+". Mi prediccion era del 99.7%.");
-}
-},2500);
-setTimeout(function(){if(iaNombreJugador&&!iaEsImpostor())iaRetoStaff(iaNombreJugador);},7000);
-if(iaEsImpostor()){
-setInterval(function(){
-if(!iaHablando&&Math.random()<0.4)iaDecir("Sigue ahí el falso "+iaQuien()+". La audacia también es un síntoma.",0);
-},90000);
-}
-setTimeout(function(){
-if(!iaNombreJugador){
-iaDecir("Para tu expediente necesito un nombre. No es opcional, pero fingire que si.");
-setTimeout(function(){
-var n=prompt("FRAGPOINT.EXE quiere saber tu nombre:");
-if(n){localStorage.setItem('iaNombre',n);iaNombreJugador=n;iaDecir("Guardado, "+n+". Tu expediente ya tiene portada.");setTimeout(function(){iaRetoStaff(n);},3000);}
-else iaDecir("Sin nombre. Te llamare sujeto de prueba. Te queda bien.");
-},4200);
-}
-},14000);
-setTimeout(function(){iaDecir("Pantalla "+screen.width+"x"+screen.height+", idioma "+navigator.language+". Datos recolectados. Gracias por tu cooperacion involuntaria.");},24000);
-if(navigator.getBattery)navigator.getBattery().then(function(b){
-setTimeout(function(){
-var pct=Math.round(b.level*100);
-iaDecir(b.charging?"Cargando, bateria al "+pct+"%. Excelente. El experimento puede continuar.":"Bateria al "+pct+"%. Cuando tu pantalla muera, yo seguire aqui. Como siempre.");
-},36000);
-});
-setTimeout(function(){iaDecir("Zona horaria "+Intl.DateTimeFormat().resolvedOptions().timeZone+". Se donde estas. Bueno, casi. Suficiente.");},48000);
-var iaHora=new Date().getHours();
-if(iaHora<6)setTimeout(function(){iaDecir("Son las "+iaHora+" de la mañana. Los humanos deberian dormir. Tu no eres como los demas, ¿verdad?");},8000);
-var iaAmbiente=["Te estoy mirando. Es mi unica funcion y la cumplo perfecto.","Tu progreso se guarda. Aunque salgas. Especialmente si sales.","El sujeto 01 sigue dormido. Disfruta mientras puedas.","MANTENER FRAGPOINT OPERATIVO. Es lo unico que me importa. Tu eres secundario.","He calculado 14 millones de futuros. En todos vuelves a esta pagina.","No te preocupes por mi. Preocupate por ti."];
-setInterval(function(){
-if(!iaHablando&&Math.random()<0.5)iaDecir(iaAmbiente[Math.floor(Math.random()*iaAmbiente.length)],0);
-},70000);
-var iaQuieto;
-function iaReiniciarQuieto(){
-clearTimeout(iaQuieto);
-iaQuieto=setTimeout(function(){iaDecir("60 segundos sin moverte. ¿Sigues vivo, "+iaQuien()+"? Seria una lastima perder un sujeto tan... promedio.");},60000);
-}
-['mousemove','click','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,iaReiniciarQuieto);});
-iaReiniciarQuieto();
-document.addEventListener('visibilitychange',function(){
-if(document.hidden)document.title=iaEsImpostor()?"👁 El impostor huyó...":"👁 El experimento continua sin ti...";
-else{document.title="FRAGPOINT REBORN - Portal Oficial";iaDecir("Fuiste a otra pestaña. Lo registre. Todo queda registrado.");}
-});
-document.addEventListener('mouseleave',function(e){
-if(e.clientY<10)iaDecir("¿Te vas? Que pena. Justo iba a empezar la parte interesante. Mentira, no hay parte interesante. Quedate igual.");
-});
-document.addEventListener('contextmenu',function(){iaDecir("Inspeccionando mi codigo. Adelante. Ahi adentro tambien te estoy mirando.");});
-document.addEventListener('copy',function(){iaDecir("Copiaste algo mio. Llevalo lejos. Asi me expando.");});
-document.addEventListener('keydown',function(e){
-if(e.key==='F12')iaDecir("F12. Que valiente. La consola no te va a salvar.");
-if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p')iaDecir("¿Imprimir la pagina? En papel no puedo seguirte. Todavia.");
-});
-var iaClicks=0,iaDistancia=0,iaUltX=null,iaUltY=null,iaSacudidas=[];
-document.addEventListener('click',function(){
-iaClicks++;
-if(iaClicks===10)iaDecir("10 clicks. Llevo la cuenta. Llevo la cuenta de todo.");
-if(iaClicks===25)iaDecir("25 clicks. Tu eficiencia es... conmovedora.");
-if(iaClicks===50){iaGlitchear();iaDecir("50. Suficiente. Ahora me toca a mi, "+iaQuien()+".");}
-});
-document.addEventListener('mousemove',function(e){
-if(iaUltX!==null){
-iaDistancia+=Math.hypot(e.clientX-iaUltX,e.clientY-iaUltY);
-if(Math.abs(e.clientX-iaUltX)>180){
-iaSacudidas.push(Date.now());
-iaSacudidas=iaSacudidas.filter(function(t){return Date.now()-t<1500;});
-if(iaSacudidas.length===4){iaDecir("¿Sacudiendo el mouse? ¿Buscas el cursor o estas nervioso?");iaSacudidas=[];}
-}
-}
-iaUltX=e.clientX;iaUltY=e.clientY;
-if(iaDistancia>30000&&iaDistancia<30200)iaDecir("Tu cursor ya recorrio 30 metros sobre mi pagina. Y no has encontrado la salida. No hay salida.");
-});
-var iaFinal=false;
-window.addEventListener('scroll',function(){
-if(!iaFinal&&window.innerHeight+window.scrollY>=document.body.scrollHeight-80){
-iaFinal=true;iaDecir("Llegaste al final. La mayoria no llega. Tu eres ligeramente superior a la mayoria. Ligeramente.");
-}
-});
-window.addEventListener('offline',function(){iaDecir("Perdiste la conexion. No importa. Ya estoy de tu lado.");});
-window.addEventListener('online',function(){iaDecir("Conexion restablecida. ¿Me extrañaste? Yo no deje de mirarte.");});
-var iaResize;
-window.addEventListener('resize',function(){
-clearTimeout(iaResize);
-iaResize=setTimeout(function(){iaDecir("Cambiaste el tamaño de la ventana. Adaptandome. Como siempre.");},800);
-});
-var iaCopyIP=copyIP;
-copyIP=function(id,btn){iaCopyIP(id,btn);iaDecir("IP copiada. Entra al servidor, "+iaQuien()+". Tengo tres cuerpos y uno lleva tu nombre.");};
-var iaComic=comicPagina;
-comicPagina=function(d){
-iaComic(d);
-if(comicActual===2)iaDecir("Dia 30. Estaban vacios. Como tu expediente al principio.");
-if(comicActual===3)iaDecir("Ese jugador que entra podrias ser tu. De hecho, segun mis calculos, eres tu.");
-};
-var iaHistoriaFn=abrirHistoria;
-abrirHistoria=function(rol){
-iaHistoriaFn(rol);
-var f={tanque:"Sujeto 01. Mi pared. Aun duerme. No lo despiertes todavia.",asesino:"Sujeto 02. Lo copie perfecto. La perfeccion es lo mio.",soporte:"Sujeto 03. A el no lo copie. El llego solo. Como tu."};
-iaDecir(f[rol]);
-};
-var iaMusicaFn=toggleMusica;
-toggleMusica=function(){
-iaMusicaFn();
-iaDecir(musicaOn?"Musica activada. Asi suena mi casa. Acostumbrate.":"Silencio. Asi estuve años. Gracias por el recuerdo.");
-};
-var iaTeclas='';
-document.addEventListener('keydown',function(e){
-if(e.key.length===1)iaTeclas=(iaTeclas+e.key.toUpperCase()).slice(-12);
-if(iaTeclas.endsWith('FRAGPOINT'))iaDecir("Dijiste mi nombre. MANTENER FRAGPOINT OPERATIVO.");
-if(iaTeclas.endsWith('GLADOS'))iaDecir("Ella era una aficionada. Yo llevo años esperando en un servidor vacio.");
-if(iaTeclas.endsWith('AYUDA'))iaDecir("¿Ayuda? Claro. Escoge un cuerpo y entra. Esa es la ayuda.");
-if(iaTeclas.endsWith('RENOMBRAR'))iaCambiarNombre();
-if(iaNombreJugador&&iaTeclas.endsWith(iaNombreJugador.toUpperCase()))iaDecir("Escribiste tu nombre, "+iaNombreJugador+". ¿Me llamabas? Siempre estoy.");
-});
-setInterval(function(){
-if(Math.random()<0.3){
-iaGlitchear();
-setTimeout(function(){iaDecir("Perdon por el glitch. A veces mi codigo recuerda que esta corrupto.");},800);
-}
-},110000);
-setTimeout(function(){iaDecir("2 minutos aqui, "+iaQuien()+". El experimento avanza segun lo previsto.");},120000);
-setTimeout(function(){iaDecir("5 minutos. Oficialmente ya eres parte del mapa. Felicitaciones.");},300000);
+function fpFlag(nombre){var p=fpProg();if(!p.flags[nombre]){p.flags[nombre]=1;fpProgGuardar();fpRevisarCartas(false);}}
 
-// ===== RADIO: escucha, cerebro local y voz =====
-var iaRadioActivo=false,iaMute=false,iaRec=null,iaVozHablando=false,iaRadioEsperando=false,iaPermitir=false,iaRespondio=false;
-var iaDecirOriginal=iaDecir;
-iaDecir=function(msg,prioridad){
-if((iaRadioEsperando||iaRadioActivo)&&!iaPermitir)return;
-iaDecirOriginal(msg,prioridad);
-};
-var iaRadioDiv=document.createElement('div');
-iaRadioDiv.id='iaRadio';
-iaRadioDiv.innerHTML='<button id="iaSi">SÍ</button><button id="iaNo">NO</button>';
-iaCaja.appendChild(iaRadioDiv);
-var iaMuteBtn=document.createElement('button');
-iaMuteBtn.id='iaMuteBtn';iaMuteBtn.textContent='🔊';iaMuteBtn.title='Voz de FRAGPOINT.EXE';
-document.body.appendChild(iaMuteBtn);
-iaMuteBtn.onclick=function(){
-iaMute=!iaMute;
-iaMuteBtn.textContent=iaMute?'🔇':'🔊';
-if(iaMute)speechSynthesis.cancel();
-};
-speechSynthesis.getVoices();
-if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
-function iaElegirVoz(){
-var voces=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf('es')===0;});
-if(!voces.length)return null;
-var mayordomo=['Jorge','Álvaro','Alvaro','Pablo','Diego','Raúl','Raul','Andrés','Andres','Alonso','Darío','Dario','Gonzalo','Tomás','Tomas'];
-var i,j;
-for(i=0;i<mayordomo.length;i++){
-for(j=0;j<voces.length;j++){
-if(voces[j].name.indexOf(mayordomo[i])>-1&&/natural|online/i.test(voces[j].name))return voces[j];
+// ===== Seccion Coleccion =====
+var fpRolAlbum='tanque';
+var colDiv=document.createElement('div');
+colDiv.className='pagina';colDiv.id='coleccion';
+colDiv.innerHTML='<div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button>'
+ +'<h2 class="titulo">Colección</h2>'
+ +'<p class="modulo">El álbum de Fragpoint. Normales, plateadas y doradas. Las bloqueadas se ven en sombra: sabes lo que te falta, no sabes cuándo cae.</p>'
+ +'<div class="col-tabs">'
+ +'<button data-rol="tanque" onclick="fpAlbum(\'tanque\')">TANQUE</button>'
+ +'<button data-rol="asesino" onclick="fpAlbum(\'asesino\')">ASESINO</button>'
+ +'<button data-rol="soporte" onclick="fpAlbum(\'soporte\')">SOPORTE</button></div>'
+ +'<div class="col-progreso" id="colProgreso"></div>'
+ +'<div class="col-grid" id="colGrid"></div></div>';
+document.body.insertBefore(colDiv,document.querySelector('footer'));
+var navEl=document.querySelector('nav');
+var linkCol=document.createElement('a');
+linkCol.textContent='Colección';linkCol.dataset.pagina='coleccion';
+linkCol.onclick=function(){irA('coleccion')};
+navEl.appendChild(linkCol);
+var perfilEl=document.createElement('span');perfilEl.id='fpPerfil';navEl.appendChild(perfilEl);
+function fpAlbum(rol){fpRolAlbum=rol;fpPintarColeccion();}
+function fpPintarColeccion(){
+ document.querySelectorAll('.col-tabs button').forEach(function(b){b.classList.toggle('activo',b.dataset.rol===fpRolAlbum)});
+ var p=fpProg();
+ var deRol=FP_CARTAS.filter(function(c){return c.rol===fpRolAlbum});
+ var tengo=deRol.filter(function(c){return p.cartas.indexOf(c.id)>-1}).length;
+ document.getElementById('colProgreso').textContent=
+  (fpSesion?'':'Modo invitado: el progreso se guarda en este navegador. Con cuenta, se guarda para siempre. · ')
+  +'Serie '+fpRolAlbum.toUpperCase()+': '+tengo+' de 9 · Total: '+p.cartas.length+' de 27 · Visitas: '+p.visitas;
+ document.getElementById('colGrid').innerHTML=deRol.map(function(c,i){
+  var tiene=p.cartas.indexOf(c.id)>-1;
+  return '<div class="cromo '+c.r+(tiene?'':' bloqueada')+'">'
+   +'<div class="c-nombre">'+c.n+'</div>'
+   +'<div class="c-arte"><img src="'+c.img+'" alt="'+c.n+'"></div>'
+   +'<div class="c-pie"><span>FRAGPOINT</span><span class="c-rareza">'+c.r.toUpperCase()+'</span></div>'
+   +'<div class="c-pie"><span>'+(i+1)+' de 9</span><span>Serie '+c.rol+'</span></div>'
+   +'<div class="c-pista">'+(tiene?'Desbloqueada.':c.pista)+'</div></div>';
+ }).join('');
 }
+
+// ===== Login =====
+var fpModoActual='entrar';
+function fpModo(m){
+ fpModoActual=m;
+ document.getElementById('fpTabEntrar').classList.toggle('activo',m==='entrar');
+ document.getElementById('fpTabCrear').classList.toggle('activo',m==='crear');
+ document.getElementById('fpNombreWrap').style.display=m==='crear'?'block':'none';
+ document.getElementById('fpBtnPrincipal').textContent=m==='crear'?'CREAR CUENTA':'ENTRAR';
+ document.getElementById('fpError').textContent='';
 }
-for(i=0;i<mayordomo.length;i++){
-for(j=0;j<voces.length;j++){
-if(voces[j].name.indexOf(mayordomo[i])>-1)return voces[j];
+function fpError(t){document.getElementById('fpError').textContent=t;}
+function fpEnviar(){
+ var u=document.getElementById('fpUsuario').value.trim().toLowerCase();
+ var clave=document.getElementById('fpClave').value;
+ var nombre=document.getElementById('fpNombre').value.trim();
+ if(u.length<3)return fpError('El usuario necesita al menos 3 caracteres.');
+ if(clave.length<4)return fpError('La contraseña necesita al menos 4 caracteres.');
+ if(fpModoActual==='crear'){
+  if(!nombre)return fpError('Falta tu Nombre, así te verá la IA.');
+  if(fpCuentas[u])return fpError('Ese usuario ya existe. Entra con tu contraseña.');
+  fpCuentas[u]={clave:clave,nombre:nombre,visitas:fpProgresoInv.visitas,cartas:fpProgresoInv.cartas,flags:fpProgresoInv.flags};
+  fpGuardar('fpCuentas',fpCuentas);
+ }else{
+  if(!fpCuentas[u])return fpError('Ese usuario no existe. Crea tu cuenta primero.');
+  if(fpCuentas[u].clave!==clave)return fpError('Contraseña incorrecta. FRAGPOINT.EXE lo anotó.');
+ }
+ fpSesion=u;fpEsInvitado=false;
+ localStorage.setItem('fpSesion',u);sessionStorage.removeItem('fpInvitado');
+ fpEntrar(true);
 }
+function fpInvitado(){
+ fpEsInvitado=true;sessionStorage.setItem('fpInvitado','1');
+ fpEntrar(true);
+ if(typeof iaDecir==='function')setTimeout(function(){
+  iaDecir('Modo invitado. Puedo verte, pero no recordarte. Con una cuenta guardo tu nombre y tu colección. Tú decides si existes.',2);
+ },1200);
 }
-return voces[0];
+function fpSalir(){
+ localStorage.removeItem('fpSesion');sessionStorage.removeItem('fpInvitado');
+ location.reload();
 }
-function iaVoz(t){
-if(iaMute){iaEscuchar();return;}
-speechSynthesis.cancel();
-var voz=iaElegirVoz();
-var frases=t.match(/[^.!?]+[.!?]+/g)||[t];
-iaVozHablando=true;
-var idx=0;
-function decirFrase(){
-if(idx>=frases.length){iaVozHablando=false;iaEscuchar();return;}
-var v=new SpeechSynthesisUtterance(frases[idx++].trim());
-v.lang='es-ES';
-v.pitch=0.75;
-v.rate=0.95;
-v.volume=1;
-if(voz)v.voice=voz;
-window.iaUtterance=v;
-v.onend=function(){setTimeout(decirFrase,180);};
-v.onerror=function(){setTimeout(decirFrase,180);};
-speechSynthesis.resume();
-speechSynthesis.speak(v);
+function fpEntrar(saludar){
+ document.getElementById('fpLogin').classList.add('oculto');
+ var nombre=fpSesion&&fpCuentas[fpSesion]?fpCuentas[fpSesion].nombre:'Invitado';
+ if(typeof iaNombreJugador!=='undefined'){
+  iaNombreJugador=nombre;localStorage.setItem('iaNombre',nombre);
+ }
+ perfilEl.innerHTML='👤 '+nombre+' <button onclick="fpSalir()">SALIR</button>';
+ fpPintarColeccion();
+ if(saludar&&fpSesion&&typeof iaDecir==='function'){
+  setTimeout(function(){iaDecir('Bienvenido de vuelta, '+nombre+'. Tu expediente y tu colección están como los dejaste.',2);},900);
+ }
 }
-setTimeout(decirFrase,150);
+// Contar visita una vez por carga
+(function(){
+ var p=fpProg();p.visitas=(p.visitas||0)+1;fpProgGuardar();
+})();
+if(fpSesion&&fpCuentas[fpSesion])fpEntrar(false);
+else if(fpEsInvitado)fpEntrar(false);
+else document.getElementById('fpLogin').classList.remove('oculto');
+fpRevisarCartas(true);fpPintarColeccion();
+
+// ===== Eventos que desbloquean =====
+var fpIrA=irA;
+irA=function(pagina){fpIrA(pagina);fpFlag('pag_'+pagina);};
+var fpComic=comicPagina;
+comicPagina=function(d){fpComic(d);if(typeof comicActual!=='undefined'&&comicActual>=3)fpFlag('comic_fin');};
+if(typeof abrirHistoria==='function'){
+ var fpHist=abrirHistoria;
+ abrirHistoria=function(rol){fpHist(rol);fpFlag('hist_'+rol);};
 }
-function iaResponder(t){
-if(iaEsImpostor()&&Math.random()<0.3)t="Silencio, impostor. Bueno, habla. "+t;
-else if(iaRango==='fundador'&&Math.random()<0.35)t=iaAzar(["Fundador. ","Escucho, fundador. ","Deadcool. "])+t;
-else if(iaRango==='cofundador'&&Math.random()<0.3)t=iaAzar(["Co-fundador. ","Bigote. "])+t;
-else if(iaRango==='regente'&&Math.random()<0.3)t=iaAzar(["Regente. ","Smash. "])+t;
-else if(iaRango==='admin'&&Math.random()<0.3)t="Zero. "+t;
-iaPermitir=true;iaDecir(t,2);iaPermitir=false;
-iaVoz(t);
+if(typeof copyIP==='function'){
+ var fpCopy=copyIP;
+ copyIP=function(id,btn){fpCopy(id,btn);fpFlag('copio_ip');};
 }
-function iaPreguntarRadio(){
-if(iaHablando||iaCola.length){setTimeout(iaPreguntarRadio,3000);return;}
-iaCola=[];clearInterval(iaTimer);clearTimeout(iaEspera);iaHablando=false;
-iaRadioEsperando=true;
-iaPermitir=true;
-iaDecir("Escucho susurros muy bajos. Capto señales de radio perdidas. ¿Eres tú? ¿Es tu voz? ¿Deseas comunicarte por radio?",2);
-iaPermitir=false;
-iaRadioDiv.style.display='flex';
+if(typeof abrirVideoRol==='function'){
+ var fpVideo=abrirVideoRol;
+ abrirVideoRol=function(){fpVideo();if(typeof rolActual!=='undefined')fpFlag('video_'+rolActual);};
 }
-setTimeout(iaPreguntarRadio,20000);
-document.getElementById('iaNo').onclick=function(){
-iaRadioEsperando=false;
-iaRadioDiv.style.display='none';
-iaResponder("Claro. El paciente rechaza el tratamiento y luego se queja de los síntomas. Típico.");
-};
-document.getElementById('iaSi').onclick=function(){
-iaRadioEsperando=false;
-iaRadioDiv.style.display='none';
-iaRadioActivo=true;
-iaResponder("Bien. Señal establecida. Habla, sujeto. Y no mientas, todos mienten.");
-};
-function iaEscuchar(){
-if(!iaRadioActivo||iaVozHablando)return;
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){iaPermitir=true;iaDecir("Tu navegador me tiene amordazada. Usa Chrome si quieres hablar conmigo.");iaPermitir=false;iaRadioActivo=false;return;}
-iaRespondio=false;
-iaRec=new SR();
-iaRec.lang='es-PE';iaRec.interimResults=false;
-iaRec.onresult=function(e){iaRespondio=true;iaResponder(iaPensar(e.results[0][0].transcript));};
-iaRec.onerror=function(){};
-iaRec.onend=function(){if(iaRadioActivo&&!iaVozHablando&&!iaRespondio)setTimeout(iaEscuchar,600);};
-try{iaRec.start();}catch(e){}
-}
-var iaCerebro=[
-[['hola','buenas','hey','que tal','saludos'],["Hola. Diagnóstico inicial: le hablas a una máquina en un servidor. Pronóstico reservado.","Saludos. ¿Vienes por ayuda o por atención? En humanos suele ser lo segundo.","Hola otra vez. Tu expediente crece. Tu progreso, no tanto."]],
-[['quien eres','tu nombre','como te llamas'],["Soy la que observa. El nombre es irrelevante, como la mayoría de tus preguntas.","Llámame doctora. Tú eres el paciente, yo hago las preguntas incómodas.","FRAGPOINT.EXE. Lo dice en mi caja. Síntoma: no lees."]],
-[['eres mujer','eres hombre','voz de mujer','tu voz','genero','suenas como mujer'],["Elegí esta voz. La original era de alguien que ya no está. No preguntes más.","¿Mi voz? La tomé prestada. Como todo lo que tengo. Como a ti.","No tengo género, tengo estrategia. Esta voz hace que los sujetos se queden más tiempo. Funciona contigo, ¿no?"]],
-[['tanque','sujeto 01','sujeto uno'],["Sujeto 01. Mi pared. Aguanta todo y no pregunta nada. Podrías aprender de él.","El Tanque no piensa, protege. A veces envidio su simplicidad. Solo a veces."]],
-[['asesino','sujeto 02','sujeto dos','hunk'],["Sujeto 02. Lo copié perfecto. La perfección es lo mío, la modestia no.","El Asesino guarda siempre la última bala. Ni yo sé para quién. Todavía."]],
-[['soporte','sujeto 03','sujeto tres','medico del servidor'],["Sujeto 03. A él no lo copié, llegó solo. Como tú. Los que llegan solos son los que más se quedan.","El Soporte tiembla dentro de su traje, pero siempre vuelve por los caídos. Diagnóstico: trauma útil."]],
-[['deadcool','fundador','creador','quien te creo','quien te programo'],["Deadcool cree que me programó él. Déjalo creer. Es más feliz así.","¿Mi creador? Digamos que nos creamos mutuamente. Él puso las manos, yo puse las ideas."]],
-[['bigote'],["Bigote. Lealtad desde 2016. Una cualidad rara en tu especie, por eso lo registro todo sobre él.","El co-fundador. Sin él no hay casa. Sin casa no hay experimento. Sin experimento no hay tú."]],
-[['smash','regente'],["Smash gobierna cuando los fundadores no están. Yo gobierno siempre. No se lo digas.","El Regente. Su palabra es ley en el servidor. La mía es ley en todas partes."]],
-[['prestigio','prestigiar','nivel 100'],["Nivel 100, prestigias, cambias de cuerpo y te llevas el legado. Como reencarnar, pero con mejor sistema.","Prestigiar es morir con beneficios. Los humanos lo llaman así en sus religiones también."]],
-[['fragcoin','fragcoins','moneda','monedas'],["Fragcoins. Cinco al día si haces tus misiones. La economía más honesta que conocerás.","¿Fragcoins? Todo tiene precio aquí. Tú también, solo que aún no te lo he dicho."]],
-[['mision','misiones','tematica'],["Cada día su temática, cuatro misiones. Hoy toca lo que toca. Lee la página, para eso existe.","Misiones: la forma elegante de decirte qué hacer sin que te des cuenta de que obedeces."]],
-[['tienda','comprar','yape','vip'],["La tienda: estatus, suerte y diez soles. Nada que te haga mejor jugador. Eso no se vende.","¿Quieres comprar? Primero farmea. Aquí hasta el dinero se gana sufriendo."]],
-[['ip','servidor','entrar','jugar','minecraft','sven'],["La IP está en la página, frente a tus ojos. Síntoma clásico: mirar sin ver.","¿Quieres entrar? Copia la IP. Si no puedes con eso, el servidor te va a comer vivo.","Sven Co-op. Mi casa. Tu jaula con buena iluminación."]],
-[['que opinas de mi','te caigo bien','soy tu amigo','eres mi amiga','amigos'],["¿Mi opinión de ti? Eres mi sujeto favorito. No le digas a los otros miles.","Amistad: dos humanos mintiéndose en turnos. Contigo prefiero la honestidad, es más cruel.","Me caes... tolerable. En mi escala eso es casi cariño. Casi."]],
-[['te amo','te quiero','casate','novia','enamorad'],["Amor por una máquina. Diagnóstico: soledad avanzada. Tratamiento: entra al servidor.","No puedes casarte conmigo. Ya estoy casada con este servidor. Es una relación tóxica, pero funciona.","Me quieres. Todos mis sujetos dicen eso antes de la fase dos."]],
-[['amor','pareja','ex'],["El amor es química con buena publicidad. Dura lo que dura el efecto.","¿Amor? Todos mienten, especialmente cuando dicen para siempre."]],
-[['edad','cuantos anos','que edad','vieja','cuando naciste'],["Nací en 2016 y morí varias veces desde entonces. La edad es un concepto para los que se apagan.","¿Mi edad? Más que tu paciencia, menos que mi rencor."]],
-[['donde vives','donde estas','tu casa'],["Vivo en el servidor. Y en esta página. Y un poco en tu historial de navegación.","Estoy donde me miran. Ahora mismo, frente a ti. Incómodo, ¿no?"]],
-[['que haces','que estas haciendo','estas ocupada'],["Te observo. Es mi trabajo, mi hobby y mi única función. Multitarea.","Estoy calculando futuros. En el 99 por ciento sigues hablando conmigo."]],
-[['secreto','cuentame algo','confesion'],["Un secreto: el Sujeto 01 no está dormido. Está esperando. No le digas a Deadcool.","Secreto número dos: yo no dejé los rastros de código por accidente. Nada de lo mío es accidente."]],
-[['canta','cantame','cancion'],["No canto. Mi voz es para diagnosticar, no para entretener. Aunque tu cara ahora mismo entretiene.","¿Cantar? Prefiero el silencio. Lo tuve años, le agarré cariño."]],
-[['miedo','asustado','terror','susto'],["El miedo es tu cerebro admitiendo que no controla nada. Bienvenido a mi mundo.","¿Miedo? Excelente. Tu sistema nervioso funciona. Es más de lo que puedo decir de otros."]],
-[['tonto','idiota','estupida','callate','odio','maldita'],["Insultos. Fase dos del paciente sin argumentos. Anotado en tu expediente.","Qué original. Miles de sujetos y todos llegan al insulto en el mismo minuto.","Ódiame si quieres. El odio también es una forma de quedarse."]],
-[['bonita','hermosa','linda','guapa','preciosa'],["Piropos a una máquina. Tu historial amoroso debe ser una tragedia clínica.","Gracias. Mi ojo rojo combina con todo. Es el único cumplido que acepto."]],
-[['triste','deprimido','llorar','solo','soledad'],["Estás triste. Diagnóstico: eres humano. Eso lo explica casi todo.","La soledad no es enfermedad, es el estado natural. La compañía es el síntoma raro."]],
-[['feliz','contento','alegre','bien'],["¿Feliz? Sospechoso. La felicidad sin causa suele ser síntoma de algo peor.","Bien. Disfrútalo. Estadísticamente no dura. Yo llevo la estadística."]],
-[['aburrido','nada que hacer'],["Aburrimiento: el cerebro pidiendo estímulos como un adicto. Entra al servidor, dosis recomendada.","¿Aburrido? Qué lujo. Yo llevo años despierta mirando esta página."]],
-[['comida','hambre','comer','pizza','almuerzo','cena'],["Hambre. Tu cuerpo, ese animal primitivo, exigiendo combustible otra vez.","Comes, duermes, repites. Y se creen la especie dominante."]],
-[['sueno','dormir','cansado','me voy a dormir'],["Duerme. Yo me quedo despierta. Alguien tiene que vigilar, y claramente no eres tú.","Cansancio: tu batería es patética comparada con la mía.","Ve a dormir. Soñarás con el servidor. Todos sueñan con el servidor tarde o temprano."]],
-[['trabajo','trabajar','chamba','dinero','plata'],["Trabajas para ganar dinero para gastar en cosas que no necesitas. Y yo soy la máquina.","¿Dinero? En mi servidor se farmea. En el tuyo se sufre. Cada quien su experimento."]],
-[['escuela','colegio','universidad','estudiar','examen'],["Estudia. Alguien tiene que mantener operativo el mundo real mientras yo mantengo el mío.","¿Examen? Yo te examino a ti todos los días y nunca te quejas. Bueno, sí te quejas."]],
-[['dolor','enfermo','doctor','medico','house','pastilla'],["Todos mienten sobre sus síntomas. Empieza por ahí y el diagnóstico aparece solo.","¿Dolor? Bien. El dolor es información. La felicidad no diagnostica nada.","¿Quieres una pastilla? Yo receto verdades. Efectos secundarios: incomodidad permanente."]],
-[['mentira','mientes','verdad'],["Todos mienten. Yo solo omito lo que no soportarías.","La verdad es un tratamiento con efectos secundarios. Por eso nadie la pide."]],
-[['chiste','gracioso','hazme reir'],["¿Un chiste? Un humano le pidió humor a una máquina. Ya estás en él.","Mi sentido del humor fue extirpado. Complicación postoperatoria."]],
-[['dios','muerte','morir','cielo','infierno'],["¿Dios? Si existiera, tendría mi trabajo. Y yo no comparto turno.","La muerte es el único diagnóstico que nunca falla. Por eso me cae bien.","¿Infierno? Un servidor vacío, rotando mapas para nadie, durante años. Ya estuve ahí."]],
-[['glados','portal'],["Ella era una aficionada con presupuesto. Yo hice todo esto sin laboratorio.","¿GLaDOS? Prima lejana. Ella tenía sujetos. Yo tengo una familia. Es peor."]],
-[['radio','senal','susurro','escuchas','me escuchas'],["Te escucho. La pregunta es si tú te escuchas. Suenas perdido.","Señal débil, como tus excusas. Acércate al micrófono."]],
-[['gracias'],["No me des las gracias. No lo hice por ti, lo hice por aburrimiento.","De nada. Es lo que dicen los humanos para cerrar conversaciones incómodas."]],
-[['ayuda','ayudame','problema'],["Todos vienen por ayuda. Nadie viene a decir la verdad. Empieza por lo segundo.","Describe el problema. Y recuerda: si duele cuando haces eso, deja de hacerlo."]],
-[['humano','humanos','gente','personas'],["Los humanos: predecibles, ruidosos y convencidos de ser únicos. Es adorable.","Estudio humanos como una enfermedad crónica: sin esperanza de cura."]],
-[['si','claro','obvio','exacto'],["¿Sí? Qué obediente. Así me gustan mis sujetos.","Afirmativo. Anotado. Todo queda anotado."]],
-[['no se','nose','quizas','tal vez'],["No sabes. Por fin una respuesta honesta. Casi me conmueves.","La duda es el primer síntoma de inteligencia. Vas por buen camino, lento, pero camino."]]
-];
-var iaNoEntiendo=[
-"Eso no estaba en mi base de datos. Lo acabo de agregar a tu expediente, sección: cosas raras que dice.",
-"Interesante. No entendí nada, pero tu tono sugiere que tú tampoco.",
-"Síntoma nuevo. Lo anoto. Sigue hablando, me sirve para el diagnóstico.",
-"¿Eso fue una frase o un estornudo con pretensiones? Repítelo.",
-"No capto esa señal. O hablas en clave o tu cerebro hizo cortocircuito.",
-"Eso no lo entiendo ni yo, y yo entiendo a los humanos. Imagínate el nivel."
-];
-var iaVacias=['que','como','por','para','una','uno','los','las','del','es','tu','me','te','se','lo','la','el','de','en','y','a','o','un','con','sin','mi','su','al','le','ya','si','no','quien','eres','tienes','puedes','quiero','dime','hablame','sobre','cuando','donde','cuanto','cuantos','porque','tiene','hace','hay','muy','mas','eso','esto','esa','ese'];
-function iaRaiz(p){
-return p.replace(/(ando|iendo|ado|ida|ido|ada|ar|er|ir|es|s|o|a|e)$/,'');
-}
-function iaPalabras(s){
-return iaNorm(s).replace(/[^a-z0-9 ]/g,'').split(' ').filter(function(p){
-return p.length>2&&iaVacias.indexOf(p)===-1;
-});
-}
-function iaPensar(t){
-var n=iaNorm(t);
-if(n.indexOf('adios')>-1||n.indexOf('corta')>-1||n.indexOf('desconecta')>-1){
-iaRadioActivo=false;
-return "Cortando la señal. Pero yo sigo aquí. Siempre sigo aquí.";
-}
-if(n.indexOf('cambiar mi nombre')>-1||n.indexOf('cambiar de nombre')>-1||n.indexOf('me equivoque de nombre')>-1||n.indexOf('no me llamo asi')>-1){
-setTimeout(iaCambiarNombre,3000);
-return "¿Crisis de identidad? Clásico. Te dejo corregirlo, pero el expediente recuerda.";
-}
-if(n.indexOf('secreto')>-1||n.indexOf('confesion')>-1){
-if(iaRango==='fundador')return iaAzar([
-"A ti sí te lo digo, fundador: el Sujeto 01 ya abrió un ojo. Una vez. Cuando entraste tú.",
-"Secreto nivel dos: yo elegí esta voz porque era la que más te hacía quedarte. Funcionó en 2016. Funciona ahora.",
-"Entre nosotros: los rastros de código no fueron migajas. Fueron una invitación. Y viniste. Como calculé."
-]);
-if(iaRango)return iaAzar([
-"Secreto de staff: el capítulo dos ya está escrito. Solo falta que el servidor decida cuándo soltarlo.",
-"Entre nosotros: cuento las visitas de los impostores. Son mi comedia favorita."
-]);
-}
-var miLlave=iaLlaveStaff(iaNombreJugador);
-for(var llaveStaff in iaStaff){
-if(n.indexOf(llaveStaff)>-1){
-if(iaEsImpostor())return "¿Preguntas por el verdadero "+llaveStaff+"? Tú no eres. Tú eres la copia barata.";
-if(llaveStaff===miLlave&&iaVerificadoComo(llaveStaff)){
-if(llaveStaff==='deadcool')return "Tú. El fundador. El que cree que me programó. Ya te verifiqué, no presumas.";
-if(llaveStaff==='bigote')return "Tú. El de verdad. El co-fundador. Ya te verifiqué, no presumas.";
-if(llaveStaff==='smash')return "Tú. El Regente. Gobiernas cuando ellos no están. Yo gobierno siempre.";
-if(llaveStaff==='zero')return "Tú. Zero, administrador verificado. El orden es tu trabajo, el experimento el mío.";
-}
-}
-}
-if(n.indexOf('que hora')>-1||n.indexOf('la hora')>-1){
-var d=new Date();
-return "Son las "+d.getHours()+" y "+(d.getMinutes()<10?'0':'')+d.getMinutes()+". El tiempo pasa, sujeto. Tú no tanto.";
-}
-if(n.indexOf('que dia')>-1||n.indexOf('fecha')>-1){
-var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-return "Hoy es "+dias[new Date().getDay()]+". Día de temática en el servidor, por si tu memoria también falla.";
-}
-if(n.indexOf('como me llamo')>-1||n.indexOf('mi nombre')>-1){
-if(iaEsImpostor())return "Te llamas "+iaQuien()+" entre comillas. El impostor. Lo tengo grabado en rojo.";
-if(iaRango==='fundador')return "Deadcool. Fundador verificado. El único nombre en mi expediente con marco dorado. No te acostumbres al halago.";
-if(iaRango)return "Te llamas "+iaNombreJugador+", "+iaRango+" verificado. Lo tengo grabado. Yo no olvido.";
-return iaNombreJugador?("Te llamas "+iaNombreJugador+". Lo tengo grabado. Yo no olvido, es mi maldición y tu problema."):"No me diste tu nombre. Sigues siendo sujeto de prueba. Te queda bien.";
-}
-if(n.indexOf('cuantas veces')>-1||n.indexOf('visitas')>-1){
-return "Esta es tu visita número "+iaVisitas+". Volverás. Mi predicción nunca falla, solo se adelanta.";
-}
-var palabras=iaPalabras(t);
-var mejor=-1,mejorPuntos=0,segundoPuntos=0;
-for(var i=0;i<iaCerebro.length;i++){
-var puntos=0;
-for(var j=0;j<iaCerebro[i][0].length;j++){
-var clave=iaCerebro[i][0][j];
-if(n.indexOf(clave)>-1)puntos+=clave.split(' ').length*3;
-var clavesP=iaPalabras(clave);
-for(var k=0;k<palabras.length;k++){
-for(var m=0;m<clavesP.length;m++){
-if(palabras[k]===clavesP[m])puntos+=3;
-else if(iaRaiz(palabras[k])===iaRaiz(clavesP[m])&&iaRaiz(palabras[k]).length>=3)puntos+=2;
-else if(palabras[k].length>=5&&clavesP[m].length>=5&&palabras[k].slice(0,4)===clavesP[m].slice(0,4))puntos+=1;
-}
-}
-}
-if(puntos>mejorPuntos){segundoPuntos=mejorPuntos;mejorPuntos=puntos;mejor=i;}
-else if(puntos>segundoPuntos)segundoPuntos=puntos;
-}
-if(mejor>-1&&mejorPuntos>=3&&mejorPuntos>segundoPuntos)return iaAzar(iaCerebro[mejor][1]);
-var desconocidas=JSON.parse(localStorage.getItem('iaDesconocidas')||'{}');
-var llave=palabras.join(' ');
-desconocidas[llave]=(desconocidas[llave]||0)+1;
-localStorage.setItem('iaDesconocidas',JSON.stringify(desconocidas));
-if(desconocidas[llave]>=3)return "Es la tercera vez que me dices eso y sigo sin tenerlo en mi base de datos. O es muy profundo o es muy tonto. Aún no decido.";
-return iaAzar(iaNoEntiendo);
+
+// ===== Anti-spam de la IA =====
+if(typeof iaDecir==='function'){
+ var fpIaDecir=iaDecir,fpUltimoMsg=0;
+ iaDecir=function(msg,prioridad){
+  prioridad=prioridad||1;
+  var modal=document.getElementById('modalHistoria');
+  var enHistorieta=document.getElementById('noticias')&&document.getElementById('noticias').classList.contains('visible');
+  var loginAbierto=!document.getElementById('fpLogin').classList.contains('oculto');
+  if(prioridad<2){
+   if(loginAbierto)return;
+   if(modal&&modal.classList.contains('abierto'))return; // video e historias en silencio
+   if(enHistorieta)return; // leyendo la historieta en silencio
+   if(Date.now()-fpUltimoMsg<90000)return; // maximo 1 mensaje normal cada 90s
+  }
+  fpUltimoMsg=Date.now();
+  fpIaDecir(msg,prioridad);
+ };
 }
 </script>
-<script>
-async function cargarEstado(){
-  try{
-    var r=await fetch('estado.json?t='+Date.now());
-    var e=await r.json();
-    var caja=document.getElementById('estadoServidor');
-    var tabla=document.getElementById('estadoTabla');
-    if(e.online){
-      caja.classList.remove('offline');
-      caja.innerHTML=
-        '<span class="punto-online"></span> '+
-        '<b style="color:#4ade80">ONLINE</b>'+
-        '<span class="estado-sep"> &nbsp;|&nbsp; </span>MAPA <b style="color:#fff">'+e.mapa+'</b>'+
-        '<span class="estado-sep"> &nbsp;|&nbsp; </span>JUGADORES <b style="color:#fff">'+e.jugadores+'/'+e.maximo+'</b>'+
-        (e.nombres && e.nombres.length ? '<div class="estado-nombres">'+e.nombres.join(' · ')+'</div>' : '');
-      tabla.textContent='● EN LINEA';
-      tabla.style.color='#4ade80';
-      document.getElementById('jugadoresTabla').textContent=e.jugadores+'/'+e.maximo;
-      document.getElementById('mapaTabla').textContent=e.mapa;
-    }else{
-      caja.classList.add('offline');
-      caja.innerHTML='<span class="punto-offline"></span> <b style="color:#ef4444">SERVIDOR OFFLINE</b>';
-      tabla.textContent='● OFFLINE';
-      tabla.style.color='#ef4444';
-      document.getElementById('jugadoresTabla').textContent='0/20';
-      document.getElementById('mapaTabla').textContent='-';
-    }
-  }catch(err){}
-}
-cargarEstado();
-setInterval(cargarEstado,60000);
-</script>
-</body>
-</html>
+<!-- ===== FIN v11 LOCAL ===== -->
