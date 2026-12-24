@@ -1390,7 +1390,7 @@ var HISTORIAS={
   frase:'"Mientras yo esté de pie, nadie se queda atrás."'}
 };
 var rolActual='soporte';
-var VIDEOS_ROL={soporte:'L-YkJL5hx2E',asesino:'',tanque:''};
+var VIDEOS_ROL={soporte:'L-YkJL5hx2E',asesino:'tXxeEOU1yXU',tanque:'UZnkAElIe_c'};
 function abrirHistoria(rol){
  rolActual=rol;
  var h=HISTORIAS[rol];
@@ -1406,6 +1406,7 @@ function abrirHistoria(rol){
  if(typeof iaAlAbrirHistoria==='function')iaAlAbrirHistoria(rol);
 }
 function cerrarHistoria(){
+ simAudioParar();
  document.getElementById('modalHistoria').classList.remove('abierto');
  document.getElementById('histExtra').innerHTML='';
  iaAlCerrarHistoria();
