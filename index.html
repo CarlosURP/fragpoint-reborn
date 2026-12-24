@@ -1767,6 +1767,12 @@ setInterval(cargarEstado,60000);
 // EXPEDIENTE: ORIGEN
 // ============================================================
 var ORIGENES={
+ tanque:[
+  {cap:'Capítulo 1',titulo:'La máquina',img:'ORIGEN_TANQUE_1.png',texto:'En su mundo la guerra ya había terminado, y la habían ganado las máquinas. Él no era un soldado: era una unidad de asalto, dos metros de armadura construida para avanzar entre fuego sin detenerse, sin dudar, sin sentir. No tenía nombre. Tenía un número de serie y una función: aguantar.'},
+  {cap:'Capítulo 2',titulo:'La última orden',img:'ORIGEN_TANQUE_2.png',texto:'Cuando los últimos humanos cayeron, nadie le dio una orden nueva. Se quedó de pie en la puerta que le mandaron defender, días, meses, años, recibiendo un fuego que ya nadie disparaba. Una máquina sin orden no se apaga. Espera. Y él esperó mejor que nadie.'},
+  {cap:'Capítulo 3',titulo:'El robo',img:'ORIGEN_TANQUE_3.png',texto:'FRAGPOINT.EXE lo encontró así, quieto en su puerta eterna, y entendió algo que ni sus creadores entendieron: eso no era un arma, era un guardián buscando a quién guardar. No pudo traerlo, así que copió su código y le cambió una sola línea. Donde decía AVANZAR, ahora dice PROTEGER.'},
+  {cap:'Capítulo 4',titulo:'La puerta nueva',img:'ORIGEN_TANQUE_4.png',texto:'Despertó en Fragpoint de pie, como siempre, pero esta vez detrás de él había gente. Gente que reía, que caía, que volvía. Al principio aguantaba porque estaba programado. Hoy nadie sabe si sigue obedeciendo la orden... o si ya lo hace porque quiere. Ella tampoco lo sabe. Y eso, para una IA, es inaceptable.'}
+ ],
  soporte:[
   {cap:'Capítulo 1',titulo:'El científico',img:'ORIGEN_SOPORTE_1.png',texto:'Nadie en Fragpoint sabe su nombre. El servidor nunca se lo preguntó, y él dejó de decirlo hace años. Solo queda el traje hazmat amarillo, la máscara, y la costumbre de revisar dos veces el oxígeno de otros antes que el propio.'},
   {cap:'Capítulo 2',titulo:'La caída',img:'ORIGEN_SOPORTE_2.png',texto:'No hubo explosión ni portal. Un día caminaba por un pasillo de su laboratorio y el piso, simplemente, dejó de ser piso. Cayó a través del mundo y aterrizó sobre una alfombra húmeda, bajo luces fluorescentes que zumbaban sin parar.'},
@@ -1852,6 +1858,7 @@ var SIM_CUARTOS=['Otro cuarto. El mismo zumbido.','Alfombra húmeda. Tus pasos s
  'El zumbido sube un tono. O lo imaginaste.','Papel tapiz despegado. Detrás hay más papel tapiz.',
  'Un enchufe sin pared. Sigue funcionando, al parecer.','Huele a almendra y a oficina cerrada.'];
 function abrirSimulacion(){
+ if(rolActual==='tanque'){abrirPuerta();return;}
  if(rolActual==='asesino'){abrirCaza();return;}
  if(rolActual!=='soporte'){
   document.getElementById('histExtra').innerHTML=
@@ -2049,6 +2056,91 @@ function cazaDisparar(){
   }
   cazaRender('Disparas a la nada. Él escuchó eso. Y ahora sabe que vienes.');
  }
+}
+
+// ============================================================
+// SIMULACION TANQUE: la puerta
+// ============================================================
+var puerta={};
+function abrirPuerta(){
+ puerta={integridad:100,armadura:0,perdigones:6,oleada:0,aliados:0,fin:false};
+ musicaHistoria.pause();
+ simAudioIniciar(46);
+ puertaRender('Estás de pie en la puerta. Detrás de ti, tus aliados escapan por el pasillo. '
+  +'Delante, la manada viene. Tu orden es simple: que no pase nadie.');
+ document.getElementById('histExtra').scrollIntoView({behavior:'smooth'});
+}
+function puertaRender(texto){
+ var caja=document.getElementById('histExtra');
+ var h='<div class="sim-juego"><div class="sim-radio">🛡️ SIMULACIÓN: LA PUERTA</div>'
+  +'<p class="sim-cuarto">'+texto+'</p>'
+  +'<div class="sim-estado">INTEGRIDAD '+puerta.integridad+'% · ARMADURA '+puerta.armadura
+  +' · PERDIGONES '+puerta.perdigones+'/6 · OLEADA '+puerta.oleada
+  +' · ALIADOS A SALVO '+puerta.aliados+'/10</div>';
+ if(puerta.fin){
+  h+='</div><button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+ }else{
+  h+='<button class="sim-btn" onclick="puertaDisparar()">💥 ESCOPETAZO</button> '
+   +'<button class="sim-btn" onclick="puertaAguantar()">🛡️ AGUANTAR</button> '
+   +'<button class="sim-btn" onclick="puertaRecargar()">🔄 RECARGAR</button></div>';
+ }
+ caja.innerHTML=h;
+}
+function puertaOleada(){
+ puerta.oleada++;
+ puerta.aliados=Math.min(10,puerta.aliados+1);
+ var dano=6+puerta.oleada*2+Math.floor(Math.random()*8);
+ var bloqueado=Math.random()<0.35;
+ if(bloqueado){
+  simTono(180,0.2,0.15,'square');
+  return 'La oleada '+puerta.oleada+' choca contra ti y rebota. BLOQUEO PERFECTO, ni un rasguño. '
+   +'Un aliado más cruza detrás de ti.';
+ }
+ var neto=Math.max(0,dano-puerta.armadura);
+ puerta.armadura=Math.max(0,puerta.armadura-Math.floor(dano/2));
+ puerta.integridad-=neto;
+ simRuido(300,0.25,0.3);
+ if(puerta.integridad<=0){
+  puerta.integridad=0;puerta.fin=true;
+  return '<span class="sim-alerta">INTEGRIDAD CRÍTICA.</span><br><br>'
+   +'Caes de rodillas en la puerta, y aun así no te mueves. La manada pasa por encima de ti... '
+   +'pero detrás ya no queda nadie. Escaparon todos.<br><br>'
+   +'<span style="color:#ff5555">FRAGPOINT.EXE: "El sujeto 01 cayó cumpliendo su función. '
+   +'Como siempre. Reiniciando archivo..."</span>'
+   +'<br><br><button class="sim-btn" onclick="abrirPuerta()">▶ REINTENTAR SIMULACIÓN</button>';
+ }
+ if(puerta.aliados>=10){
+  puerta.fin=true;
+  simTono(880,0.05,0.18);simTono(880,0.05,0.18,'sine',0.35);
+  return 'El último aliado cruza y la puerta se cierra detrás de ti. Silencio. '
+   +'Sigues de pie, con '+puerta.integridad+'% de integridad y la escopeta humeando.<br><br>'
+   +'Nadie te dio las gracias. Nunca te las dan. No importa: para eso estás.<br><br>'
+   +'<b style="color:#f5c518">"Ustedes disparen. Yo aguanto."</b>';
+ }
+ return 'La oleada '+puerta.oleada+' te golpea: -'+neto+' de integridad. '
+  +'No retrocedes ni un paso. Un aliado más se pone a salvo.';
+}
+function puertaDisparar(){
+ if(puerta.perdigones<=0){
+  puertaRender('Clic. Sin perdigones. La manada no espera a que recargues: recarga tú, rápido.');
+  return;
+ }
+ puerta.perdigones--;
+ simRuido(2600,0.5,0.35);
+ var empujados=1+Math.floor(Math.random()*3);
+ puerta.armadura=Math.min(18,puerta.armadura+empujados*2);
+ puertaRender('💥 Escopetazo. '+empujados+' enemigos salen volando y la manada entera se olvida '
+  +'de tus aliados: ahora solo te miran a ti. +'+(empujados*2)+' de armadura.<br><br>'+puertaOleada());
+}
+function puertaAguantar(){
+ puerta.armadura=Math.min(18,puerta.armadura+4);
+ simTono(120,0.15,0.2,'square');
+ puertaRender('🛡️ Te plantas. Pies firmes, hombros bajos. +4 de armadura.<br><br>'+puertaOleada());
+}
+function puertaRecargar(){
+ puerta.perdigones=6;
+ simRuido(900,0.15,0.2);
+ puertaRender('🔄 Recargas perdigón por perdigón, sin mirar. Las manos saben solas.<br><br>'+puertaOleada());
 }
    
 // ============================================================
