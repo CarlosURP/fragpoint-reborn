@@ -1,293 +1,265 @@
-<!-- ===== FRAGPOINT v11 LOCAL: LOGIN + COLECCION + ANTI-SPAM + RESPONSIVE ===== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAGPOINT REBORN - Portal Oficial</title>
 <style>
-#fpLogin{position:fixed;inset:0;z-index:10000;background:rgba(5,8,13,.94);display:flex;align-items:center;justify-content:center;padding:18px}
-#fpLogin.oculto{display:none}
-.fp-caja{width:100%;max-width:400px;background:#0d1420;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
-.fp-caja h2{margin:0;color:#f5c518;letter-spacing:3px;font-size:22px;text-align:center}
-.fp-caja h2 span{color:#e6edf3;font-weight:300}
-.fp-sub{text-align:center;color:#8b9bb4;font-size:13px;margin:8px 0 22px;line-height:1.6}
-.fp-caja label{display:block;color:#9fb0c3;font-size:11px;letter-spacing:2px;font-weight:700;margin:14px 0 6px}
-.fp-caja input{width:100%;background:#0a0f18;border:1px solid #2c4258;border-radius:8px;color:#e6edf3;padding:13px;font-size:15px;font-family:inherit}
-.fp-caja input:focus{outline:none;border-color:#f5c518}
-.fp-btn{width:100%;margin-top:22px;background:#f5c518;color:#0d1117;border:none;border-radius:8px;padding:15px;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit;font-size:14px}
-.fp-btn:hover{background:#ffd83d}
-.fp-alt{width:100%;margin-top:10px;background:transparent;color:#9fb0c3;border:1px solid #334155;border-radius:8px;padding:13px;font-weight:700;letter-spacing:1px;cursor:pointer;font-family:inherit}
-.fp-alt:hover{color:#fff;border-color:#38bdf8}
-.fp-error{color:#ff6b6b;font-size:13px;text-align:center;min-height:18px;margin-top:12px}
-.fp-tabs{display:flex;gap:8px;margin-bottom:6px}
-.fp-tabs button{flex:1;background:#0a0f18;color:#8b9bb4;border:1px solid #2c4258;border-radius:8px;padding:11px;font-weight:800;letter-spacing:2px;cursor:pointer;font-family:inherit}
-.fp-tabs button.activo{color:#38bdf8;border-color:#38bdf8;background:#12202e}
-#fpPerfil{margin-left:auto;display:flex;align-items:center;gap:10px;color:#f5c518;font-weight:800;letter-spacing:1px;font-size:13px;white-space:nowrap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#0d1117;color:#d6deeb;font-family:'Segoe UI',Verdana,Arial,sans-serif;margin:0;overflow-x:hidden;
+ background-image:radial-gradient(ellipse at 50% -10%,rgba(56,189,248,.10),transparent 55%),
+ radial-gradient(ellipse at 100% 30%,rgba(245,197,24,.06),transparent 50%)}
+a{color:#38bdf8;text-decoration:none}
+::selection{background:#38bdf8;color:#0d1117}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#0a0e14}
+::-webkit-scrollbar-thumb{background:#2c4258;border-radius:6px;border:2px solid #0a0e14}
+::-webkit-scrollbar-thumb:hover{background:#f5c518}
+img,iframe,video{max-width:100%}
+
+/* ===== MENU ===== */
+nav{position:sticky;top:0;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);
+ border-bottom:1px solid #1f2a3a;box-shadow:0 4px 20px rgba(0,0,0,.5);
+ padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;z-index:50}
+nav .logo{color:#f5c518;font-weight:800;font-size:20px;letter-spacing:2px;margin-right:auto;cursor:pointer;white-space:nowrap}
+nav .logo span{color:#e6edf3;font-weight:300}
+nav a{color:#9fb0c3;font-size:12.5px;text-transform:uppercase;letter-spacing:1px;font-weight:600;
+ cursor:pointer;padding:8px 13px;border-radius:6px;border:1px solid transparent;transition:all .2s;white-space:nowrap}
+nav a:hover{color:#e6edf3;background:#161e2a}
+nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
+#fpPerfil{display:flex;align-items:center;gap:10px;color:#f5c518;font-weight:800;letter-spacing:1px;font-size:13px;white-space:nowrap;margin-left:8px}
 #fpPerfil button{background:transparent;border:1px solid #334155;color:#9fb0c3;border-radius:6px;padding:6px 10px;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:1px}
 #fpPerfil button:hover{color:#fff;border-color:#ef4444}
-.col-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.col-tabs button{flex:1;min-width:110px;background:#0d1420;color:#9fb0c3;border:1px solid #2c4258;border-radius:8px;padding:14px;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit}
-.col-tabs button.activo{color:#0d1117;background:#f5c518;border-color:#f5c518}
-.col-progreso{color:#8b9bb4;letter-spacing:1px;font-size:13px;margin-bottom:16px}
-.col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.cromo{background:#101826;border:2px solid #2b4a6b;border-radius:8px;padding:8px;transition:transform .2s}
-.cromo:hover{transform:translateY(-4px)}
-.cromo .c-nombre{color:#dbe7f5;font-weight:700;font-size:14px;padding:2px 2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cromo .c-arte{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#0a0f18}
-.cromo .c-arte img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.cromo .c-pie{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 2px;color:#7d8ea3;font-size:11px;letter-spacing:1px}
-.cromo .c-pista{color:#64748b;font-size:11.5px;line-height:1.5;padding:6px 2px 2px;min-height:34px}
-.cromo.bloqueada{border-style:dashed;border-color:#334155}
-.cromo.bloqueada .c-arte img{filter:grayscale(1) brightness(.28) contrast(1.1)}
-.cromo.bloqueada .c-nombre{color:#5b6b80}
-.cromo.plateada{border-color:#c7d2e0;box-shadow:0 0 14px rgba(199,210,224,.35)}
-.cromo.dorada{border-color:#f5c518;box-shadow:0 0 18px rgba(245,197,24,.45)}
-.cromo.plateada .c-rareza{color:#dbe7f5;font-weight:900}
-.cromo.dorada .c-rareza{color:#f5c518;font-weight:900}
-.cromo:not(.bloqueada) .c-arte::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s}
-.cromo:not(.bloqueada):hover .c-arte::after{transform:translateX(120%)}
-#fpToast{position:fixed;right:18px;bottom:150px;z-index:10001;background:#0d1420;border:1px solid #f5c518;border-radius:10px;padding:16px 20px;color:#e6edf3;box-shadow:0 18px 44px rgba(0,0,0,.7);display:none;max-width:320px}
-#fpToast b{color:#f5c518;letter-spacing:2px;display:block;margin-bottom:4px;font-size:12px}
+
+/* ===== PAGINAS ===== */
+.pagina{display:none}
+.pagina.visible{display:block;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrap{max-width:1100px;margin:0 auto;padding:26px 20px 60px}
+.volver{display:inline-block;background:rgba(13,20,30,.85);color:#c3cede;border:1px solid #334155;border-radius:6px;
+ padding:10px 20px;font-weight:700;letter-spacing:1px;font-size:13px;cursor:pointer;margin:6px 0 14px;transition:all .2s;font-family:inherit}
+.volver:hover{color:#fff;border-color:#f5c518}
+.titulo{color:#f0f6fc;font-size:36px;letter-spacing:3px;margin:10px 0 6px;text-transform:uppercase}
+.subtitulo{color:#e6edf3;font-size:22px;margin:34px 0 14px}
+.subtitulo span{color:#f5c518}
+.modulo{color:#9fb0c3;line-height:1.8;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:18px 0}
+.card{background:#111826;border:1px solid #1f2a3a;border-radius:12px;padding:24px;transition:all .2s}
+.card:hover{border-color:#2c4258;transform:translateY(-3px)}
+.card h3{color:#f0f6fc;letter-spacing:2px;margin:12px 0 8px}
+.card p,.card li{color:#9fb0c3;line-height:1.75;font-size:14.5px}
+.card ul{padding-left:18px;margin:8px 0}
+.btn{display:inline-block;background:#f5c518;color:#0d1117;border:none;border-radius:8px;padding:13px 26px;
+ font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit;font-size:13px;transition:all .2s}
+.btn:hover{background:#ffd83d}
+.btn-sec{background:transparent;color:#38bdf8;border:1px solid #1e3a4f}
+.btn-sec:hover{background:#12202e;color:#7dd3fc}
+.tag{display:inline-block;background:#12202e;color:#38bdf8;border:1px solid #1e3a4f;border-radius:999px;
+ padding:4px 12px;font-size:11px;font-weight:800;letter-spacing:2px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th{background:#12202e;color:#38bdf8;letter-spacing:1px;text-align:left;padding:12px}
+td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
+
+/* ===== HOME / HERO ===== */
+.hero{text-align:center;padding:0 0 50px}
+.carrusel{position:relative;height:440px;overflow:hidden;border-bottom:1px solid #1f2a3a;background:#0a0e14}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.slide.activo{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,17,23,.96))}
+.puntos{position:absolute;bottom:16px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:2}
+.punto{width:11px;height:11px;border-radius:50%;background:#334155;cursor:pointer;transition:all .2s}
+.punto.activo{background:#f5c518;transform:scale(1.25)}
+.hero h1{color:#f5c518;font-size:52px;letter-spacing:6px;margin:34px 0 4px}
+.hero h1 span{color:#e6edf3;font-weight:300}
+.hero .lema{color:#9fb0c3;font-size:17px;line-height:1.8;max-width:720px;margin:12px auto 24px;padding:0 20px}
+.estado-wrap{text-align:center;margin:10px 0 20px;padding:0 16px}
+.estado-caja{display:inline-block;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.45);
+ border-radius:10px;padding:10px 22px;font-size:14px;letter-spacing:1px;color:#d1d5db}
+.estado-caja.offline{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.45)}
+.punto-online{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;animation:pulso 1.6s infinite;vertical-align:middle}
+.punto-offline{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ef4444;vertical-align:middle}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.estado-nombres{margin-top:5px;font-size:12px;color:#9ca3af}
+.rol-img{width:100%;height:240px;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid #1f2a3a}
+
+/* ===== FOOTER ===== */
+footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
+.foot-wrap{max-width:1100px;margin:0 auto;padding:44px 20px 26px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:34px}
+.foot-logo{color:#f5c518;font-weight:800;font-size:20px;letter-spacing:2px;cursor:pointer}
+.foot-logo span{color:#e6edf3;font-weight:300}
+.foot-tag{color:#8b9bb4;line-height:1.8;font-size:14px}
+.foot-links h4{color:#e6edf3;letter-spacing:2px;margin:0 0 14px;font-size:13px}
+.foot-links a{display:block;color:#8b9bb4;margin-bottom:10px;cursor:pointer;font-size:14px}
+.foot-links a:hover{color:#f5c518}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #1f2a3a;
+ margin-top:30px;padding-top:20px;color:#64748b;font-size:13px}
+
+/* ===== RESPONSIVE ===== */
 @media(max-width:760px){
  nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 12px}
- nav .logo{margin-right:8px;font-size:16px;white-space:nowrap}
- nav a{white-space:nowrap;padding:8px 10px}
- #fpPerfil{margin-left:8px}
- #iaVigia{left:10px;bottom:10px}
- #iaOjo{width:64px!important;height:64px!important}
- #iaCaja{width:min(72vw,260px)!important;padding:10px!important}
- #iaTexto{font-size:12.5px!important;min-height:0!important;line-height:1.55!important}
- #iaMuteBtn{right:12px;bottom:76px;width:44px;height:44px}
- #btnMusica{right:12px;bottom:12px;width:46px;height:46px}
- img,iframe,video{max-width:100%}
- .col-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
- #fpToast{left:12px;right:12px;bottom:128px;max-width:none}
+ nav .logo{font-size:16px;margin-right:8px}
+ nav a{padding:8px 10px;font-size:12px}
+ .carrusel{height:300px}
+ .hero h1{font-size:34px;letter-spacing:3px}
+ .titulo{font-size:27px}
+ .foot-grid{grid-template-columns:1fr}
+ .wrap{padding:20px 14px 50px}
 }
 </style>
+</head>
+<body>
 
-<div id="fpLogin" class="oculto">
- <div class="fp-caja">
-  <h2>FRAGPOINT <span>REBORN</span></h2>
-  <p class="fp-sub">FRAGPOINT.EXE necesita saber quién eres.<br>Con cuenta guarda tu nombre y tu colección.</p>
-  <div class="fp-tabs">
-   <button id="fpTabEntrar" class="activo" onclick="fpModo('entrar')">ENTRAR</button>
-   <button id="fpTabCrear" onclick="fpModo('crear')">CREAR CUENTA</button>
+<nav>
+ <span class="logo" onclick="volverInicio()">FRAGPOINT <span>REBORN</span></span>
+ <a data-pagina="home" onclick="irA('home')">Home</a>
+ <a data-pagina="servidores" onclick="irA('servidores')">Servidores</a>
+ <a data-pagina="roles" onclick="irA('roles')">Roles</a>
+ <a data-pagina="misiones" onclick="irA('misiones')">Misiones</a>
+ <a data-pagina="tienda" onclick="irA('tienda')">Tienda</a>
+ <a data-pagina="competencia" onclick="irA('competencia')">Competencia</a>
+ <a data-pagina="coleccion" onclick="irA('coleccion')">Colección</a>
+ <a data-pagina="fundadores" onclick="irA('fundadores')">Fundadores</a>
+ <a data-pagina="staff" onclick="irA('staff')">Staff</a>
+ <a data-pagina="comunidad" onclick="irA('comunidad')">Comunidad</a>
+ <a data-pagina="noticias" onclick="irA('noticias')">Noticias</a>
+ <span id="fpPerfil"></span>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div class="pagina" id="home">
+ <header class="hero">
+  <div class="carrusel" id="carrusel">
+   <div class="slide activo"><img src="PORTADA.png" alt="Fragpoint Reborn"></div>
+   <div class="slide"><img src="TANQUE.png" alt="El Tanque"></div>
+   <div class="slide"><img src="ASESINO.png" alt="El Asesino"></div>
+   <div class="slide"><img src="SOPORTE.png" alt="El Soporte"></div>
+   <div class="puntos" id="puntos"></div>
   </div>
-  <label>USUARIO</label>
-  <input id="fpUsuario" autocomplete="username" maxlength="24">
-  <div id="fpNombreWrap" style="display:none">
-   <label>NOMBRE (así te verán en el portal)</label>
-   <input id="fpNombre" maxlength="24">
+  <h1>FRAGPOINT <span>REBORN</span></h1>
+  <p class="lema">El servidor cooperativo que marcó a una generación, renacido desde cero.
+  Roles estilo RPG, legados, misiones temáticas y Fragcoins. Elige tu rol, farmea tu legado.</p>
+  <div class="estado-wrap"><div class="estado-caja offline" id="estadoServidor">Consultando estado del servidor...</div></div>
+  <button class="btn" onclick="irA('servidores')">ENTRAR AL SERVIDOR</button>
+  <button class="btn btn-sec" onclick="irA('roles')">ELIGE TU ROL</button>
+ </header>
+
+ <div class="wrap">
+  <h3 class="subtitulo">Tres cuerpos <span>vacíos</span>. Uno es para ti.</h3>
+  <p class="modulo">Al entrar eliges tu cuerpo apretando <b>5</b>, y lo habitas hasta el prestigio.
+  Cada uno trae 4 habilidades que vas subiendo con tus puntos.</p>
+  <div class="grid">
+   <div class="card"><img class="rol-img" src="TANQUE.png" alt="El Tanque">
+    <h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p>
+    <button class="btn btn-sec" onclick="irA('roles')">VER ROL</button></div>
+   <div class="card"><img class="rol-img" src="ASESINO.png" alt="El Asesino">
+    <h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p>
+    <button class="btn btn-sec" onclick="irA('roles')">VER ROL</button></div>
+   <div class="card"><img class="rol-img" src="SOPORTE.png" alt="El Soporte">
+    <h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Nadie se queda atrás.</p>
+    <button class="btn btn-sec" onclick="irA('roles')">VER ROL</button></div>
   </div>
-  <label>CONTRASEÑA</label>
-  <input id="fpClave" type="password" autocomplete="current-password">
-  <button class="fp-btn" id="fpBtnPrincipal" onclick="fpEnviar()">ENTRAR</button>
-  <button class="fp-alt" onclick="fpInvitado()">Entrar como invitado</button>
-  <div class="fp-error" id="fpError"></div>
+  <p class="modulo" id="temaHoy" style="text-align:center;color:#f5c518;font-weight:800;letter-spacing:2px"></p>
  </div>
 </div>
-<div id="fpToast"><b>ESTAMPITA DESBLOQUEADA</b><span id="fpToastTxt"></span></div>
+
+<!-- ===== PAGINAS (se llenan en los siguientes bloques) ===== -->
+<div class="pagina" id="servidores"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Servidores</h2><p class="modulo">Bloque 2 en camino.</p></div></div>
+<div class="pagina" id="roles"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Roles</h2><p class="modulo">Bloque 2 en camino.</p></div></div>
+<div class="pagina" id="misiones"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Misiones</h2><p class="modulo">Bloque 3 en camino.</p></div></div>
+<div class="pagina" id="tienda"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Tienda</h2><p class="modulo">Bloque 3 en camino.</p></div></div>
+<div class="pagina" id="competencia"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Competencia</h2><p class="modulo">Bloque 3 en camino.</p></div></div>
+<div class="pagina" id="coleccion"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Colección</h2><p class="modulo">Bloque 6 en camino.</p></div></div>
+<div class="pagina" id="fundadores"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Fundadores</h2><p class="modulo">Bloque 4 en camino.</p></div></div>
+<div class="pagina" id="staff"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Staff</h2><p class="modulo">Bloque 4 en camino.</p></div></div>
+<div class="pagina" id="comunidad"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Comunidad</h2><p class="modulo">Bloque 4 en camino.</p></div></div>
+<div class="pagina" id="noticias"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Noticias</h2><p class="modulo">Bloque 4 en camino.</p></div></div>
+
+<footer>
+ <div class="foot-wrap">
+  <div class="foot-grid">
+   <div>
+    <span class="foot-logo" onclick="volverInicio()">FRAGPOINT <span>REBORN</span></span>
+    <p class="foot-tag">El servidor cooperativo que marcó a una generación, renacido desde cero.
+    Roles estilo RPG, legados, misiones temáticas y Fragcoins. Elige tu rol, farmea tu legado.</p>
+   </div>
+   <div class="foot-links">
+    <h4>Portal</h4>
+    <a onclick="irA('servidores')">Servidores</a>
+    <a onclick="irA('roles')">Roles</a>
+    <a onclick="irA('misiones')">Misiones</a>
+    <a onclick="irA('tienda')">Tienda</a>
+    <a onclick="irA('coleccion')">Colección</a>
+   </div>
+   <div class="foot-links">
+    <h4>La Casa</h4>
+    <a onclick="irA('fundadores')">Fundadores</a>
+    <a onclick="irA('staff')">Staff</a>
+    <a onclick="irA('comunidad')">Comunidad</a>
+    <a onclick="irA('noticias')">Noticias</a>
+    <a href="https://www.facebook.com/groups/2652017161966721" target="_blank">Facebook ↗</a>
+    <a href="https://discord.gg/YpxqBA54uv" target="_blank">Discord ↗</a>
+   </div>
+  </div>
+  <div class="foot-bottom">
+   <span>© 2016 - 2026 <b>FRAGPOINT REBORN</b>. Todos los derechos reservados.</span>
+   <span>Fundado por <b>Deadcool</b> y <b>Bigote</b> · Regente: <b>Smash</b></span>
+  </div>
+ </div>
+</footer>
 
 <script>
-// ===== Datos locales (temporal, luego Firebase) =====
-function fpLeer(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function fpGuardar(k,v){localStorage.setItem(k,JSON.stringify(v))}
-var fpCuentas=fpLeer('fpCuentas',{});
-var fpSesion=localStorage.getItem('fpSesion')||'';
-var fpEsInvitado=sessionStorage.getItem('fpInvitado')==='1';
-var fpProgresoInv=fpLeer('fpProgresoInvitado',{visitas:0,cartas:[],flags:{}});
-function fpProg(){
- if(fpSesion&&fpCuentas[fpSesion])return fpCuentas[fpSesion];
- return fpProgresoInv;
+// ===== Navegacion entre paginas =====
+function irA(pagina){
+ if(pagina==='clases'||pagina==='legados')pagina='roles';
+ document.querySelectorAll('.pagina').forEach(function(p){p.classList.remove('visible')});
+ var el=document.getElementById(pagina)||document.getElementById('home');
+ void el.offsetWidth;el.classList.add('visible');
+ document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('activo',a.dataset.pagina===pagina)});
+ window.scrollTo(0,0);
+ history.replaceState(null,'','#'+pagina);
+ if(typeof fpFlag==='function')fpFlag('pag_'+pagina);
+ if(typeof iaAlCambiarPagina==='function')iaAlCambiarPagina(pagina);
 }
-function fpProgGuardar(){
- if(fpSesion&&fpCuentas[fpSesion])fpGuardar('fpCuentas',fpCuentas);
- else fpGuardar('fpProgresoInvitado',fpProgresoInv);
-}
-
-// ===== Catalogo de estampitas =====
-var FP_CARTAS=[
- // TANQUE
- {id:'t1',rol:'tanque',n:'Sujeto de Prueba 01',img:'TANQUE.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
- {id:'t2',rol:'tanque',n:'La Pared',img:'TANQUE.png',r:'normal',pista:'Lee la biografía del Tanque',ok:function(p){return p.flags.hist_tanque}},
- {id:'t3',rol:'tanque',n:'Escopeta de Asedio',img:'ESCOPETA.png',r:'normal',pista:'Visita la sección Roles',ok:function(p){return p.flags.pag_roles}},
- {id:'t4',rol:'tanque',n:'Primera Línea',img:'PORTADA.png',r:'normal',pista:'Copia la IP del servidor',ok:function(p){return p.flags.copio_ip}},
- {id:'t5',rol:'tanque',n:'Aguanta',img:'TANQUE.png',r:'normal',pista:'Llega a 3 visitas',ok:function(p){return p.visitas>=3}},
- {id:'t6',rol:'tanque',n:'Bloqueo Perfecto',img:'ALIENTO.png',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
- {id:'t7',rol:'tanque',n:'Último Aliento',img:'ALIENTO.png',r:'plateada',pista:'Llega a 10 visitas',ok:function(p){return p.visitas>=10}},
- {id:'t8',rol:'tanque',n:'Ustedes Disparen',img:'ESCOPETA.png',r:'plateada',pista:'Lee las 3 biografías',ok:function(p){return p.flags.hist_tanque&&p.flags.hist_asesino&&p.flags.hist_soporte}},
- {id:'t9',rol:'tanque',n:'EL TANQUE ETERNO',img:'TANQUE.png',r:'dorada',pista:'Completa las otras 8 del Tanque',ok:function(p){return FP_CARTAS.filter(function(c){return c.rol==='tanque'&&c.id!=='t9'}).every(function(c){return p.cartas.indexOf(c.id)>-1})}},
- // ASESINO
- {id:'a1',rol:'asesino',n:'Sujeto de Prueba 02',img:'ASESINO.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
- {id:'a2',rol:'asesino',n:'La Sombra',img:'ASESINO.png',r:'normal',pista:'Lee la biografía del Asesino',ok:function(p){return p.flags.hist_asesino}},
- {id:'a3',rol:'asesino',n:'Pistola de Caza',img:'PISTOLA.PNG',r:'normal',pista:'Visita la Tienda',ok:function(p){return p.flags.pag_tienda}},
- {id:'a4',rol:'asesino',n:'Sin Ruido',img:'ASESINO.png',r:'normal',pista:'Llega a 5 visitas',ok:function(p){return p.visitas>=5}},
- {id:'a5',rol:'asesino',n:'Crítico',img:'GRACIA.png',r:'normal',pista:'Visita Competencia',ok:function(p){return p.flags.pag_competencia}},
- {id:'a6',rol:'asesino',n:'Sangrado',img:'PISTOLA.PNG',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
- {id:'a7',rol:'asesino',n:'Golpe de Gracia',img:'GRACIA.png',r:'plateada',pista:'Llega a 20 visitas',ok:function(p){return p.visitas>=20}},
- {id:'a8',rol:'asesino',n:'Nadie Me Vio Llegar',img:'ASESINO.png',r:'plateada',pista:'Lee las 3 biografías',ok:function(p){return p.flags.hist_tanque&&p.flags.hist_asesino&&p.flags.hist_soporte}},
- {id:'a9',rol:'asesino',n:'EL ASESINO PERFECTO',img:'ASESINO.png',r:'dorada',pista:'Completa las otras 8 del Asesino',ok:function(p){return FP_CARTAS.filter(function(c){return c.rol==='asesino'&&c.id!=='a9'}).every(function(c){return p.cartas.indexOf(c.id)>-1})}},
- // SOPORTE
- {id:'s1',rol:'soporte',n:'Sujeto de Prueba 03',img:'SOPORTE.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
- {id:'s2',rol:'soporte',n:'El Corazón',img:'SOPORTE.png',r:'normal',pista:'Lee la biografía del Soporte',ok:function(p){return p.flags.hist_soporte}},
- {id:'s3',rol:'soporte',n:'El Científico',img:'ORIGEN_SOPORTE_1.png',r:'normal',pista:'Visita Noticias',ok:function(p){return p.flags.pag_noticias}},
- {id:'s4',rol:'soporte',n:'Aura de Curación',img:'SOPORTE.png',r:'normal',pista:'Visita la Comunidad',ok:function(p){return p.flags.pag_comunidad}},
- {id:'s5',rol:'soporte',n:'Nadie Se Queda Atrás',img:'RESURECCION.png',r:'normal',pista:'Llega a 3 visitas',ok:function(p){return p.visitas>=3}},
- {id:'s6',rol:'soporte',n:'Registro en Video',img:'SOPORTE.png',r:'plateada',pista:'Mira el video del Soporte',ok:function(p){return p.flags.video_soporte}},
- {id:'s7',rol:'soporte',n:'Resurrección',img:'RESURECCION.png',r:'plateada',pista:'Llega a 10 visitas',ok:function(p){return p.visitas>=10}},
- {id:'s8',rol:'soporte',n:'El Que Volvió',img:'ORIGEN_SOPORTE_1.png',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
- {id:'s9',rol:'soporte',n:'EL SOPORTE ETERNO',img:'SOPORTE.png',r:'dorada',pista:'Llega a 30 visitas',ok:function(p){return p.visitas>=30}}
-];
-function fpRevisarCartas(silencioso){
- var p=fpProg(),nuevas=[];
- FP_CARTAS.forEach(function(c){
-  if(p.cartas.indexOf(c.id)===-1&&c.ok(p)){p.cartas.push(c.id);nuevas.push(c);}
- });
- if(nuevas.length){
-  fpProgGuardar();fpPintarColeccion();
-  if(!silencioso){
-   var c=nuevas[nuevas.length-1];
-   document.getElementById('fpToastTxt').textContent=c.n+' ('+c.r+') · Serie '+c.rol.toUpperCase();
-   var t=document.getElementById('fpToast');t.style.display='block';
-   setTimeout(function(){t.style.display='none'},4500);
-   if(typeof iaDecir==='function')iaDecir('Estampita desbloqueada: '+c.n+'. Tu expediente se está llenando, '+iaQuien()+'.',2);
-  }
- }
-}
-function fpFlag(nombre){var p=fpProg();if(!p.flags[nombre]){p.flags[nombre]=1;fpProgGuardar();fpRevisarCartas(false);}}
-
-// ===== Seccion Coleccion =====
-var fpRolAlbum='tanque';
-var colDiv=document.createElement('div');
-colDiv.className='pagina';colDiv.id='coleccion';
-colDiv.innerHTML='<div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button>'
- +'<h2 class="titulo">Colección</h2>'
- +'<p class="modulo">El álbum de Fragpoint. Normales, plateadas y doradas. Las bloqueadas se ven en sombra: sabes lo que te falta, no sabes cuándo cae.</p>'
- +'<div class="col-tabs">'
- +'<button data-rol="tanque" onclick="fpAlbum(\'tanque\')">TANQUE</button>'
- +'<button data-rol="asesino" onclick="fpAlbum(\'asesino\')">ASESINO</button>'
- +'<button data-rol="soporte" onclick="fpAlbum(\'soporte\')">SOPORTE</button></div>'
- +'<div class="col-progreso" id="colProgreso"></div>'
- +'<div class="col-grid" id="colGrid"></div></div>';
-document.body.insertBefore(colDiv,document.querySelector('footer'));
-var navEl=document.querySelector('nav');
-var linkCol=document.createElement('a');
-linkCol.textContent='Colección';linkCol.dataset.pagina='coleccion';
-linkCol.onclick=function(){irA('coleccion')};
-navEl.appendChild(linkCol);
-var perfilEl=document.createElement('span');perfilEl.id='fpPerfil';navEl.appendChild(perfilEl);
-function fpAlbum(rol){fpRolAlbum=rol;fpPintarColeccion();}
-function fpPintarColeccion(){
- document.querySelectorAll('.col-tabs button').forEach(function(b){b.classList.toggle('activo',b.dataset.rol===fpRolAlbum)});
- var p=fpProg();
- var deRol=FP_CARTAS.filter(function(c){return c.rol===fpRolAlbum});
- var tengo=deRol.filter(function(c){return p.cartas.indexOf(c.id)>-1}).length;
- document.getElementById('colProgreso').textContent=
-  (fpSesion?'':'Modo invitado: el progreso se guarda en este navegador. Con cuenta, se guarda para siempre. · ')
-  +'Serie '+fpRolAlbum.toUpperCase()+': '+tengo+' de 9 · Total: '+p.cartas.length+' de 27 · Visitas: '+p.visitas;
- document.getElementById('colGrid').innerHTML=deRol.map(function(c,i){
-  var tiene=p.cartas.indexOf(c.id)>-1;
-  return '<div class="cromo '+c.r+(tiene?'':' bloqueada')+'">'
-   +'<div class="c-nombre">'+c.n+'</div>'
-   +'<div class="c-arte"><img src="'+c.img+'" alt="'+c.n+'"></div>'
-   +'<div class="c-pie"><span>FRAGPOINT</span><span class="c-rareza">'+c.r.toUpperCase()+'</span></div>'
-   +'<div class="c-pie"><span>'+(i+1)+' de 9</span><span>Serie '+c.rol+'</span></div>'
-   +'<div class="c-pista">'+(tiene?'Desbloqueada.':c.pista)+'</div></div>';
- }).join('');
+function volverInicio(){irA('home');}
+function copyIP(id,btn){
+ var ip=document.getElementById(id).innerText;
+ navigator.clipboard.writeText('connect '+ip);
+ btn.innerText='¡COPIADO!';
+ setTimeout(function(){btn.innerText='COPIAR IP'},2000);
+ if(typeof fpFlag==='function')fpFlag('copio_ip');
 }
 
-// ===== Login =====
-var fpModoActual='entrar';
-function fpModo(m){
- fpModoActual=m;
- document.getElementById('fpTabEntrar').classList.toggle('activo',m==='entrar');
- document.getElementById('fpTabCrear').classList.toggle('activo',m==='crear');
- document.getElementById('fpNombreWrap').style.display=m==='crear'?'block':'none';
- document.getElementById('fpBtnPrincipal').textContent=m==='crear'?'CREAR CUENTA':'ENTRAR';
- document.getElementById('fpError').textContent='';
+// ===== Carrusel del Home =====
+var slides=document.querySelectorAll('#carrusel .slide');
+var puntosBox=document.getElementById('puntos');
+var slideActual=0;
+slides.forEach(function(s,i){
+ var p=document.createElement('div');
+ p.className='punto'+(i===0?' activo':'');
+ p.onclick=function(){irSlide(i)};
+ puntosBox.appendChild(p);
+});
+function irSlide(n){
+ slides[slideActual].classList.remove('activo');
+ puntosBox.children[slideActual].classList.remove('activo');
+ slideActual=(n+slides.length)%slides.length;
+ slides[slideActual].classList.add('activo');
+ puntosBox.children[slideActual].classList.add('activo');
 }
-function fpError(t){document.getElementById('fpError').textContent=t;}
-function fpEnviar(){
- var u=document.getElementById('fpUsuario').value.trim().toLowerCase();
- var clave=document.getElementById('fpClave').value;
- var nombre=document.getElementById('fpNombre').value.trim();
- if(u.length<3)return fpError('El usuario necesita al menos 3 caracteres.');
- if(clave.length<4)return fpError('La contraseña necesita al menos 4 caracteres.');
- if(fpModoActual==='crear'){
-  if(!nombre)return fpError('Falta tu Nombre, así te verá la IA.');
-  if(fpCuentas[u])return fpError('Ese usuario ya existe. Entra con tu contraseña.');
-  fpCuentas[u]={clave:clave,nombre:nombre,visitas:fpProgresoInv.visitas,cartas:fpProgresoInv.cartas,flags:fpProgresoInv.flags};
-  fpGuardar('fpCuentas',fpCuentas);
- }else{
-  if(!fpCuentas[u])return fpError('Ese usuario no existe. Crea tu cuenta primero.');
-  if(fpCuentas[u].clave!==clave)return fpError('Contraseña incorrecta. FRAGPOINT.EXE lo anotó.');
- }
- fpSesion=u;fpEsInvitado=false;
- localStorage.setItem('fpSesion',u);sessionStorage.removeItem('fpInvitado');
- fpEntrar(true);
-}
-function fpInvitado(){
- fpEsInvitado=true;sessionStorage.setItem('fpInvitado','1');
- fpEntrar(true);
- if(typeof iaDecir==='function')setTimeout(function(){
-  iaDecir('Modo invitado. Puedo verte, pero no recordarte. Con una cuenta guardo tu nombre y tu colección. Tú decides si existes.',2);
- },1200);
-}
-function fpSalir(){
- localStorage.removeItem('fpSesion');sessionStorage.removeItem('fpInvitado');
- location.reload();
-}
-function fpEntrar(saludar){
- document.getElementById('fpLogin').classList.add('oculto');
- var nombre=fpSesion&&fpCuentas[fpSesion]?fpCuentas[fpSesion].nombre:'Invitado';
- if(typeof iaNombreJugador!=='undefined'){
-  iaNombreJugador=nombre;localStorage.setItem('iaNombre',nombre);
- }
- perfilEl.innerHTML='👤 '+nombre+' <button onclick="fpSalir()">SALIR</button>';
- fpPintarColeccion();
- if(saludar&&fpSesion&&typeof iaDecir==='function'){
-  setTimeout(function(){iaDecir('Bienvenido de vuelta, '+nombre+'. Tu expediente y tu colección están como los dejaste.',2);},900);
- }
-}
-// Contar visita una vez por carga
-(function(){
- var p=fpProg();p.visitas=(p.visitas||0)+1;fpProgGuardar();
-})();
-if(fpSesion&&fpCuentas[fpSesion])fpEntrar(false);
-else if(fpEsInvitado)fpEntrar(false);
-else document.getElementById('fpLogin').classList.remove('oculto');
-fpRevisarCartas(true);fpPintarColeccion();
+setInterval(function(){if(slides.length>1)irSlide(slideActual+1)},5000);
 
-// ===== Eventos que desbloquean =====
-var fpIrA=irA;
-irA=function(pagina){fpIrA(pagina);fpFlag('pag_'+pagina);};
-var fpComic=comicPagina;
-comicPagina=function(d){fpComic(d);if(typeof comicActual!=='undefined'&&comicActual>=3)fpFlag('comic_fin');};
-if(typeof abrirHistoria==='function'){
- var fpHist=abrirHistoria;
- abrirHistoria=function(rol){fpHist(rol);fpFlag('hist_'+rol);};
-}
-if(typeof copyIP==='function'){
- var fpCopy=copyIP;
- copyIP=function(id,btn){fpCopy(id,btn);fpFlag('copio_ip');};
-}
-if(typeof abrirVideoRol==='function'){
- var fpVideo=abrirVideoRol;
- abrirVideoRol=function(){fpVideo();if(typeof rolActual!=='undefined')fpFlag('video_'+rolActual);};
-}
+// ===== Tema del dia =====
+var TEMAS=['DOMINGO: EL CAOS','LUNES: MASACRE','MARTES: EL SANADOR','MIÉRCOLES: EL EXPLORADOR','JUEVES: EL ARSENAL','VIERNES: EL ESCUADRÓN','SÁBADO: LA CACERÍA'];
+document.getElementById('temaHoy').innerText='HOY ES '+TEMAS[new Date().getDay()];
 
-// ===== Anti-spam de la IA =====
-if(typeof iaDecir==='function'){
- var fpIaDecir=iaDecir,fpUltimoMsg=0;
- iaDecir=function(msg,prioridad){
-  prioridad=prioridad||1;
-  var modal=document.getElementById('modalHistoria');
-  var enHistorieta=document.getElementById('noticias')&&document.getElementById('noticias').classList.contains('visible');
-  var loginAbierto=!document.getElementById('fpLogin').classList.contains('oculto');
-  if(prioridad<2){
-   if(loginAbierto)return;
-   if(modal&&modal.classList.contains('abierto'))return; // video e historias en silencio
-   if(enHistorieta)return; // leyendo la historieta en silencio
-   if(Date.now()-fpUltimoMsg<90000)return; // maximo 1 mensaje normal cada 90s
-  }
-  fpUltimoMsg=Date.now();
-  fpIaDecir(msg,prioridad);
- };
-}
+// ===== Pagina inicial segun el hash =====
+var inicial=location.hash.replace('#','');
+irA(inicial||'home');
 </script>
-<!-- ===== FIN v11 LOCAL ===== -->
+
+<!-- ===== AQUI VAN LOS SIGUIENTES BLOQUES, uno por uno, antes de </body> ===== -->
+
+</body>
+</html>
