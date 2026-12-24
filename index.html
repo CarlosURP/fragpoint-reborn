@@ -1320,6 +1320,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistor
 function abrirVideoRol(){
  var id=VIDEOS_ROL[rolActual];
  var caja=document.getElementById('histExtra');
+ musicaHistoria.pause();
  if(!id){
   caja.innerHTML='<p class="exp-texto">SIN REGISTRO EN VIDEO. Este sujeto todavía no ha sido grabado.</p>'
    +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
@@ -1331,7 +1332,12 @@ function abrirVideoRol(){
   +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
  fpFlag('video_'+rolActual);
 }
-function cerrarExtra(){document.getElementById('histExtra').innerHTML='';}
+function cerrarExtra(){
+   document.getElementById('histExtra').innerHTML='';
+   var modal=document.getElementById('modalHistoria');
+   if(musicaOn&&modal.classList.contains('abierto'))
+   musicaHistoria.play().catch(function(){});
+}
 
 // ============================================================
 // HISTORIETA: paginacion
