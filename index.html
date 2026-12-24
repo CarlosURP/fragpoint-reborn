@@ -241,6 +241,54 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 .exp-volver:hover{color:#fff;border-color:#f5c518}
 
 /* ============================================================
+   MISIONES, TIENDA Y COMPETENCIA
+   ============================================================ */
+.coin{color:#f5c518;font-weight:700}
+.precio{font-size:32px;color:#f0f6fc;font-weight:800;margin:6px 0}
+.tier{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#64748b;font-weight:700}
+.logo-dia{width:96px!important;height:96px;object-fit:cover;border-radius:14px!important;display:block;margin:0 auto 12px!important}
+.tienda-img{height:190px;object-fit:cover}
+.moneda{display:block;max-width:340px;width:100%;margin:18px auto;border-radius:12px}
+.lunes{border-top:4px solid #ef4444}.lunes h3{color:#f87171}
+.martes{border-top:4px solid #4ade80}.martes h3{color:#86efac}
+.miercoles{border-top:4px solid #38bdf8}.miercoles h3{color:#7dd3fc}
+.jueves{border-top:4px solid #fb923c}.jueves h3{color:#fdba74}
+.viernes{border-top:4px solid #60a5fa}.viernes h3{color:#93c5fd}
+.sabado{border-top:4px solid #c084fc}.sabado h3{color:#d8b4fe}
+.domingo{border-top:4px solid #f472b6}.domingo h3{color:#f9a8d4}
+.card.hoy{outline:2px solid #f5c518;box-shadow:0 0 24px rgba(245,197,24,.35)}
+.card.hoy::before{content:"★ HOY";display:block;text-align:center;color:#f5c518;
+ font-weight:900;letter-spacing:3px;font-size:12px;margin-bottom:10px}
+/* --- Cuadro de Honor --- */
+.honor-section{margin-top:44px;background:linear-gradient(180deg,#171106,#0d1117);
+ border:1px solid #5c4a08;border-radius:14px;padding:34px 26px}
+.honor-head{text-align:center;margin-bottom:26px}
+.honor-kicker{color:#f5c518;letter-spacing:3px;font-size:12px;font-weight:800}
+.honor-title{color:#ffe9a3;font-size:36px;letter-spacing:3px;margin:6px 0}
+.honor-sub{color:#c9b98a;line-height:1.7}
+.honor-featured{display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:center;
+ background:rgba(245,197,24,.05);border:1px solid rgba(245,197,24,.4);border-radius:12px;padding:24px}
+.honor-photo{position:relative}
+.honor-photo img{width:100%;border-radius:10px;display:block}
+.honor-vip{position:absolute;top:14px;left:14px;background:linear-gradient(180deg,#ffe27a,#f5a623);
+ color:#3a2600;font-weight:900;padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.honor-rank{color:#ffcf5c;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700;margin:0}
+.honor-name{font-size:38px;margin:6px 0;color:#fff}
+.honor-name span{color:#ffc93c;font-size:22px}
+.honor-role{color:#bdb6a4;margin:0 0 14px}
+.honor-quote{color:#e8e2d2;font-style:italic;line-height:1.55;border-left:3px solid #ffc93c;padding-left:14px;margin:0 0 18px}
+.honor-tags{display:flex;flex-wrap:wrap;gap:8px}
+.honor-tags span{background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.5);color:#ffe1a0;padding:6px 12px;border-radius:999px;font-size:13px}
+.honor-slots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.honor-slot{text-align:center;padding:22px;border:1px dashed rgba(255,201,60,.4);border-radius:16px;color:#9a937f;background:rgba(255,255,255,.02)}
+.honor-slot h3{color:#cfc7ae;letter-spacing:2px;margin:8px 0 4px}
+@media(max-width:760px){
+ .honor-featured{grid-template-columns:1fr}
+ .honor-title{font-size:28px}
+ .honor-slots{grid-template-columns:1fr}
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
@@ -502,11 +550,154 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 <div id="cromoZoom" onclick="fpCerrarZoom()"></div>
 
 <!-- ============================================================
+     MISIONES
+     ============================================================ -->
+<div class="pagina" id="misiones">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Misiones Temáticas</h2>
+  <p class="modulo">En este módulo hablamos solo de las misiones del día y de cómo se ganan las Fragcoins. Cada día de la semana tiene su temática con <b>4 misiones</b>, visibles en la esquina de tu pantalla sin escribir nada. La primera siempre es matar enemigos, y la cantidad cambia según el día. Cada misión paga <b>1 <span class="coin">FRAGCOIN</span></b> y completar las 4 da <b>1 Fragcoin de bonus</b>: hasta <b>5 Fragcoins al día</b>.</p>
+  <div class="grid">
+   <div class="card lunes" data-dia="1"><img class="logo-dia" src="masacre.png" alt="Lunes de Masacre">
+    <h3>LUNES: MASACRE</h3>
+    <ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li><li>Mata 10 con granada</li><li>Mata 20 headcrabs</li></ul></div>
+   <div class="card martes" data-dia="2"><img class="logo-dia" src="sanador.png" alt="Martes del Sanador">
+    <h3>MARTES: EL SANADOR</h3>
+    <ul><li>Mata enemigos, cantidad baja</li><li>Cura 300 de vida a aliados</li>
+    <li>Recarga 400 de armadura agarrando baterías</li><li>Revive 5 aliados</li></ul>
+    <p>El día del Soporte. La armadura que te regenera un aura no cuenta, solo la que farmeas tú.</p></div>
+   <div class="card miercoles" data-dia="3"><img class="logo-dia" src="explorador.png" alt="Miércoles del Explorador">
+    <h3>MIÉRCOLES: EL EXPLORADOR</h3>
+    <ul><li>Mata enemigos, cantidad normal</li><li>Juega 4 mapas</li><li>Recoge 25 objetos</li>
+    <li>Sobrevive 15 minutos acumulados</li></ul>
+    <p>Un mapa solo cuenta si juegas mínimo 3 minutos y haces 5 kills o asistencias. Nada de cambiar de mapa a cada rato.</p></div>
+   <div class="card jueves" data-dia="4"><img class="logo-dia" src="arsenal.png" alt="Jueves del Arsenal">
+    <h3>JUEVES: EL ARSENAL</h3>
+    <ul><li>Mata enemigos, cantidad normal</li><li>Mata 15 con escopeta</li>
+    <li>Mata 10 con gauss o egon</li><li>Mata 5 a melee</li></ul></div>
+   <div class="card viernes" data-dia="5"><img class="logo-dia" src="escuadron.png" alt="Viernes del Escuadrón">
+    <h3>VIERNES: EL ESCUADRÓN</h3>
+    <ul><li>Mata enemigos, cantidad baja</li><li>Haz 15 asistencias</li>
+    <li>Mata 30 enemigos cerca de un aliado</li><li>Revive 3 aliados</li></ul></div>
+   <div class="card sabado" data-dia="6"><img class="logo-dia" src="caceria.png" alt="Sábado de Cacería">
+    <h3>SÁBADO: LA CACERÍA</h3>
+    <ul><li>Mata enemigos, cantidad alta</li><li>Mata 5 bosses</li>
+    <li>Mata 15 enemigos voladores</li><li>Haz una racha de 15 sin morir</li></ul></div>
+   <div class="card domingo" data-dia="0"><img class="logo-dia" src="caos.png" alt="Domingo del Caos">
+    <h3>DOMINGO: EL CAOS</h3>
+    <ul><li>Mata enemigos, cantidad normal</li><li>Mata 10 con explosivos</li>
+    <li>Haz 8,000 de daño total</li><li>Mata 10 headcrabs o zombies</li></ul></div>
+  </div>
+  <div class="card"><h3>Reglas de las misiones</h3>
+   <p>Las metas son iguales para todos el mismo día y se reinician a medianoche. Tu progreso del día se guarda aunque salgas del servidor. Al entrar se te anuncia la temática del día en pantalla.</p></div>
+  <div class="cmd">
+   <b>!misiones</b> ver tu avance de hoy<br>
+   <b>!coins</b> o <b>!cartera</b> ver tu saldo de Fragcoins
+  </div>
+ </div>
+</div>
+
+<!-- ============================================================
+     TIENDA
+     ============================================================ -->
+<div class="pagina" id="tienda">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Tienda de Fragcoins</h2>
+  <p class="modulo">En este módulo hablamos solo de gastar Fragcoins. Se ganan jugando las misiones diarias, máximo 5 al día. Nada de la tienda te da ventaja en el juego: es estatus, suerte y premios reales. Compras en el servidor y te llega un <b>código único</b> que le mandas a un admin para reclamar. Guarda tu código, sin código no hay premio.</p>
+  <img class="moneda" src="FRAGCOINS.png" alt="Fragcoins, cara y sello">
+  <div class="grid">
+   <div class="card"><img class="tienda-img" src="VIP.png" alt="Status VIP">
+    <p class="tier">Tier Low</p><h3>Status en el Portal + Emblema VIP</h3>
+    <div class="precio">20 FRAGCOINS</div>
+    <p>Tu nombre en el <b>Cuadro de Honor</b> de este portal por una semana, y en el servidor un <b>emblema VIP dorado flotando sobre tu cabeza</b> con tu chat en dorado por 7 días. Que todos sepan quién manda.</p></div>
+   <div class="card"><img class="tienda-img" src="ADMIN.png" alt="Administrador por un mes">
+    <p class="tier">Tier Medio</p><h3>Administrador por 1 mes</h3>
+    <div class="precio">120 FRAGCOINS</div>
+    <p>Privilegios de administrador por un mes: kick, mute y cambio de mapa. Cupos limitados y con reglas: si abusas, se te quita sin devolución.</p></div>
+   <div class="card"><img class="tienda-img" src="SORTEO.png" alt="Código de sorteo">
+    <p class="tier">Tier Alto</p><h3>Código de Sorteo</h3>
+    <div class="precio">30 FRAGCOINS</div>
+    <p>Un ticket para el sorteo del mes. Puedes comprar varios códigos y aumentar tus chances. El premio se anuncia cada mes en la comunidad.</p></div>
+   <div class="card"><img class="tienda-img" src="YAPE.png" alt="Yape 10 soles">
+    <p class="tier">Tier Premium</p><h3>Yape 10 Soles</h3>
+    <div class="precio">180 FRAGCOINS</div>
+    <p>El premio mayor: 10 soles directo a tu Yape. Solo para los que farmean en serio, mes y medio de misiones.</p></div>
+  </div>
+  <div class="cmd">
+   <b>!tienda</b> abrir la tienda en el servidor<br>
+   <b>!coins</b> o <b>!cartera</b> ver tu saldo antes de comprar
+  </div>
+
+  <section class="honor-section">
+   <div class="honor-head">
+    <p class="honor-kicker">🏆 FRAGPOINT · HALL OF FAME</p>
+    <h2 class="honor-title">Cuadro de Honor</h2>
+    <p class="honor-sub">Los que apoyan, reviven y sostienen al equipo quedan grabados aquí. ¿Quieres tu nombre en dorado? Son <b>20 Fragcoins</b>.</p>
+   </div>
+   <article class="honor-featured">
+    <div class="honor-photo">
+     <img src="JAVI.png" alt="JAVIIII4, Soporte VIP de FragPoint">
+     <span class="honor-vip">★ VIP</span>
+    </div>
+    <div class="honor-info">
+     <p class="honor-rank">Jugador Destacado de la Semana</p>
+     <h3 class="honor-name">JAVIIII4 <span>[SHD]</span></h3>
+     <p class="honor-role">🩺 Soporte · Nivel 3 · El que te levanta cuando caes</p>
+     <p class="honor-quote">"Revivió, curó, repartió munición y encima ayudó a cazar los bugs del servidor. VIP ganado a pulso, no comprado."</p>
+     <div class="honor-tags">
+      <span>💉 Revividas</span><span>🛡️ Aura de munición</span><span>🐛 Cazador de bugs</span>
+     </div>
+    </div>
+   </article>
+   <div class="honor-slots">
+    <div class="honor-slot"><div style="font-size:34px">⭐</div><h3>DISPONIBLE</h3><p>Este espacio puede ser tuyo.</p></div>
+    <div class="honor-slot"><div style="font-size:34px">⭐</div><h3>DISPONIBLE</h3><p>Este espacio puede ser tuyo.</p></div>
+   </div>
+  </section>
+ </div>
+</div>
+
+<!-- ============================================================
+     COMPETENCIA
+     ============================================================ -->
+<div class="pagina" id="competencia">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Competencia</h2>
+  <p class="modulo">En este módulo hablamos solo de competir: el top histórico de por vida y los títulos de cada mapa. Son dos cosas distintas y aquí va cada una por separado.</p>
+  <h3 class="subtitulo">1. Top 10 histórico: <span>el de por vida</span></h3>
+  <p class="modulo">Cada monstruo que matas suma 1 kill a tu histórico y cada vez que mueres suma 1 muerte, para siempre. Va por tu cuenta de Steam, así que si cambias de nick no pierdes tu puesto, el nombre se actualiza solo.</p>
+  <div class="grid">
+   <div class="card"><h3>Cómo se ordena</h3>
+    <p>Por <b>kills totales</b>, de mayor a menor. Nada más. El que más ha farmeado desde que existe el servidor va primero.</p></div>
+   <div class="card"><h3>Qué es el ratio</h3>
+    <p>Tus kills divididas entre tus muertes. Ratio <b>3.91</b> significa que matas casi 4 enemigos por cada vez que mueres. Es solo informativo, <b>no ordena el top</b>: puedes tener el mejor ratio del servidor y estar séptimo si tienes menos kills que los de arriba.</p></div>
+   <div class="card"><h3>Tu línea</h3>
+    <p>Debajo del top 10 siempre sale tu línea con tus kills, muertes y ratio, aunque no estés entre los 10 primeros.</p></div>
+  </div>
+  <h3 class="subtitulo">2. MVP y Superviviente: <span>solo de ese mapa</span></h3>
+  <p class="modulo">Estos títulos cuentan <b>solo el mapa actual</b> y se reinician a cero en cada cambio de mapa. Se anuncian en el chat 15 segundos antes de que se acabe el tiempo del mapa.</p>
+  <div class="grid">
+   <div class="card"><h3>🏆 MVP del mapa</h3>
+    <p>El jugador con <b>más kills de monstruos en ese mapa</b>. Ejemplo: "MVP DEL MAPA: JAVIIII4 con 30 kills". Solo cuentan monstruos, no kills a jugadores.</p></div>
+   <div class="card"><h3>🛡️ Superviviente</h3>
+    <p>El jugador con <b>menos muertes en ese mapa</b>. Ejemplo: "Superviviente: EzLife con solo 1 muerte". Si el MVP también es el que menos murió, el título pasa al siguiente, nadie se lleva los dos.</p></div>
+  </div>
+  <h3 class="subtitulo">3. Comandos de <span>competencia</span></h3>
+  <div class="cmd">
+   <b>!top</b> o <b>!stats</b> ver el top 10 histórico con ratio y tu línea<br>
+   <b>!mvp</b> ver <b>tus</b> kills y muertes del mapa actual, para saber cómo vas antes del anuncio<br>
+   <b>!menu</b> menú principal, también trae el top 10
+  </div>
+  <div class="card"><h3>En resumen</h3>
+   <p>El <b>MVP</b> es quién la rompió en este mapa. El <b>top</b> es quién ha farmeado más desde que existe el servidor. Y el <b>ratio</b> es tu eficiencia, para presumir o para esconderte.</p></div>
+ </div>
+</div>
+
+<!-- ============================================================
      PAGINAS PENDIENTES
      ============================================================ -->
-<div class="pagina" id="misiones"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Misiones</h2><p class="modulo">En construcción.</p></div></div>
-<div class="pagina" id="tienda"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Tienda</h2><p class="modulo">En construcción.</p></div></div>
-<div class="pagina" id="competencia"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Competencia</h2><p class="modulo">En construcción.</p></div></div>
 <div class="pagina" id="fundadores"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Fundadores</h2><p class="modulo">En construcción.</p></div></div>
 <div class="pagina" id="staff"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Staff</h2><p class="modulo">En construcción.</p></div></div>
 <div class="pagina" id="comunidad"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Comunidad</h2><p class="modulo">En construcción.</p></div></div>
@@ -784,6 +975,10 @@ function irSlide(n){
 setInterval(function(){if(slides.length>1)irSlide(slideActual+1)},5000);
 var TEMAS=['DOMINGO: EL CAOS','LUNES: MASACRE','MARTES: EL SANADOR','MIÉRCOLES: EL EXPLORADOR','JUEVES: EL ARSENAL','VIERNES: EL ESCUADRÓN','SÁBADO: LA CACERÍA'];
 document.getElementById('temaHoy').innerText='HOY ES '+TEMAS[new Date().getDay()];
+// Resaltar la tarjeta de misiones de hoy
+document.querySelectorAll('[data-dia]').forEach(function(c){
+ if(parseInt(c.dataset.dia)===new Date().getDay())c.classList.add('hoy');
+});
 
 // ============================================================
 // BIOGRAFIAS DE ROL
@@ -797,7 +992,7 @@ var HISTORIAS={
   perfil:'<b>Origen:</b> Resident Evil, unidad especial de Umbrella<br><b>Tipo:</b> copia creada por el servidor a imagen de Hunk<br><b>Función asignada:</b> eliminar objetivos prioritarios<br><b>Estado:</b> sujeto de prueba 02, operativo',
   texto:'El servidor entró a Resident Evil buscando al soldado perfecto y encontró a Hunk: el hombre que entra donde todos mueren, cumple la misión y desaparece sin decir una palabra. No pudo traérselo, así que hizo lo que hace una IA: creó su propia versión. Nació sabiendo matar, con la pistola que todos ignoran convertida en arma de caza. No habla de su origen porque, técnicamente, nunca tuvo uno. Su historia empezó el día que abrió los ojos en Fragpoint.',
   frase:'"No me viste llegar. Nadie me ve llegar."'},
- soporte:{nombre:'EL SOPORTE',titulo:'El Corazón de Fragpoint',img:'SOPORTE.png',
+ soporte:{nombre:'EL SOPORTE',titulo:'El Corazón de Fragpoint',img:'MEDKIT.png',
   perfil:'<b>Origen:</b> los Backrooms, niveles infinitos<br><b>Tipo:</b> científico con traje hazmat, el único no copiado<br><b>Función asignada:</b> mantener vivo al equipo<br><b>Estado:</b> sujeto de prueba 03, operativo',
   texto:'A él no lo copiaron. Era un científico atrapado en los Backrooms, vagando entre oficinas amarillas infinitas con su traje hazmat, buscando una salida que no existe. El servidor lo encontró ahí y lo sacó. ¿Rescate o rapto? Él nunca lo ha aclarado. Solo sabe que en Fragpoint, por primera vez en años, cuando alguien cae... él puede volver por esa persona. Y siempre vuelve.',
   frase:'"Mientras yo esté de pie, nadie se queda atrás."'}
