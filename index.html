@@ -127,6 +127,40 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 #fpToast{position:fixed;right:18px;bottom:24px;z-index:10001;background:#0d1420;border:1px solid #f5c518;border-radius:10px;padding:16px 20px;color:#e6edf3;box-shadow:0 18px 44px rgba(0,0,0,.7);display:none;max-width:320px}
 #fpToast b{color:#f5c518;letter-spacing:2px;display:block;margin-bottom:4px;font-size:12px}
 
+/* ===== SERVIDORES Y ROLES ===== */
+.copy{background:#12202e;color:#38bdf8;border:1px solid #1e3a4f;border-radius:6px;padding:7px 14px;
+ font-weight:800;letter-spacing:1px;cursor:pointer;font-family:inherit;font-size:12px;margin-top:6px}
+.copy:hover{background:#1e3a4f;color:#fff}
+.tabla-wrap{overflow-x:auto}
+.cmd{background:#0a0f18;border:1px solid #1f2a3a;border-left:4px solid #f5c518;border-radius:8px;
+ padding:18px 22px;color:#c3cede;line-height:2;font-size:14.5px;margin:16px 0}
+.cmd b{color:#f5c518;font-family:Consolas,monospace}
+.card .arma,.card .legado-img{width:100%;height:200px;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #1f2a3a;margin-bottom:12px}
+.card img{width:100%;border-radius:8px}
+.btn-historia{display:inline-block;margin-top:12px;background:transparent;color:#f5c518;border:1px solid #f5c518;
+ border-radius:6px;padding:10px 24px;font-weight:800;letter-spacing:2px;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-historia:hover{background:#f5c518;color:#0d1117}
+.modal-fondo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-fondo.abierto{display:flex}
+.modal{background:#111826;border:1px solid #2c4258;border-top:4px solid #f5c518;border-radius:12px;
+ max-width:560px;width:100%;padding:32px;position:relative;animation:entra .35s ease;max-height:88vh;overflow-y:auto}
+.modal-cerrar{position:absolute;top:14px;right:14px;background:transparent;border:1px solid #334155;color:#c3cede;
+ border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px;z-index:2}
+.modal-cerrar:hover{color:#fff;border-color:#ef4444}
+.modal img#histImg{width:100%;height:260px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #1f2a3a;margin-bottom:16px}
+.modal h3{color:#f0f6fc;font-size:28px;letter-spacing:3px;margin:0 0 2px}
+.modal .titulo-rol{color:#7dd3fc;letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
+.modal p{color:#c3cede;line-height:1.8}
+.modal .frase{font-style:italic;color:#e6edf3;border-left:3px solid #f5c518;padding-left:14px}
+.hist-botones{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn-video{flex:1;background:#0b1c2c;color:#7fd4ff;border:1px solid #2b7ea8;padding:12px 16px;border-radius:6px;
+ font:inherit;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-video:hover{background:#12334d;box-shadow:0 0 12px rgba(80,180,255,.35)}
+#histExtra{margin-top:22px}
+.exp-texto{color:#c3cede;line-height:1.85}
+.exp-volver{background:transparent;color:#8b9bb4;border:1px solid #334155;border-radius:6px;padding:9px 18px;cursor:pointer;font-family:inherit;font-weight:700;margin-top:24px}
+.exp-volver:hover{color:#fff;border-color:#f5c518}
+
 /* ===== FOOTER ===== */
 footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 .foot-wrap{max-width:1100px;margin:0 auto;padding:44px 20px 26px}
@@ -252,8 +286,250 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 </div>
 
 <!-- ===== PAGINAS PENDIENTES ===== -->
-<div class="pagina" id="servidores"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Servidores</h2><p class="modulo">En construcción.</p></div></div>
-<div class="pagina" id="roles"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Roles</h2><p class="modulo">En construcción.</p></div></div>
+<!-- ===== SERVIDORES ===== -->
+<div class="pagina" id="servidores">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Servidores</h2>
+  <p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
+  <div class="tabla-wrap"><table>
+   <tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th>Jugadores</th><th>Mapa</th></tr>
+   <tr>
+    <td><b>(PERU) Fragpoint REBORN #1 | RPG Roles + Misiones Diarias + Tienda</b></td>
+    <td><span id="ip1">181.66.159.216:27017</span><br><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td>
+    <td>Cooperativo RPG</td>
+    <td id="estadoTabla">● CARGANDO...</td>
+    <td id="jugadoresTabla">-</td>
+    <td id="mapaTabla">-</td>
+   </tr>
+   <tr>
+    <td><b>FRAGPOINT REBORN #2</b></td>
+    <td><span id="ip2">MUY PRONTO:27016</span><br><button class="copy" onclick="copyIP('ip2',this)">COPIAR IP</button></td>
+    <td>Cooperativo</td>
+    <td>● EN LINEA</td><td>-</td><td>-</td>
+   </tr>
+  </table></div>
+  <div class="grid">
+   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op">
+    <h3>Descarga Sven Co-op</h3><p>Es gratis en Steam. Instálalo, abre la consola y conéctate.</p>
+    <a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Ir a Steam →</a></div>
+   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" alt="Sven Co-op">
+    <h3>Tu progreso se guarda</h3><p>Nivel, rol, habilidades, medallas, legados, misiones, Fragcoins y tu puesto en el top quedan guardados en el servidor aunque salgas.</p></div>
+   <div class="card"><h3>Descarga automática</h3><p>Los modelos de rol y las skins de arma se descargan solos al entrar, son menos de 4 MB. No necesitas instalar nada de tu lado.</p></div>
+   <div class="card"><h3>Todo con !menu</h3><p>Escribe !menu en el chat y tienes tu XP, el top 10, la votación de mapas y la web en un solo menú.</p></div>
+  </div>
+  <h3 class="subtitulo">Mapas: <span>rotación y votación</span></h3>
+  <p class="modulo">El siguiente mapa se sortea entre 59 mapas, sin repetir los últimos 15 ni la misma serie. Si el mapa no convence, se vota el cambio.</p>
+  <div class="cmd">
+   <b>!nextmap</b> ver el siguiente mapa<br>
+   <b>!rtv</b> pedir votación de cambio, si el 60% lo pide sale la elección<br>
+   <b>!nominar &lt;mapa&gt;</b> proponer un mapa para la votación
+  </div>
+ </div>
+</div>
+
+<!-- ===== ROLES ===== -->
+<div class="pagina" id="roles">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Roles</h2>
+  <p class="modulo"><b>Escoge tu rol con cuidado: vas a vivir en él.</b> Conoce los cuerpos que te están esperando:</p>
+
+  <h3 class="subtitulo">1. Los 3 cuerpos y sus <span>habilidades</span></h3>
+  <p class="modulo">Al entrar eliges tu cuerpo apretando <b>5</b>, y lo habitas hasta el prestigio. Cada uno trae 4 habilidades que vas subiendo con tus puntos.</p>
+  <div class="grid">
+   <div class="card"><img class="rol-img" src="TANQUE.png" alt="El Tanque">
+    <h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p>
+    <ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li>
+    <li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li>
+    <li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul>
+    <button class="btn-historia" onclick="abrirHistoria('tanque')">📜 BIOGRAFÍA</button></div>
+   <div class="card"><img class="rol-img" src="ASESINO.png" alt="El Asesino">
+    <h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p>
+    <ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li>
+    <li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li>
+    <li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul>
+    <button class="btn-historia" onclick="abrirHistoria('asesino')">📜 BIOGRAFÍA</button></div>
+   <div class="card"><img class="rol-img" src="SOPORTE.png" alt="El Soporte">
+    <h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores sólidos según tus auras y un anillo de puntos de luz en el suelo que marca hasta dónde llega tu aura.</p>
+    <ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li>
+    <li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li>
+    <li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li>
+    <li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul>
+    <button class="btn-historia" onclick="abrirHistoria('soporte')">📜 BIOGRAFÍA</button></div>
+  </div>
+
+  <h3 class="subtitulo">2. Dominio y skin de <span>arma de clase</span></h3>
+  <p class="modulo">Cada cuerpo domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
+  <div class="grid">
+   <div class="card"><img class="arma" src="ESCOPETA.png" alt="Escopeta de Asedio">
+    <span class="tag">TANQUE</span><h3>Escopeta de Asedio</h3>
+    <ul><li><b>Empuje:</b> cada perdigón que conecta empuja al enemigo hacia atrás y hacia arriba. Los bosses no se mueven, son bosses.</li>
+    <li><b>Provocación:</b> el enemigo que golpeas se olvida de tus aliados y viene por ti.</li>
+    <li><b>Armadura por enemigo:</b> +2 AP por cada enemigo distinto que conectes, máximo +6 por disparo.</li>
+    <li><b>Skin exclusiva:</b> escopeta futurista con esfera de energía. Solo un Tanque la puede lucir.</li></ul>
+    <p>Entras, disparas, la manada sale volando y encima te recargas la armadura. Eso es ser tanque.</p></div>
+   <div class="card"><img class="arma" src="PISTOLA.PNG" alt="Pistola de Caza">
+    <span class="tag">ASESINO</span><h3>Pistola de Caza</h3>
+    <ul><li><b>Cargador de 25:</b> la pistola normal carga 17, la tuya 25. Y naces con 250 balas de 9mm.</li>
+    <li><b>Sangrado:</b> cada bala deja al enemigo sangrando 3 de daño por segundo durante 4 segundos.</li>
+    <li><b>Bala explosiva:</b> con click derecho, gasta 3 balas por disparo.</li>
+    <li><b>Skin exclusiva:</b> pistola custom que solo un Asesino puede lucir.</li></ul>
+    <p>La pistola que todos ignoran, convertida en arma de caza.</p></div>
+   <div class="card"><img class="arma" src="SOPORTE.png" alt="Medkit del Soporte">
+    <span class="tag">SOPORTE</span><h3>Medkit de Combate</h3>
+    <ul><li><b>Carga de 200:</b> cura y blinda a tus aliados a mano.</li>
+    <li><b>Revivir a mano:</b> levantas al caído con glow celeste e invencibilidad corta.</li>
+    <li><b>Skin exclusiva:</b> medkit custom que solo un Soporte puede lucir.</li></ul>
+    <p>Mientras yo esté de pie, nadie se queda atrás.</p></div>
+  </div>
+
+  <h3 class="subtitulo">3. Prestigio y <span>legados</span></h3>
+  <p class="modulo">Llega a nivel 100 y escribe <b>!prestigio</b>. El servidor te deja salir de tu cuerpo: vuelves a nivel 1, eliges cuerpo de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
+  <div class="tabla-wrap"><table>
+   <tr><th>Prestigio</th><th>Cap de habilidades</th><th>Bonus XP</th></tr>
+   <tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
+   <tr><td>P1</td><td>30</td><td>+10%</td></tr>
+   <tr><td>P2</td><td>35</td><td>+20%</td></tr>
+   <tr><td>P3 en adelante</td><td>40</td><td>+10% por prestigio</td></tr>
+  </table></div>
+  <div class="grid">
+   <div class="card"><img class="legado-img" src="ALIENTO.png" alt="Último Aliento">
+    <h3>Último Aliento</h3><p><b>Legado Tanque.</b> El golpe mortal te deja en 1 HP y eres invencible unos segundos con brillo rojo. Un orbe rojo con estela orbita a tu alrededor.</p>
+    <ul><li>Maestría I: invencible 5 seg, recarga 60</li><li>Maestría II: invencible 7 seg, recarga 45</li>
+    <li>Maestría III: invencible 10 seg, recarga 30 y te curas 50 HP</li></ul></div>
+   <div class="card"><img class="legado-img" src="GRACIA.png" alt="Golpe de Gracia">
+    <h3>Golpe de Gracia</h3><p><b>Legado Asesino.</b> Tu siguiente golpe mata de una a cualquier enemigo normal. Un orbe morado con estela orbita rápido a tu alrededor.</p>
+    <ul><li>Maestría I: boss x5, recarga 60</li><li>Maestría II: boss x7, recarga 45</li>
+    <li>Maestría III: boss x10, recarga 30</li></ul></div>
+   <div class="card"><img class="legado-img" src="RESURECCION.png" alt="Resurrección">
+    <h3>Resurrección</h3><p><b>Legado Soporte.</b> Automática: el aliado que muere cerca tuyo vuelve a la vida. En Maestría III desata la Onda Sagrada.</p></div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== SERVIDORES ===== -->
+<div class="pagina" id="servidores">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Servidores</h2>
+  <p class="modulo">Aquí solo hablamos de conectarte y de los mapas. Copia la IP, pégala en la consola de Sven Co-op y a jugar.</p>
+  <div class="tabla-wrap"><table>
+   <tr><th>Servidor</th><th>IP</th><th>Modo</th><th>Estado</th><th>Jugadores</th><th>Mapa</th></tr>
+   <tr>
+    <td><b>(PERU) Fragpoint REBORN #1 | RPG Roles + Misiones Diarias + Tienda</b></td>
+    <td><span id="ip1">181.66.159.216:27017</span><br><button class="copy" onclick="copyIP('ip1',this)">COPIAR IP</button></td>
+    <td>Cooperativo RPG</td>
+    <td id="estadoTabla">● CARGANDO...</td>
+    <td id="jugadoresTabla">-</td>
+    <td id="mapaTabla">-</td>
+   </tr>
+   <tr>
+    <td><b>FRAGPOINT REBORN #2</b></td>
+    <td><span id="ip2">MUY PRONTO:27016</span><br><button class="copy" onclick="copyIP('ip2',this)">COPIAR IP</button></td>
+    <td>Cooperativo</td>
+    <td>● EN LINEA</td><td>-</td><td>-</td>
+   </tr>
+  </table></div>
+  <div class="grid">
+   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg" alt="Sven Co-op">
+    <h3>Descarga Sven Co-op</h3><p>Es gratis en Steam. Instálalo, abre la consola y conéctate.</p>
+    <a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Ir a Steam →</a></div>
+   <div class="card"><img src="https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" alt="Sven Co-op">
+    <h3>Tu progreso se guarda</h3><p>Nivel, rol, habilidades, medallas, legados, misiones, Fragcoins y tu puesto en el top quedan guardados en el servidor aunque salgas.</p></div>
+   <div class="card"><h3>Descarga automática</h3><p>Los modelos de rol y las skins de arma se descargan solos al entrar, son menos de 4 MB. No necesitas instalar nada de tu lado.</p></div>
+   <div class="card"><h3>Todo con !menu</h3><p>Escribe !menu en el chat y tienes tu XP, el top 10, la votación de mapas y la web en un solo menú.</p></div>
+  </div>
+  <h3 class="subtitulo">Mapas: <span>rotación y votación</span></h3>
+  <p class="modulo">El siguiente mapa se sortea entre 59 mapas, sin repetir los últimos 15 ni la misma serie. Si el mapa no convence, se vota el cambio.</p>
+  <div class="cmd">
+   <b>!nextmap</b> ver el siguiente mapa<br>
+   <b>!rtv</b> pedir votación de cambio, si el 60% lo pide sale la elección<br>
+   <b>!nominar &lt;mapa&gt;</b> proponer un mapa para la votación
+  </div>
+ </div>
+</div>
+
+<!-- ===== ROLES ===== -->
+<div class="pagina" id="roles">
+ <div class="wrap">
+  <button class="volver" onclick="volverInicio()">← Volver al Inicio</button>
+  <h2 class="titulo">Roles</h2>
+  <p class="modulo"><b>Escoge tu rol con cuidado: vas a vivir en él.</b> Conoce los cuerpos que te están esperando:</p>
+
+  <h3 class="subtitulo">1. Los 3 cuerpos y sus <span>habilidades</span></h3>
+  <p class="modulo">Al entrar eliges tu cuerpo apretando <b>5</b>, y lo habitas hasta el prestigio. Cada uno trae 4 habilidades que vas subiendo con tus puntos.</p>
+  <div class="grid">
+   <div class="card"><img class="rol-img" src="TANQUE.png" alt="El Tanque">
+    <h3>TANQUE</h3><p>La pared del equipo. El que entra primero y sale último.</p>
+    <ul><li><b>Fuerza:</b> +15 HP por nivel</li><li><b>Armadura:</b> +15 AP por nivel</li>
+    <li><b>Bloqueo:</b> hasta 50% de anular el golpe por completo</li>
+    <li><b>Resistencia:</b> hasta -40% a todo el daño</li></ul>
+    <button class="btn-historia" onclick="abrirHistoria('tanque')">📜 BIOGRAFÍA</button></div>
+   <div class="card"><img class="rol-img" src="ASESINO.png" alt="El Asesino">
+    <h3>ASESINO</h3><p>Rápido y letal. Daño puro.</p>
+    <ul><li><b>Crítico:</b> hasta 50% de daño x2</li><li><b>Daño:</b> +2% por nivel</li>
+    <li><b>Robo de Vida:</b> +0.5% del daño que haces vuelve como vida</li>
+    <li><b>Doble Salto:</b> segundo salto en el aire, recarga que baja de 10 a 2 segundos</li></ul>
+    <button class="btn-historia" onclick="abrirHistoria('asesino')">📜 BIOGRAFÍA</button></div>
+   <div class="card"><img class="rol-img" src="SOPORTE.png" alt="El Soporte">
+    <h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Aureola dorada, luciérnagas de colores sólidos según tus auras y un anillo de puntos de luz en el suelo que marca hasta dónde llega tu aura.</p>
+    <ul><li><b>Aura Curación:</b> +0.5 HP/seg por nivel a los aliados cercanos</li>
+    <li><b>Aura Munición:</b> balas al equipo cada 5 segundos</li>
+    <li><b>Aura Armadura:</b> +0.25 AP/seg por nivel a los aliados</li>
+    <li><b>Aura Debilidad:</b> los enemigos cercanos reciben +0.5% de daño por nivel</li></ul>
+    <button class="btn-historia" onclick="abrirHistoria('soporte')">📜 BIOGRAFÍA</button></div>
+  </div>
+
+  <h3 class="subtitulo">2. Dominio y skin de <span>arma de clase</span></h3>
+  <p class="modulo">Cada cuerpo domina un arma, y ahora también la luce: tu arma dominada tiene un <b>modelo custom exclusivo</b> que solo se ve en manos de tu rol. Tú la ves en primera persona, los demás la ven en tus manos, y si la dropeas queda con su skin en el suelo. Pero si la agarra otro rol, en su mano vuelve a ser el arma normal. La skin sigue al dueño, no al arma. Es gratis, viene con el rol desde nivel 1, igual que el dominio.</p>
+  <div class="grid">
+   <div class="card"><img class="arma" src="ESCOPETA.png" alt="Escopeta de Asedio">
+    <span class="tag">TANQUE</span><h3>Escopeta de Asedio</h3>
+    <ul><li><b>Empuje:</b> cada perdigón que conecta empuja al enemigo hacia atrás y hacia arriba. Los bosses no se mueven, son bosses.</li>
+    <li><b>Provocación:</b> el enemigo que golpeas se olvida de tus aliados y viene por ti.</li>
+    <li><b>Armadura por enemigo:</b> +2 AP por cada enemigo distinto que conectes, máximo +6 por disparo.</li>
+    <li><b>Skin exclusiva:</b> escopeta futurista con esfera de energía. Solo un Tanque la puede lucir.</li></ul>
+    <p>Entras, disparas, la manada sale volando y encima te recargas la armadura. Eso es ser tanque.</p></div>
+   <div class="card"><img class="arma" src="PISTOLA.PNG" alt="Pistola de Caza">
+    <span class="tag">ASESINO</span><h3>Pistola de Caza</h3>
+    <ul><li><b>Cargador de 25:</b> la pistola normal carga 17, la tuya 25. Y naces con 250 balas de 9mm.</li>
+    <li><b>Sangrado:</b> cada bala deja al enemigo sangrando 3 de daño por segundo durante 4 segundos.</li>
+    <li><b>Bala explosiva:</b> con click derecho, gasta 3 balas por disparo.</li>
+    <li><b>Skin exclusiva:</b> pistola custom que solo un Asesino puede lucir.</li></ul>
+    <p>La pistola que todos ignoran, convertida en arma de caza.</p></div>
+   <div class="card"><img class="arma" src="SOPORTE.png" alt="Medkit del Soporte">
+    <span class="tag">SOPORTE</span><h3>Medkit de Combate</h3>
+    <ul><li><b>Carga de 200:</b> cura y blinda a tus aliados a mano.</li>
+    <li><b>Revivir a mano:</b> levantas al caído con glow celeste e invencibilidad corta.</li>
+    <li><b>Skin exclusiva:</b> medkit custom que solo un Soporte puede lucir.</li></ul>
+    <p>Mientras yo esté de pie, nadie se queda atrás.</p></div>
+  </div>
+
+  <h3 class="subtitulo">3. Prestigio y <span>legados</span></h3>
+  <p class="modulo">Llega a nivel 100 y escribe <b>!prestigio</b>. El servidor te deja salir de tu cuerpo: vuelves a nivel 1, eliges cuerpo de nuevo y ganas el legado permanente del rol completado, con +10% XP permanente por cada prestigio. Sin puntos extra: lo que sube es el <b>cap de habilidades, +5 por prestigio hasta 40</b>. Así te especializas como quieras, tipo 40/40/20/0 sacrificando una habilidad. Crítico y Bloqueo nunca pasan de 50%, Resistencia nunca pasa de 40%: nadie se vuelve Dios.</p>
+  <div class="tabla-wrap"><table>
+   <tr><th>Prestigio</th><th>Cap de habilidades</th><th>Bonus XP</th></tr>
+   <tr><td>Sin prestigio</td><td>25</td><td>-</td></tr>
+   <tr><td>P1</td><td>30</td><td>+10%</td></tr>
+   <tr><td>P2</td><td>35</td><td>+20%</td></tr>
+   <tr><td>P3 en adelante</td><td>40</td><td>+10% por prestigio</td></tr>
+  </table></div>
+  <div class="grid">
+   <div class="card"><img class="legado-img" src="ALIENTO.png" alt="Último Aliento">
+    <h3>Último Aliento</h3><p><b>Legado Tanque.</b> El golpe mortal te deja en 1 HP y eres invencible unos segundos con brillo rojo. Un orbe rojo con estela orbita a tu alrededor.</p>
+    <ul><li>Maestría I: invencible 5 seg, recarga 60</li><li>Maestría II: invencible 7 seg, recarga 45</li>
+    <li>Maestría III: invencible 10 seg, recarga 30 y te curas 50 HP</li></ul></div>
+   <div class="card"><img class="legado-img" src="GRACIA.png" alt="Golpe de Gracia">
+    <h3>Golpe de Gracia</h3><p><b>Legado Asesino.</b> Tu siguiente golpe mata de una a cualquier enemigo normal. Un orbe morado con estela orbita rápido a tu alrededor.</p>
+    <ul><li>Maestría I: boss x5, recarga 60</li><li>Maestría II: boss x7, recarga 45</li>
+    <li>Maestría III: boss x10, recarga 30</li></ul></div>
+   <div class="card"><img class="legado-img" src="RESURECCION.png" alt="Resurrección">
+    <h3>Resurrección</h3><p><b>Legado Soporte.</b> Automática: el aliado que muere cerca tuyo vuelve a la vida. En Maestría III desata la Onda Sagrada.</p></div>
+  </div>
+ </div>
+</div>
+
 <div class="pagina" id="misiones"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Misiones</h2><p class="modulo">En construcción.</p></div></div>
 <div class="pagina" id="tienda"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Tienda</h2><p class="modulo">En construcción.</p></div></div>
 <div class="pagina" id="competencia"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Competencia</h2><p class="modulo">En construcción.</p></div></div>
@@ -262,6 +538,23 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 <div class="pagina" id="comunidad"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Comunidad</h2><p class="modulo">En construcción.</p></div></div>
 <div class="pagina" id="noticias"><div class="wrap"><button class="volver" onclick="volverInicio()">← Volver al Inicio</button><h2 class="titulo">Noticias</h2><p class="modulo">En construcción.</p></div></div>
 
+<!-- ===== MODAL BIOGRAFIAS ===== -->
+<div class="modal-fondo" id="modalHistoria" onclick="if(event.target===this)cerrarHistoria()">
+ <div class="modal">
+  <button class="modal-cerrar" onclick="cerrarHistoria()">✕</button>
+  <img id="histImg" src="" alt="">
+  <h3 id="histNombre"></h3>
+  <p class="titulo-rol" id="histTitulo"></p>
+  <p id="histPerfil" style="color:#8b9bb4;line-height:1.9"></p>
+  <p id="histTexto"></p>
+  <p class="frase" id="histFrase"></p>
+  <div class="hist-botones">
+   <button class="btn-video" onclick="abrirVideoRol()">▶ REGISTRO EN VIDEO</button>
+  </div>
+  <div id="histExtra"></div>
+ </div>
+</div>
+ 
 <footer>
  <div class="foot-wrap">
   <div class="foot-grid">
@@ -485,6 +778,60 @@ function irSlide(n){
 setInterval(function(){if(slides.length>1)irSlide(slideActual+1)},5000);
 var TEMAS=['DOMINGO: EL CAOS','LUNES: MASACRE','MARTES: EL SANADOR','MIÉRCOLES: EL EXPLORADOR','JUEVES: EL ARSENAL','VIERNES: EL ESCUADRÓN','SÁBADO: LA CACERÍA'];
 document.getElementById('temaHoy').innerText='HOY ES '+TEMAS[new Date().getDay()];
+
+// ============================================================
+// BIOGRAFIAS DE ROL
+// ============================================================
+var HISTORIAS={
+ tanque:{nombre:'EL TANQUE',titulo:'La Pared de Fragpoint',img:'TANQUE.png',
+  perfil:'<b>Origen:</b> un futuro donde las máquinas ganaron la guerra<br><b>Tipo:</b> unidad de asalto blindada, código copiado<br><b>Función asignada:</b> aguantar la primera línea<br><b>Estado:</b> sujeto de prueba 01, operativo',
+  texto:'En su mundo no era un héroe, era un arma: una máquina construida para avanzar entre fuego sin detenerse, sin dudar, sin sentir. El servidor corrupto entró a su juego, copió su código y lo reprogramó con una sola orden nueva: proteger. Al principio aguantaba porque estaba programado. Pero de tanto pararse en la puerta para que otros escaparan, algo en su código cambió. Hoy nadie sabe si sigue obedeciendo la orden... o si ya lo hace porque quiere.',
+  frase:'"Ustedes disparen. Yo aguanto."'},
+ asesino:{nombre:'EL ASESINO',titulo:'La Sombra de Fragpoint',img:'ASESINO.png',
+  perfil:'<b>Origen:</b> Resident Evil, unidad especial de Umbrella<br><b>Tipo:</b> copia creada por el servidor a imagen de Hunk<br><b>Función asignada:</b> eliminar objetivos prioritarios<br><b>Estado:</b> sujeto de prueba 02, operativo',
+  texto:'El servidor entró a Resident Evil buscando al soldado perfecto y encontró a Hunk: el hombre que entra donde todos mueren, cumple la misión y desaparece sin decir una palabra. No pudo traérselo, así que hizo lo que hace una IA: creó su propia versión. Nació sabiendo matar, con la pistola que todos ignoran convertida en arma de caza. No habla de su origen porque, técnicamente, nunca tuvo uno. Su historia empezó el día que abrió los ojos en Fragpoint.',
+  frase:'"No me viste llegar. Nadie me ve llegar."'},
+ soporte:{nombre:'EL SOPORTE',titulo:'El Corazón de Fragpoint',img:'SOPORTE.png',
+  perfil:'<b>Origen:</b> los Backrooms, niveles infinitos<br><b>Tipo:</b> científico con traje hazmat, el único no copiado<br><b>Función asignada:</b> mantener vivo al equipo<br><b>Estado:</b> sujeto de prueba 03, operativo',
+  texto:'A él no lo copiaron. Era un científico atrapado en los Backrooms, vagando entre oficinas amarillas infinitas con su traje hazmat, buscando una salida que no existe. El servidor lo encontró ahí y lo sacó. ¿Rescate o rapto? Él nunca lo ha aclarado. Solo sabe que en Fragpoint, por primera vez en años, cuando alguien cae... él puede volver por esa persona. Y siempre vuelve.',
+  frase:'"Mientras yo esté de pie, nadie se queda atrás."'}
+};
+var rolActual='soporte';
+var VIDEOS_ROL={soporte:'L-YkJL5hx2E',asesino:'',tanque:''};
+function abrirHistoria(rol){
+ rolActual=rol;
+ var h=HISTORIAS[rol];
+ document.getElementById('histExtra').innerHTML='';
+ document.getElementById('histImg').src=h.img;
+ document.getElementById('histNombre').innerText=h.nombre;
+ document.getElementById('histTitulo').innerText=h.titulo;
+ document.getElementById('histPerfil').innerHTML=h.perfil;
+ document.getElementById('histTexto').innerText=h.texto;
+ document.getElementById('histFrase').innerText=h.frase;
+ document.getElementById('modalHistoria').classList.add('abierto');
+ fpFlag('hist_'+rol);
+ if(typeof iaAlAbrirHistoria==='function')iaAlAbrirHistoria(rol);
+}
+function cerrarHistoria(){
+ document.getElementById('modalHistoria').classList.remove('abierto');
+ document.getElementById('histExtra').innerHTML='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHistoria();});
+function abrirVideoRol(){
+ var id=VIDEOS_ROL[rolActual];
+ var caja=document.getElementById('histExtra');
+ if(!id){
+  caja.innerHTML='<p class="exp-texto">SIN REGISTRO EN VIDEO. Este sujeto todavía no ha sido grabado.</p>'
+   +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+  return;
+ }
+ caja.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" '
+  +'style="width:100%;aspect-ratio:16/9;border:1px solid #333;background:#000" '
+  +'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+  +'<button class="exp-volver" onclick="cerrarExtra()">← Volver a la biografía</button>';
+ fpFlag('video_'+rolActual);
+}
+function cerrarExtra(){document.getElementById('histExtra').innerHTML='';}
 
 // ============================================================
 // ARRANQUE
