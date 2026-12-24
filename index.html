@@ -492,6 +492,9 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
 <!-- ============================================================
      HOME
      ============================================================ -->
+<!-- ============================================================
+     HOME
+     ============================================================ -->
 <div class="pagina" id="home">
  <header class="hero">
   <div class="carrusel" id="carrusel">
@@ -504,6 +507,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
   <h1>FRAGPOINT <span>REBORN</span></h1>
   <p class="lema">El servidor cooperativo que marcó a una generación, renacido desde cero.
   Roles estilo RPG, legados, misiones temáticas y Fragcoins. Elige tu rol, farmea tu legado.</p>
+  <p class="modulo" id="temaHoy" style="text-align:center;color:#f5c518;font-weight:800;letter-spacing:2px"></p>
   <div class="estado-wrap"><div class="estado-caja offline" id="estadoServidor">Consultando estado del servidor...</div></div>
   <button class="btn" onclick="irA('servidores')">ENTRAR AL SERVIDOR</button>
   <button class="btn btn-sec" onclick="irA('roles')">ELIGE TU ROL</button>
@@ -523,7 +527,53 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
     <h3>SOPORTE</h3><p>El que mantiene vivo al equipo. Nadie se queda atrás.</p>
     <button class="btn btn-sec" onclick="irA('roles')">VER ROL</button></div>
   </div>
-  <p class="modulo" id="temaHoy" style="text-align:center;color:#f5c518;font-weight:800;letter-spacing:2px"></p>
+
+  <div class="grid" style="margin-top:26px">
+   <div class="card stat"><div class="num">2016</div>Año de fundación</div>
+   <div class="card stat"><div class="num">+100</div>Mapas</div>
+   <div class="card stat"><div class="num">100</div>Niveles por prestigio</div>
+   <div class="card stat"><div class="num">3</div>Roles jugables</div>
+  </div>
+
+  <h3 class="subtitulo">Todo lo que trae <span>la casa</span></h3>
+  <div class="grid">
+   <div class="card"><img src="COMUNIDAD.png" alt="La familia Fragpoint">
+    <h3>Roles, legados y dominio</h3>
+    <p>Tanque, Asesino o Soporte, cada uno con 4 habilidades, su arma dominada con skin exclusiva que solo ese rol puede lucir, su locutor que se burla cuando mueres y un legado permanente al prestigiar.</p>
+    <a onclick="irA('roles')" style="cursor:pointer">Ver roles →</a></div>
+   <div class="card"><img src="masacre.png" alt="Misiones temáticas">
+    <h3>Misiones temáticas</h3>
+    <p>Cada día su temática: Lunes de Masacre, Martes del Sanador, Sábado de Cacería. 4 misiones, 5 FRAGCOINS al día.</p>
+    <a onclick="irA('misiones')" style="cursor:pointer">Ver temáticas →</a></div>
+   <div class="card"><img src="FRAGCOINS.png" alt="Fragcoins">
+    <h3>Tienda de Fragcoins</h3>
+    <p>Cuadro de honor en este portal, emblema VIP en el servidor, administrador por un mes, códigos de sorteo y hasta Yape de 10 soles.</p>
+    <a onclick="irA('tienda')" style="cursor:pointer">Ver tienda →</a></div>
+   <div class="card">
+    <h3>Competencia</h3>
+    <p>Top 10 histórico con ratio K/D, MVP y Superviviente de cada mapa. Aquí se explica cómo se gana cada título.</p>
+    <a onclick="irA('competencia')" style="cursor:pointer">Ver competencia →</a></div>
+   <div class="card">
+    <h3>Rotación inteligente + RTV</h3>
+    <p>El siguiente mapa se sortea entre 59, sin repetir los últimos 15. ¿No te gusta? Escribe !rtv, nomina y vota.</p>
+    <a onclick="irA('servidores')" style="cursor:pointer">Ver servidores →</a></div>
+   <div class="card"><img src="DEADCOOL.png" alt="Deadcool, fundador">
+    <h3>Los fundadores</h3>
+    <p>Deadcool y Bigote, los que levantaron esta casa en 2016.</p>
+    <a onclick="irA('fundadores')" style="cursor:pointer">Conócelos →</a></div>
+   <div class="card"><img src="cap1_p1.png" alt="La historieta">
+    <h3>La historieta</h3>
+    <p>El servidor que no quiso morir: cómo tres cuerpos vacíos esperaron mil días a que alguien entrara a habitarlos.</p>
+    <a onclick="irA('noticias')" style="cursor:pointer">Leer la historia →</a></div>
+   <div class="card"><img src="TANQUE.png" alt="Colección de estampitas">
+    <h3>Colección</h3>
+    <p>27 estampitas por desbloquear, con láminas plateadas y doradas. Tu álbum se guarda con tu cuenta.</p>
+    <a onclick="irA('coleccion')" style="cursor:pointer">Ver mi álbum →</a></div>
+   <div class="card">
+    <h3>Comunidad</h3>
+    <p>Facebook, Discord, reglas de la casa y preguntas frecuentes. La familia completa está aquí.</p>
+    <a onclick="irA('comunidad')" style="cursor:pointer">Entrar a la comunidad →</a></div>
+  </div>
  </div>
 </div>
 
