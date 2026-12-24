@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FRAGPOINT REBORN - Portal Oficial</title>
+<meta name="description" content="El servidor cooperativo que marcó a una generación, renacido desde cero. Roles estilo RPG, legados, misiones temáticas y Fragcoins.">
+<meta property="og:title" content="FRAGPOINT REBORN">
+<meta property="og:description" content="Elige tu rol, farmea tu legado. Tanque, Asesino o Soporte: tres cuerpos vacíos, uno es para ti.">
+<meta property="og:image" content="PORTADA.png">
+<meta property="og:type" content="website">
 <style>
 /* ============================================================
    BASE
@@ -269,6 +274,9 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 .card.hoy{outline:2px solid #f5c518;box-shadow:0 0 24px rgba(245,197,24,.35)}
 .card.hoy::before{content:"★ HOY";display:block;text-align:center;color:#f5c518;
  font-weight:900;letter-spacing:3px;font-size:12px;margin-bottom:10px}
+/* --- Tienda en 2x2 --- */
+.tienda-grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.tienda-grid{grid-template-columns:1fr}}
 /* --- Cuadro de Honor --- */
 .honor-section{margin-top:44px;background:linear-gradient(180deg,#171106,#0d1117);
  border:1px solid #5c4a08;border-radius:14px;padding:34px 26px}
@@ -777,7 +785,7 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
   <h2 class="titulo">Tienda de Fragcoins</h2>
   <p class="modulo">En este módulo hablamos solo de gastar Fragcoins. Se ganan jugando las misiones diarias, máximo 5 al día. Nada de la tienda te da ventaja en el juego: es estatus, suerte y premios reales. Compras en el servidor y te llega un <b>código único</b> que le mandas a un admin para reclamar. Guarda tu código, sin código no hay premio.</p>
   <img class="moneda" src="FRAGCOINS.png" alt="Fragcoins, cara y sello">
-  <div class="grid">
+  <div class="grid tienda-grid">
    <div class="card"><img class="tienda-img" src="VIP.png" alt="Status VIP">
     <p class="tier">Tier Low</p><h3>Status en el Portal + Emblema VIP</h3>
     <div class="precio">20 FRAGCOINS</div>
