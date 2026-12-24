@@ -108,21 +108,45 @@ td{border-bottom:1px solid #1f2a3a;color:#c3cede;padding:12px}
 .col-tabs button.activo{color:#0d1117;background:#f5c518;border-color:#f5c518}
 .col-progreso{color:#8b9bb4;letter-spacing:1px;font-size:13px;margin-bottom:16px;line-height:1.7}
 .col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.cromo{background:#101826;border:2px solid #2b4a6b;border-radius:8px;padding:8px;transition:transform .2s}
+.cromo{border:3px solid transparent;border-radius:10px;padding:8px;transition:transform .2s;
+ background:linear-gradient(#101826,#101826) padding-box,
+ linear-gradient(160deg,#3d6ea5,#16283d 45%,#2b4a6b 70%,#101c2c) border-box}
 .cromo:hover{transform:translateY(-4px)}
-.cromo .c-nombre{color:#dbe7f5;font-weight:700;font-size:14px;padding:2px 2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cromo .c-nombre{color:#dbe7f5;font-weight:700;font-size:14px;padding:5px 8px;margin:-2px -2px 8px;
+ border-radius:6px;background:linear-gradient(180deg,#1b2c44,#101826);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cromo .c-arte{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#0a0f18}
 .cromo .c-arte img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .cromo .c-pie{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 2px;color:#7d8ea3;font-size:11px;letter-spacing:1px}
 .cromo .c-pista{color:#64748b;font-size:11.5px;line-height:1.5;padding:6px 2px 2px;min-height:34px}
-.cromo.bloqueada{border-style:dashed;border-color:#334155}
 .cromo.bloqueada .c-arte img{filter:grayscale(1) brightness(.28) contrast(1.1)}
 .cromo.bloqueada .c-nombre{color:#5b6b80}
-.cromo.plateada{border-color:#c7d2e0;box-shadow:0 0 14px rgba(199,210,224,.35)}
-.cromo.dorada{border-color:#f5c518;box-shadow:0 0 18px rgba(245,197,24,.45)}
-.cromo.plateada .c-rareza{color:#dbe7f5;font-weight:900}
-.cromo.dorada .c-rareza{color:#f5c518;font-weight:900}
-.cromo:not(.bloqueada) .c-arte::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s}
+/* PLATEADA: marco de plata */
+.cromo.plateada{
+ background:linear-gradient(#141a24,#10151f) padding-box,
+ linear-gradient(160deg,#f4f7fb,#8fa3ba 30%,#e8eef6 50%,#6e8299 72%,#d7e1ec) border-box;
+ box-shadow:0 0 16px rgba(199,210,224,.35)}
+.cromo.plateada .c-nombre{background:linear-gradient(180deg,#39465a,#171f2c);color:#eef3fa}
+.cromo.plateada .c-rareza{color:#e8eef6;font-weight:900;letter-spacing:2px}
+.cromo.plateada.bloqueada{
+ background:linear-gradient(#10141c,#0d1119) padding-box,
+ linear-gradient(160deg,#7c8b9e,#3d4a5c 35%,#67788d 55%,#2e3a49 75%,#55687e) border-box;
+ box-shadow:none}
+/* DORADA: marco de oro */
+.cromo.dorada{
+ background:linear-gradient(#1a1608,#141106) padding-box,
+ linear-gradient(160deg,#fff3b0,#f5c518 28%,#b8860b 48%,#ffe27a 66%,#8a6508 85%,#f5c518) border-box;
+ box-shadow:0 0 22px rgba(245,197,24,.5)}
+.cromo.dorada .c-nombre{background:linear-gradient(180deg,#5c4a08,#241c03);color:#ffe9a3}
+.cromo.dorada .c-rareza{color:#f5c518;font-weight:900;letter-spacing:2px}
+.cromo.dorada.bloqueada{
+ background:linear-gradient(#141106,#100d04) padding-box,
+ linear-gradient(160deg,#8a742a,#54450f 32%,#77621f 52%,#3d320a 74%,#66551a) border-box;
+ box-shadow:none}
+/* Brillo holografico al pasar el mouse, solo desbloqueadas */
+.cromo:not(.bloqueada) .c-arte::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 48%,transparent 62%);
+ transform:translateX(-120%);transition:transform .7s}
 .cromo:not(.bloqueada):hover .c-arte::after{transform:translateX(120%)}
 #fpToast{position:fixed;right:18px;bottom:24px;z-index:10001;background:#0d1420;border:1px solid #f5c518;border-radius:10px;padding:16px 20px;color:#e6edf3;box-shadow:0 18px 44px rgba(0,0,0,.7);display:none;max-width:320px}
 #fpToast b{color:#f5c518;letter-spacing:2px;display:block;margin-bottom:4px;font-size:12px}
