@@ -1205,15 +1205,15 @@ var FP_CARTAS=[
  {id:'a7',rol:'asesino',n:'Golpe de Gracia',img:'ASESINO_7.png',r:'plateada',pista:'Llega a 20 visitas',ok:function(p){return p.visitas>=20}},
  {id:'a8',rol:'asesino',n:'Nadie Me Vio Llegar',img:'ASESINO_8.png',r:'plateada',pista:'Lee las 3 biografías',ok:function(p){return p.flags.hist_tanque&&p.flags.hist_asesino&&p.flags.hist_soporte}},
  {id:'a9',rol:'asesino',n:'EL ASESINO PERFECTO',img:'ASESINO_9.png',r:'dorada',pista:'Completa las otras 8 del Asesino',ok:function(p){return FP_CARTAS.filter(function(c){return c.rol==='asesino'&&c.id!=='a9'}).every(function(c){return p.cartas.indexOf(c.id)>-1})}},
- {id:'s1',rol:'soporte',n:'Sujeto de Prueba 03',img:'SOPORTE.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
- {id:'s2',rol:'soporte',n:'El Corazón',img:'SOPORTE.png',r:'normal',pista:'Lee la biografía del Soporte',ok:function(p){return p.flags.hist_soporte}},
- {id:'s3',rol:'soporte',n:'El Científico',img:'ORIGEN_SOPORTE_1.png',r:'normal',pista:'Visita Noticias',ok:function(p){return p.flags.pag_noticias}},
- {id:'s4',rol:'soporte',n:'Aura de Curación',img:'SOPORTE.png',r:'normal',pista:'Visita la Comunidad',ok:function(p){return p.flags.pag_comunidad}},
- {id:'s5',rol:'soporte',n:'Nadie Se Queda Atrás',img:'RESURECCION.png',r:'normal',pista:'Llega a 3 visitas',ok:function(p){return p.visitas>=3}},
- {id:'s6',rol:'soporte',n:'Registro en Video',img:'SOPORTE.png',r:'plateada',pista:'Mira el video del Soporte',ok:function(p){return p.flags.video_soporte}},
- {id:'s7',rol:'soporte',n:'Resurrección',img:'RESURECCION.png',r:'plateada',pista:'Llega a 10 visitas',ok:function(p){return p.visitas>=10}},
- {id:'s8',rol:'soporte',n:'El Que Volvió',img:'ORIGEN_SOPORTE_1.png',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
- {id:'s9',rol:'soporte',n:'EL SOPORTE ETERNO',img:'SOPORTE.png',r:'dorada',pista:'Llega a 30 visitas',ok:function(p){return p.visitas>=30}}
+ {id:'s1',rol:'soporte',n:'Sujeto de Prueba 03',img:'SOPORTE_1.png',r:'normal',pista:'Entra al portal por primera vez',ok:function(p){return p.visitas>=1}},
+ {id:'s2',rol:'soporte',n:'El Corazón',img:'SOPORTE_2.png',r:'normal',pista:'Lee la biografía del Soporte',ok:function(p){return p.flags.hist_soporte}},
+ {id:'s3',rol:'soporte',n:'El Científico',img:'SOPORTE_3.png',r:'normal',pista:'Visita Noticias',ok:function(p){return p.flags.pag_noticias}},
+ {id:'s4',rol:'soporte',n:'Aura de Curación',img:'SOPORTE_4.png',r:'normal',pista:'Visita la Comunidad',ok:function(p){return p.flags.pag_comunidad}},
+ {id:'s5',rol:'soporte',n:'Nadie Se Queda Atrás',img:'SOPORTE_5.png',r:'normal',pista:'Llega a 3 visitas',ok:function(p){return p.visitas>=3}},
+ {id:'s6',rol:'soporte',n:'Registro en Video',img:'SOPORTE_6.png',r:'plateada',pista:'Mira el video del Soporte',ok:function(p){return p.flags.video_soporte}},
+ {id:'s7',rol:'soporte',n:'Resurrección',img:'SOPORTE_7.png',r:'plateada',pista:'Llega a 10 visitas',ok:function(p){return p.visitas>=10}},
+ {id:'s8',rol:'soporte',n:'El Que Volvió',img:'SOPORTE_8.png',r:'plateada',pista:'Lee la historieta completa',ok:function(p){return p.flags.comic_fin}},
+ {id:'s9',rol:'soporte',n:'EL SOPORTE ETERNO',img:'SOPORTE_9.png',r:'dorada',pista:'Llega a 30 visitas',ok:function(p){return p.visitas>=30}}
 ];
 function fpRevisarCartas(silencioso){
  var p=fpProg(),nuevas=[];
