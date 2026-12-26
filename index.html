@@ -74,7 +74,7 @@ nav a.activo{color:#38bdf8;background:#12202e;border-color:#1e3a4f}
 .btn-dc:hover{background:#141833;color:#b3baff}
 .btn-wa{background:transparent;color:#4ade80;border:1px solid #25d366;text-decoration:none}
 .btn-wa:hover{background:#0a2417;color:#86efac}
-.canales{margin:18px 0;text-align:center}
+.canales{margin:22px auto 0;max-width:920px;text-align:center}
 .canales .redes{margin-top:18px}
 .canal{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:170px;padding:22px 26px}
 .canal img{width:46px;height:46px}
@@ -528,10 +528,28 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
   <div class="estado-wrap"><div class="estado-caja offline" id="estadoServidor">Consultando estado del servidor...</div></div>
   <button class="btn" onclick="irA('servidores')">ENTRAR AL SERVIDOR</button>
   <button class="btn btn-sec" onclick="irA('roles')">ELIGE TU ROL</button>
-<div class="redes">
-  <a class="btn btn-fb" href="https://www.facebook.com/groups/2652017161966721" target="_blank">f&nbsp; FACEBOOK</a>
-  <a class="btn btn-dc" href="https://discord.gg/YpxqBA54uv" target="_blank">🎮 DISCORD</a>
-</div>
+
+  <div class="card canales">
+   <h3>📣 NUESTROS CANALES</h3>
+   <p>La partida termina, la familia sigue. Entra donde te quede más cómodo.</p>
+   <div class="redes">
+    <a class="btn canal btn-fb" href="https://www.facebook.com/groups/2652017161966721" target="_blank" rel="noopener">
+     <img src="https://cdn.simpleicons.org/facebook/5aa2ff" alt="Facebook">
+     FACEBOOK
+     <small>Grupo de la comunidad</small>
+    </a>
+    <a class="btn canal btn-dc" href="https://discord.gg/YpxqBA54uv" target="_blank" rel="noopener">
+     <img src="https://cdn.simpleicons.org/discord/8b96ff" alt="Discord">
+     DISCORD
+     <small>Coordina partidas con el staff</small>
+    </a>
+    <a class="btn canal btn-wa" href="https://chat.whatsapp.com/LemMZ2ElHIh16Its4XTi5D" target="_blank" rel="noopener">
+     <img src="https://cdn.simpleicons.org/whatsapp/4ade80" alt="WhatsApp">
+     WHATSAPP
+     <small>El grupo de todos los días</small>
+    </a>
+   </div>
+  </div>
  </header>
  <div class="wrap">
   <h3 class="subtitulo">Tres cuerpos <span>vacíos</span>. Uno es para ti.</h3>
@@ -593,31 +611,8 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
    <div class="card">
     <h3>Comunidad</h3>
     <p>Facebook, Discord, reglas de la casa y preguntas frecuentes. La familia completa está aquí.</p>
-    <a onclick="irA('comunidad')" style="cursor:pointer">Entrar a la comunidad →</a></div>
+        <a onclick="irA('comunidad')" style="cursor:pointer">Entrar a la comunidad →</a></div>
   </div>
-
-  <div class="card canales">
-   <h3>📣 NUESTROS CANALES</h3>
-   <p>La partida termina, la familia sigue. Entra donde te quede más cómodo.</p>
-   <div class="redes">
-    <a class="btn canal btn-fb" href="https://www.facebook.com/groups/2652017161966721" target="_blank" rel="noopener">
-     <img src="https://cdn.simpleicons.org/facebook/5aa2ff" alt="Facebook">
-     FACEBOOK
-     <small>Grupo de la comunidad</small>
-    </a>
-    <a class="btn canal btn-dc" href="https://discord.gg/YpxqBA54uv" target="_blank" rel="noopener">
-     <img src="https://cdn.simpleicons.org/discord/8b96ff" alt="Discord">
-     DISCORD
-     <small>Coordina partidas con el staff</small>
-    </a>
-    <a class="btn canal btn-wa" href="https://chat.whatsapp.com/LemMZ2ElHIh16Its4XTi5D" target="_blank" rel="noopener">
-     <img src="https://cdn.simpleicons.org/whatsapp/4ade80" alt="WhatsApp">
-     WHATSAPP
-     <small>El grupo de todos los días</small>
-    </a>
-   </div>
-  </div>
-
  </div>
 </div>
 
