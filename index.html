@@ -7,8 +7,12 @@
 <meta name="description" content="El servidor cooperativo que marcó a una generación, renacido desde cero. Roles estilo RPG, legados, misiones temáticas y Fragcoins.">
 <meta property="og:title" content="FRAGPOINT REBORN">
 <meta property="og:description" content="Elige tu rol, farmea tu legado. Tanque, Asesino o Soporte: tres cuerpos vacíos, uno es para ti.">
-<meta property="og:image" content="PORTADA.png">
+<meta property="og:image" content="https://TU-DOMINIO/PORTADA.png">
+<meta property="og:url" content="https://TU-DOMINIO/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" type="image/png" href="PORTADA.png">
 <style>
 /* ============================================================
    BASE
@@ -448,7 +452,10 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
    RESPONSIVE (celular)
    ============================================================ */
 @media(max-width:760px){
- nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 12px}
+ nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 12px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav::after{content:'›';position:sticky;right:0;flex:none;color:#f5c518;font-size:22px;font-weight:900;
+  padding:0 2px 0 18px;background:linear-gradient(90deg,transparent,#0d1117 55%);pointer-events:none}
  nav .logo{font-size:16px;margin-right:8px}
  nav a{padding:8px 10px;font-size:12px}
  .carrusel{height:62vw}
@@ -468,17 +475,17 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
      ============================================================ -->
 <nav>
  <span class="logo" onclick="volverInicio()">FRAGPOINT <span>REBORN</span></span>
- <a data-pagina="home" onclick="irA('home')">Home</a>
- <a data-pagina="servidores" onclick="irA('servidores')">Servidores</a>
- <a data-pagina="roles" onclick="irA('roles')">Roles</a>
- <a data-pagina="misiones" onclick="irA('misiones')">Misiones</a>
- <a data-pagina="tienda" onclick="irA('tienda')">Tienda</a>
- <a data-pagina="competencia" onclick="irA('competencia')">Competencia</a>
- <a data-pagina="coleccion" onclick="irA('coleccion')">Colección</a>
- <a data-pagina="fundadores" onclick="irA('fundadores')">Fundadores</a>
- <a data-pagina="staff" onclick="irA('staff')">Staff</a>
- <a data-pagina="comunidad" onclick="irA('comunidad')">Comunidad</a>
- <a data-pagina="noticias" onclick="irA('noticias')">Noticias</a>
+ <a href="#home" data-pagina="home" onclick="irA('home');return false">Home</a>
+ <a href="#servidores" data-pagina="servidores" onclick="irA('servidores');return false">Servidores</a>
+ <a href="#roles" data-pagina="roles" onclick="irA('roles');return false">Roles</a>
+ <a href="#misiones" data-pagina="misiones" onclick="irA('misiones');return false">Misiones</a>
+ <a href="#tienda" data-pagina="tienda" onclick="irA('tienda');return false">Tienda</a>
+ <a href="#competencia" data-pagina="competencia" onclick="irA('competencia');return false">Competencia</a>
+ <a href="#coleccion" data-pagina="coleccion" onclick="irA('coleccion');return false">Colección</a>
+ <a href="#fundadores" data-pagina="fundadores" onclick="irA('fundadores');return false">Fundadores</a>
+ <a href="#staff" data-pagina="staff" onclick="irA('staff');return false">Staff</a>
+ <a href="#comunidad" data-pagina="comunidad" onclick="irA('comunidad');return false">Comunidad</a>
+ <a href="#noticias" data-pagina="noticias" onclick="irA('noticias');return false">Noticias</a>
  <span id="fpPerfil"></span>
 </nav>
 
@@ -527,7 +534,9 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
   <p class="modulo" id="temaHoy" style="text-align:center;color:#f5c518;font-weight:800;letter-spacing:2px"></p>
   <div class="estado-wrap"><div class="estado-caja offline" id="estadoServidor">Consultando estado del servidor...</div></div>
   <button class="btn" onclick="irA('servidores')">ENTRAR AL SERVIDOR</button>
+  <button class="btn btn-sec" onclick="copyIP('ipHome',this)">COPIAR IP</button>
   <button class="btn btn-sec" onclick="irA('roles')">ELIGE TU ROL</button>
+  <span id="ipHome" style="display:none">181.66.159.69:27017</span>
 
   <div class="card canales">
    <h3>📣 NUESTROS CANALES</h3>
@@ -1151,8 +1160,8 @@ footer{background:#0a0e14;border-top:1px solid #1f2a3a;margin-top:40px}
  <div id="iaOjo" title="Te esta mirando"><img id="iaCuerpo" src="IA.png" alt="FRAGPOINT.EXE"></div>
 </div>
 <button id="btnMusica" onclick="toggleMusica()" title="Musica">🔊</button>
-<audio id="musicaFondo" src="musica.mp3" loop></audio>
-<audio id="musicaHistoria" loop></audio>
+<audio id="musicaFondo" src="musica.mp3" loop preload="none"></audio>
+<audio id="musicaHistoria" loop preload="none"></audio>
 <audio id="sonidoClick" src="click.mp3"></audio>
 <audio id="sonidoHover" src="noclick.wav"></audio>
 <audio id="sonidoBack" src="retroceder.mp3"></audio>
@@ -1366,7 +1375,7 @@ function fpEntrar(){
 // ============================================================
 // NAVEGACION
 // ============================================================
-function irA(pagina){
+function irA(pagina,sinHistorial){
  if(pagina==='clases'||pagina==='legados')pagina='roles';
  document.querySelectorAll('.pagina').forEach(function(p){p.classList.remove('visible')});
  var el=document.getElementById(pagina)||document.getElementById('home');
@@ -1375,11 +1384,14 @@ function irA(pagina){
   a.classList.toggle('activo',a.dataset.pagina===pagina);
  });
  window.scrollTo(0,0);
- history.replaceState(null,'','#'+pagina);
+ if(!sinHistorial && location.hash!=='#'+pagina)history.pushState(null,'','#'+pagina);
  fpFlag('pag_'+pagina);
  if(typeof iaAlCambiarPagina==='function')iaAlCambiarPagina(pagina);
 }
 function volverInicio(){irA('home');}
+window.addEventListener('popstate',function(){
+ irA(location.hash.replace('#','')||'home',true);
+});
 function copyIP(id,btn){
  var ip=document.getElementById(id).innerText;
  navigator.clipboard.writeText('connect '+ip);
@@ -2196,7 +2208,7 @@ function puertaRecargar(){
 if((fpSesion&&fpCuentas[fpSesion])||fpEsInvitado)fpEntrar();
 else document.getElementById('fpLogin').classList.remove('oculto');
 fpPintarColeccion();
-irA(location.hash.replace('#','')||'home');
+irA(location.hash.replace('#','')||'home',true);
 </script>
 </body>
 </html>
